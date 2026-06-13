@@ -1,0 +1,724 @@
+schema_version: 1
+last_updated: '2026-05-19'
+notes: >
+  Declarative source-to-model-family map for the model/software documentation
+  corpus. This file prepares ModelAdvisor runtime integration but does not
+  implement recommendation logic.
+
+families:
+  linear_models_classical_inference:
+    tier: 1
+    label: Linear models and classical inference
+    required_ecosystems: [python, r]
+  regularized_linear_models:
+    tier: 1
+    label: Regularized linear models
+    required_ecosystems: [python, r]
+  tree_based_ensembles:
+    tier: 1
+    label: Tree-based and ensemble models
+    required_ecosystems: [python, r]
+  conformal_prediction_uncertainty:
+    tier: 1
+    label: Conformal prediction and uncertainty
+    required_ecosystems: [python, r]
+  interpretability_explainable_ml:
+    tier: 1
+    label: Interpretability and explainable ML
+    required_ecosystems: [python, r]
+  survival_analysis:
+    tier: 1
+    label: Survival analysis
+    required_ecosystems: [python, r]
+  causal_inference:
+    tier: 1
+    label: Causal inference
+    required_ecosystems: [python, r]
+  bayesian_modeling:
+    tier: 1
+    label: Bayesian modeling
+    required_ecosystems: [python, r, stan]
+  time_series_forecasting:
+    tier: 1
+    label: Time series and forecasting
+    required_ecosystems: [python, r]
+  svm_svr:
+    tier: 2
+    label: SVM / SVR
+    required_ecosystems: [python]
+  knn:
+    tier: 2
+    label: kNN
+    required_ecosystems: [python]
+  naive_bayes:
+    tier: 2
+    label: Naive Bayes
+    required_ecosystems: [python]
+  lda_qda:
+    tier: 2
+    label: LDA / QDA
+    required_ecosystems: [python]
+  quantile_regression:
+    tier: 2
+    label: Quantile regression
+    required_ecosystems: [python]
+  robust_regression:
+    tier: 2
+    label: Robust regression
+    required_ecosystems: [python, r]
+  mixed_effects_models:
+    tier: 2
+    label: Mixed effects models
+    required_ecosystems: [python, r]
+  panel_fixed_effects:
+    tier: 2
+    label: Panel fixed effects
+    required_ecosystems: [r]
+  loess:
+    tier: 2
+    label: LOESS
+    required_ecosystems: [r]
+  kernel_regression:
+    tier: 2
+    label: Kernel regression / kernel methods
+    required_ecosystems: [python, general]
+  splines:
+    tier: 2
+    label: Splines
+    required_ecosystems: [python, r]
+  mars:
+    tier: 2
+    label: MARS
+    required_ecosystems: [r]
+  tabnet:
+    tier: 2
+    label: TabNet
+    required_ecosystems: [general]
+  ft_transformer:
+    tier: 2
+    label: FT-Transformer
+    required_ecosystems: [general]
+  saint:
+    tier: 2
+    label: SAINT
+    required_ecosystems: [general]
+  tabpfn:
+    tier: 2
+    label: TabPFN
+    required_ecosystems: [general]
+  matching:
+    tier: 2
+    label: Matching
+    required_ecosystems: [r]
+  weighting:
+    tier: 2
+    label: Weighting
+    required_ecosystems: [r]
+  doubly_robust_methods:
+    tier: 2
+    label: Doubly robust methods
+    required_ecosystems: [python_r]
+  instrumental_variables:
+    tier: 2
+    label: Instrumental variables
+    required_ecosystems: [r]
+  difference_in_differences:
+    tier: 2
+    label: Difference-in-differences
+    required_ecosystems: [r]
+  regression_discontinuity:
+    tier: 2
+    label: Regression discontinuity
+    required_ecosystems: [r]
+  aft_survival_models:
+    tier: 2
+    label: AFT survival models
+    required_ecosystems: [python, r]
+  competing_risks:
+    tier: 2
+    label: Competing risks
+    required_ecosystems: [r]
+  prophet:
+    tier: 2
+    label: Prophet
+    required_ecosystems: [python_r]
+  state_space_models:
+    tier: 2
+    label: State-space models
+    required_ecosystems: [python]
+  hierarchical_forecasting:
+    tier: 2
+    label: Hierarchical forecasting
+    required_ecosystems: [general, r]
+
+sources:
+  statsmodels_ols_docs:
+    model_families: [linear_models_classical_inference]
+    software_ids: [statsmodels.OLS]
+    objectives: [classical_inference, prediction]
+    problem_types: [regression, tabular]
+    supports_rules: [linear_ols_baseline, coefficient_inference_requires_diagnostics]
+  statsmodels_glm_docs:
+    model_families: [linear_models_classical_inference]
+    software_ids: [statsmodels.GLM]
+    objectives: [classical_inference, classification]
+    problem_types: [regression, classification]
+    supports_rules: [glm_for_non_gaussian_outcomes, logistic_regression]
+  statsmodels_logit_docs:
+    model_families: [linear_models_classical_inference]
+    software_ids: [statsmodels.Logit]
+    objectives: [classification, classical_inference]
+    problem_types: [binary_classification]
+    supports_rules: [logistic_regression_classification]
+  statsmodels_regression_diagnostics:
+    model_families: [linear_models_classical_inference, robust_regression]
+    software_ids: [statsmodels]
+    objectives: [classical_inference]
+    problem_types: [regression]
+    supports_rules: [heteroscedasticity_robust_se, influence_diagnostics]
+  statsmodels_robust_covariance_docs:
+    model_families: [linear_models_classical_inference, robust_regression]
+    software_ids: [statsmodels.HC3]
+    objectives: [classical_inference]
+    problem_types: [regression]
+    supports_rules: [heteroscedasticity_robust_se]
+  statsmodels_rlm:
+    model_families: [robust_regression]
+    software_ids: [statsmodels.RLM]
+    objectives: [classical_inference]
+    problem_types: [regression]
+    supports_rules: [robust_regression_caution]
+  statsmodels_quantreg_docs:
+    model_families: [quantile_regression]
+    software_ids: [statsmodels.QuantReg]
+    objectives: [prediction, uncertainty_quantification]
+    problem_types: [regression]
+    supports_rules: [quantile_regression_registered_only]
+  statsmodels_mixedlm_docs:
+    model_families: [mixed_effects_models]
+    software_ids: [statsmodels.MixedLM]
+    objectives: [classical_inference, prediction]
+    problem_types: [grouped_regression]
+    supports_rules: [grouped_data_requires_random_or_fixed_effect_structure]
+  sklearn_linear_model_user_guide:
+    model_families: [linear_models_classical_inference, regularized_linear_models]
+    software_ids: [sklearn.linear_model]
+    objectives: [prediction, classification]
+    problem_types: [regression, classification, tabular]
+    supports_rules: [linear_model_baselines, regularization_baselines]
+  sklearn_linear_regression_api_docs:
+    model_families: [linear_models_classical_inference]
+    software_ids: [sklearn.LinearRegression]
+    objectives: [prediction]
+    problem_types: [regression, tabular]
+    supports_rules: [ols_prediction_baseline]
+  sklearn_logistic_regression_api_docs:
+    model_families: [linear_models_classical_inference]
+    software_ids: [sklearn.LogisticRegression]
+    objectives: [classification, prediction]
+    problem_types: [classification]
+    supports_rules: [logistic_regression_classification]
+  sklearn_ridge_docs:
+    model_families: [regularized_linear_models]
+    software_ids: [sklearn.Ridge]
+    objectives: [prediction]
+    problem_types: [regression, tabular]
+    supports_rules: [multicollinearity_vif_regularization]
+  sklearn_ridgecv_docs:
+    model_families: [regularized_linear_models]
+    software_ids: [sklearn.RidgeCV]
+    objectives: [prediction]
+    problem_types: [regression, tabular]
+    supports_rules: [penalty_selection_requires_cv]
+  sklearn_lassocv_docs:
+    model_families: [regularized_linear_models]
+    software_ids: [sklearn.LassoCV]
+    objectives: [prediction, interpretable_ml]
+    problem_types: [regression, tabular]
+    supports_rules: [penalty_selection_requires_cv, post_selection_inference_caution]
+  sklearn_elasticnetcv_docs:
+    model_families: [regularized_linear_models]
+    software_ids: [sklearn.ElasticNetCV]
+    objectives: [prediction]
+    problem_types: [regression, tabular]
+    supports_rules: [multicollinearity_vif_regularization, penalty_selection_requires_cv]
+  r_glmnet_docs:
+    model_families: [regularized_linear_models]
+    software_ids: [R.glmnet]
+    objectives: [prediction, classification]
+    problem_types: [regression, classification]
+    supports_rules: [penalty_selection_requires_cv]
+  r_sandwich_docs:
+    model_families: [linear_models_classical_inference, robust_regression]
+    software_ids: [R.sandwich]
+    objectives: [classical_inference]
+    problem_types: [regression]
+    supports_rules: [heteroscedasticity_robust_se]
+  r_lmtest_docs:
+    model_families: [linear_models_classical_inference, robust_regression]
+    software_ids: [R.lmtest]
+    objectives: [classical_inference]
+    problem_types: [regression]
+    supports_rules: [heteroscedasticity_diagnostics]
+  r_fixest_docs:
+    model_families: [linear_models_classical_inference, panel_fixed_effects, causal_inference]
+    software_ids: [R.fixest]
+    objectives: [classical_inference, causal_inference, panel_data]
+    problem_types: [regression, panel_data]
+    supports_rules: [robust_fixed_effect_inference, association_not_causation]
+  sklearn_tree_user_guide:
+    model_families: [tree_based_ensembles]
+    software_ids: [sklearn.DecisionTreeClassifier, sklearn.DecisionTreeRegressor]
+    objectives: [prediction, classification]
+    problem_types: [tabular]
+    supports_rules: [tree_overfitting_controls]
+  sklearn_ensemble_user_guide:
+    model_families: [tree_based_ensembles]
+    software_ids: [sklearn.RandomForest, sklearn.GradientBoosting, sklearn.HistGradientBoosting]
+    objectives: [prediction, classification]
+    problem_types: [tabular]
+    supports_rules: [nonlinear_tabular_prediction, overfitting_validation_required]
+  sklearn_random_forest_regressor_docs:
+    model_families: [tree_based_ensembles]
+    software_ids: [sklearn.RandomForestRegressor]
+    objectives: [prediction]
+    problem_types: [tabular_regression]
+    supports_rules: [nonlinear_tabular_prediction]
+  sklearn_hist_gradient_boosting_docs:
+    model_families: [tree_based_ensembles]
+    software_ids: [sklearn.HistGradientBoostingRegressor]
+    objectives: [prediction]
+    problem_types: [tabular_regression]
+    supports_rules: [nonlinear_tabular_prediction]
+  xgboost_docs:
+    model_families: [tree_based_ensembles]
+    software_ids: [xgboost]
+    objectives: [prediction]
+    problem_types: [tabular]
+    supports_rules: [gbdt_requires_validation]
+  lightgbm_docs:
+    model_families: [tree_based_ensembles]
+    software_ids: [lightgbm]
+    objectives: [prediction]
+    problem_types: [tabular]
+    supports_rules: [gbdt_requires_validation, early_stopping]
+  catboost_docs:
+    model_families: [tree_based_ensembles]
+    software_ids: [catboost]
+    objectives: [prediction]
+    problem_types: [tabular]
+    supports_rules: [gbdt_requires_validation, categorical_features]
+  r_ranger_docs:
+    model_families: [tree_based_ensembles, survival_analysis]
+    software_ids: [R.ranger]
+    objectives: [prediction, survival_analysis]
+    problem_types: [tabular, right_censored_survival]
+    supports_rules: [random_forest_baseline, survival_specific_metrics]
+  r_randomforest_docs:
+    model_families: [tree_based_ensembles]
+    software_ids: [R.randomForest]
+    objectives: [prediction, classification]
+    problem_types: [tabular]
+    supports_rules: [random_forest_baseline]
+  r_xgboost_docs:
+    model_families: [tree_based_ensembles]
+    software_ids: [R.xgboost]
+    objectives: [prediction]
+    problem_types: [tabular]
+    supports_rules: [gbdt_requires_validation]
+  r_lightgbm_docs:
+    model_families: [tree_based_ensembles]
+    software_ids: [R.lightgbm]
+    objectives: [prediction]
+    problem_types: [tabular]
+    supports_rules: [gbdt_requires_validation, early_stopping]
+  r_catboost_docs:
+    model_families: [tree_based_ensembles]
+    software_ids: [R.catboost]
+    objectives: [prediction]
+    problem_types: [tabular]
+    supports_rules: [gbdt_requires_validation, categorical_features]
+  gbdt_vs_dl_tabular:
+    model_families: [tree_based_ensembles, tabnet, ft_transformer]
+    software_ids: []
+    objectives: [prediction]
+    problem_types: [tabular]
+    supports_rules: [compare_against_strong_tree_baselines]
+  angelopoulos_bates_conformal:
+    model_families: [conformal_prediction_uncertainty]
+    software_ids: []
+    objectives: [conformal_prediction, uncertainty_quantification]
+    problem_types: [regression, classification]
+    supports_rules: [exchangeability_required, marginal_not_conditional_coverage]
+  cqr:
+    model_families: [conformal_prediction_uncertainty, quantile_regression]
+    software_ids: []
+    objectives: [conformal_prediction, uncertainty_quantification]
+    problem_types: [regression]
+    supports_rules: [adaptive_conformal_intervals]
+  distribution_free_inference:
+    model_families: [conformal_prediction_uncertainty]
+    software_ids: []
+    objectives: [conformal_prediction, uncertainty_quantification]
+    problem_types: [regression]
+    supports_rules: [jackknife_plus_registered]
+  mapie_docs:
+    model_families: [conformal_prediction_uncertainty]
+    software_ids: [mapie]
+    objectives: [conformal_prediction]
+    problem_types: [regression, classification]
+    supports_rules: [calibration_split_required]
+  mapie_regression_docs:
+    model_families: [conformal_prediction_uncertainty]
+    software_ids: [mapie.regression]
+    objectives: [conformal_prediction]
+    problem_types: [regression]
+    supports_rules: [empirical_coverage_reporting]
+  mapie_classification_docs:
+    model_families: [conformal_prediction_uncertainty]
+    software_ids: [mapie.classification]
+    objectives: [conformal_prediction, classification]
+    problem_types: [classification]
+    supports_rules: [classification_prediction_sets]
+  r_conformal_inference_docs:
+    model_families: [conformal_prediction_uncertainty]
+    software_ids: [R.conformalInference]
+    objectives: [conformal_prediction]
+    problem_types: [regression]
+    supports_rules: [calibration_split_required]
+  molnar_iml:
+    model_families: [interpretability_explainable_ml]
+    software_ids: []
+    objectives: [interpretable_ml]
+    problem_types: [tabular]
+    supports_rules: [feature_importance_not_causal, pdp_correlation_caution]
+  sklearn_inspection_docs:
+    model_families: [interpretability_explainable_ml]
+    software_ids: [sklearn.inspection]
+    objectives: [interpretable_ml]
+    problem_types: [tabular]
+    supports_rules: [permutation_importance_not_causal, pdp_correlation_caution]
+  sklearn_spline_transformer_docs:
+    model_families: [interpretability_explainable_ml, splines]
+    software_ids: [sklearn.SplineTransformer]
+    objectives: [prediction, interpretable_ml]
+    problem_types: [regression, tabular]
+    supports_rules: [spline_basis_registered]
+  r_mgcv_docs:
+    model_families: [interpretability_explainable_ml, splines]
+    software_ids: [R.mgcv]
+    objectives: [prediction, interpretable_ml]
+    problem_types: [regression, classification]
+    supports_rules: [gam_interpretable_nonlinear_effects]
+  r_mgcv_vignettes:
+    model_families: [interpretability_explainable_ml, splines]
+    software_ids: [R.mgcv]
+    objectives: [prediction, interpretable_ml]
+    problem_types: [regression]
+    supports_rules: [gam_interpretable_nonlinear_effects]
+  shap_docs:
+    model_families: [interpretability_explainable_ml]
+    software_ids: [shap]
+    objectives: [interpretable_ml]
+    problem_types: [tabular]
+    supports_rules: [shap_not_causal]
+  pygam_docs:
+    model_families: [interpretability_explainable_ml]
+    software_ids: [pyGAM]
+    objectives: [prediction, interpretable_ml]
+    problem_types: [regression, classification]
+    supports_rules: [gam_registered_python]
+  r_iml_docs:
+    model_families: [interpretability_explainable_ml]
+    software_ids: [R.iml]
+    objectives: [interpretable_ml]
+    problem_types: [tabular]
+    supports_rules: [model_agnostic_interpretability_caution]
+  r_dalex_docs:
+    model_families: [interpretability_explainable_ml]
+    software_ids: [R.DALEX]
+    objectives: [interpretable_ml]
+    problem_types: [tabular]
+    supports_rules: [model_auditing_artifacts]
+  r_vip_docs:
+    model_families: [interpretability_explainable_ml]
+    software_ids: [R.vip]
+    objectives: [interpretable_ml]
+    problem_types: [tabular]
+    supports_rules: [variable_importance_not_causal]
+  lifelines_docs:
+    model_families: [survival_analysis, aft_survival_models]
+    software_ids: [lifelines]
+    objectives: [survival_analysis]
+    problem_types: [right_censored_survival]
+    supports_rules: [duration_event_required, cox_ph_diagnostics]
+  scikit_survival_docs:
+    model_families: [survival_analysis]
+    software_ids: [scikit-survival]
+    objectives: [survival_analysis]
+    problem_types: [right_censored_survival]
+    supports_rules: [survival_specific_metrics]
+  r_survival_docs:
+    model_families: [survival_analysis]
+    software_ids: [R.survival]
+    objectives: [survival_analysis]
+    problem_types: [right_censored_survival]
+    supports_rules: [duration_event_required, cox_ph_diagnostics]
+  r_survival_vignettes:
+    model_families: [survival_analysis]
+    software_ids: [R.survival]
+    objectives: [survival_analysis]
+    problem_types: [right_censored_survival]
+    supports_rules: [survival_specific_metrics]
+  r_flexsurv_docs:
+    model_families: [survival_analysis, aft_survival_models]
+    software_ids: [R.flexsurv]
+    objectives: [survival_analysis]
+    problem_types: [parametric_survival]
+    supports_rules: [aft_models_registered]
+  r_cmprsk_docs:
+    model_families: [survival_analysis, competing_risks]
+    software_ids: [R.cmprsk]
+    objectives: [survival_analysis]
+    problem_types: [competing_risks]
+    supports_rules: [competing_risks_registered]
+  causal_mixtape_open_text:
+    model_families: [causal_inference]
+    software_ids: []
+    objectives: [causal_inference]
+    problem_types: [observational_study, econometrics]
+    supports_rules: [identification_before_estimation, association_not_causation]
+  hernan_robins_whatif:
+    model_families: [causal_inference]
+    software_ids: []
+    objectives: [causal_inference]
+    problem_types: [observational_study]
+    supports_rules: [identification_before_estimation]
+  dowhy_docs:
+    model_families: [causal_inference]
+    software_ids: [dowhy]
+    objectives: [causal_inference]
+    problem_types: [observational_study]
+    supports_rules: [causal_graph_required]
+  econml_docs:
+    model_families: [causal_inference]
+    software_ids: [econml]
+    objectives: [causal_inference]
+    problem_types: [heterogeneous_treatment_effects]
+    supports_rules: [treatment_outcome_estimand_required]
+  doubleml_docs:
+    model_families: [causal_inference, doubly_robust_methods]
+    software_ids: [DoubleML]
+    objectives: [causal_inference]
+    problem_types: [observational_study]
+    supports_rules: [orthogonalization_cross_fitting_required]
+  r_matchit_docs:
+    model_families: [causal_inference, matching]
+    software_ids: [R.MatchIt]
+    objectives: [causal_inference]
+    problem_types: [observational_study]
+    supports_rules: [balance_diagnostics_required]
+  r_weightit_docs:
+    model_families: [causal_inference, weighting]
+    software_ids: [R.WeightIt]
+    objectives: [causal_inference]
+    problem_types: [observational_study]
+    supports_rules: [positivity_overlap_required]
+  r_cobalt_docs:
+    model_families: [causal_inference]
+    software_ids: [R.cobalt]
+    objectives: [causal_inference]
+    problem_types: [observational_study]
+    supports_rules: [balance_diagnostics_required]
+  r_grf_docs:
+    model_families: [causal_inference]
+    software_ids: [R.grf]
+    objectives: [causal_inference]
+    problem_types: [heterogeneous_treatment_effects]
+    supports_rules: [causal_forest_registered]
+  r_plm_vignette:
+    model_families: [causal_inference, panel_fixed_effects]
+    software_ids: [R.plm]
+    objectives: [causal_inference, panel_data]
+    problem_types: [panel_data]
+    supports_rules: [panel_fixed_effects_registered]
+  r_ivreg_vignette:
+    model_families: [causal_inference, instrumental_variables]
+    software_ids: [R.ivreg]
+    objectives: [causal_inference]
+    problem_types: [instrumental_variables]
+    supports_rules: [instrument_relevance_validity_required]
+  r_rdrobust_docs:
+    model_families: [causal_inference, regression_discontinuity]
+    software_ids: [R.rdrobust]
+    objectives: [causal_inference]
+    problem_types: [regression_discontinuity]
+    supports_rules: [running_variable_cutoff_required]
+  r_did_docs:
+    model_families: [causal_inference, difference_in_differences]
+    software_ids: [R.did]
+    objectives: [causal_inference]
+    problem_types: [panel_data, difference_in_differences]
+    supports_rules: [parallel_trends_caution]
+  pymc_docs:
+    model_families: [bayesian_modeling]
+    software_ids: [PyMC]
+    objectives: [bayesian_modeling]
+    problem_types: [regression, classification, hierarchical_modeling]
+    supports_rules: [posterior_diagnostics_required]
+  arviz_docs:
+    model_families: [bayesian_modeling]
+    software_ids: [ArviZ]
+    objectives: [bayesian_modeling]
+    problem_types: [diagnostics]
+    supports_rules: [posterior_diagnostics_required]
+  bambi_docs:
+    model_families: [bayesian_modeling, mixed_effects_models]
+    software_ids: [Bambi]
+    objectives: [bayesian_modeling]
+    problem_types: [regression, hierarchical_modeling]
+    supports_rules: [posterior_predictive_checks]
+  stan_user_guide:
+    model_families: [bayesian_modeling]
+    software_ids: [Stan]
+    objectives: [bayesian_modeling]
+    problem_types: [probabilistic_programming]
+    supports_rules: [posterior_diagnostics_required]
+  brms_docs:
+    model_families: [bayesian_modeling, mixed_effects_models]
+    software_ids: [R.brms]
+    objectives: [bayesian_modeling]
+    problem_types: [regression, hierarchical_modeling]
+    supports_rules: [posterior_predictive_checks]
+  rstanarm_docs:
+    model_families: [bayesian_modeling]
+    software_ids: [R.rstanarm]
+    objectives: [bayesian_modeling]
+    problem_types: [regression]
+    supports_rules: [posterior_diagnostics_required]
+  fpp3_open_textbook:
+    model_families: [time_series_forecasting, hierarchical_forecasting]
+    software_ids: []
+    objectives: [time_series, prediction]
+    problem_types: [forecasting]
+    supports_rules: [time_index_required, temporal_validation_required]
+  statsmodels_statespace_docs:
+    model_families: [time_series_forecasting, state_space_models]
+    software_ids: [statsmodels.statespace]
+    objectives: [time_series, prediction]
+    problem_types: [forecasting]
+    supports_rules: [state_space_registered]
+  statsmodels_arima_docs:
+    model_families: [time_series_forecasting]
+    software_ids: [statsmodels.ARIMA]
+    objectives: [time_series, prediction]
+    problem_types: [forecasting]
+    supports_rules: [arima_registered]
+  sktime_docs:
+    model_families: [time_series_forecasting]
+    software_ids: [sktime]
+    objectives: [time_series, prediction]
+    problem_types: [forecasting]
+    supports_rules: [temporal_validation_required]
+  prophet_docs:
+    model_families: [time_series_forecasting, prophet]
+    software_ids: [Prophet]
+    objectives: [time_series, prediction]
+    problem_types: [forecasting]
+    supports_rules: [prophet_registered]
+  r_forecast_docs:
+    model_families: [time_series_forecasting]
+    software_ids: [R.forecast]
+    objectives: [time_series, prediction]
+    problem_types: [forecasting]
+    supports_rules: [arima_ets_registered]
+  r_fable_docs:
+    model_families: [time_series_forecasting, hierarchical_forecasting]
+    software_ids: [R.fable]
+    objectives: [time_series, prediction]
+    problem_types: [forecasting]
+    supports_rules: [tidy_forecasting_registered]
+  r_tsibble_docs:
+    model_families: [time_series_forecasting]
+    software_ids: [R.tsibble]
+    objectives: [time_series, prediction]
+    problem_types: [time_indexed_data]
+    supports_rules: [time_index_required]
+  sklearn_svm_user_guide:
+    model_families: [svm_svr]
+    software_ids: [sklearn.SVC, sklearn.SVR]
+    objectives: [prediction, classification]
+    problem_types: [regression, classification]
+    supports_rules: [tier2_registered_only]
+  sklearn_neighbors_user_guide:
+    model_families: [knn]
+    software_ids: [sklearn.KNeighborsClassifier, sklearn.KNeighborsRegressor]
+    objectives: [prediction, classification]
+    problem_types: [regression, classification]
+    supports_rules: [tier2_registered_only]
+  sklearn_naive_bayes_user_guide:
+    model_families: [naive_bayes]
+    software_ids: [sklearn.naive_bayes]
+    objectives: [classification, prediction]
+    problem_types: [classification]
+    supports_rules: [tier2_registered_only]
+  sklearn_lda_qda_user_guide:
+    model_families: [lda_qda]
+    software_ids: [sklearn.LDA, sklearn.QDA]
+    objectives: [classification, prediction]
+    problem_types: [classification]
+    supports_rules: [tier2_registered_only]
+  sklearn_gaussian_process:
+    model_families: [kernel_regression]
+    software_ids: [sklearn.GaussianProcessRegressor]
+    objectives: [prediction, uncertainty_quantification]
+    problem_types: [regression]
+    supports_rules: [tier2_registered_only]
+  sklearn_kde:
+    model_families: [kernel_regression]
+    software_ids: [sklearn.KernelDensity]
+    objectives: [prediction]
+    problem_types: [density_estimation]
+    supports_rules: [tier2_registered_only]
+  r_lme4_docs:
+    model_families: [mixed_effects_models]
+    software_ids: [R.lme4]
+    objectives: [classical_inference, prediction]
+    problem_types: [grouped_regression]
+    supports_rules: [grouped_data_requires_random_or_fixed_effect_structure]
+  r_stats_loess_docs:
+    model_families: [loess]
+    software_ids: [R.stats.loess]
+    objectives: [prediction, interpretable_ml]
+    problem_types: [regression]
+    supports_rules: [tier2_registered_only]
+  r_earth_docs:
+    model_families: [mars, splines]
+    software_ids: [R.earth]
+    objectives: [prediction, interpretable_ml]
+    problem_types: [regression, tabular]
+    supports_rules: [tier2_registered_only]
+  tabnet:
+    model_families: [tabnet]
+    software_ids: []
+    objectives: [prediction]
+    problem_types: [tabular]
+    supports_rules: [tier2_registered_only]
+  ft_transformer:
+    model_families: [ft_transformer]
+    software_ids: []
+    objectives: [prediction]
+    problem_types: [tabular]
+    supports_rules: [tier2_registered_only]
+  saint:
+    model_families: [saint]
+    software_ids: []
+    objectives: [prediction]
+    problem_types: [tabular]
+    supports_rules: [tier2_registered_only]
+  tabpfn:
+    model_families: [tabpfn]
+    software_ids: []
+    objectives: [prediction]
+    problem_types: [tabular_classification]
+    supports_rules: [tier2_registered_only]

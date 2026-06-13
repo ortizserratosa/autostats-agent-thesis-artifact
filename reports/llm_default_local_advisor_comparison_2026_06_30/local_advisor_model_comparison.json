@@ -1,0 +1,213 @@
+{
+  "dataset": "data/real/california_housing.csv",
+  "generated_at": "2026-06-30T18:06:56",
+  "request": "I care about predictive performance, but I do not want a black-box model unless the gain is substantial. Give me a robust workflow with 90 percent prediction intervals.",
+  "rows": [
+    {
+      "advisor_latency_seconds": 5.7e-05,
+      "advisor_model": null,
+      "advisor_provider": "deterministic",
+      "advisor_recommended_model": "regularized_linear_models",
+      "answer_validation_status": "llm_draft_accepted",
+      "comparison_id": "heuristic_current",
+      "decision_trade_offs": [
+        "The deterministic executor selected `hist_gradient_boosting` from the bounded candidate set using held-out metrics.",
+        "The best nonlinear candidate should be compared against the interpretable baseline `lasso`; the observed RMSE improvement is about 36.1% when both metrics are available.",
+        "The user's interpretability and audience needs increase the value of a reportable regularized baseline.",
+        "The user's performance priority gives extra weight to the empirical winner when the predictive gain is material.",
+        "The user's conservative risk posture favors avoiding unsupported or overconfident model claims.",
+        "Prediction intervals must be reported as split-conformal marginal intervals with empirical coverage and width.",
+        "The advisor recommendation differs from the executor winner because user-facing defensibility can differ from pure predictive rank.",
+        "High collinearity limits stable individual coefficient interpretation.",
+        "Heteroscedasticity requires robust inference caveats for linear-model claims."
+      ],
+      "evidence_ids": [
+        "sklearn_linear_model_user_guide",
+        "sklearn_ridge_docs",
+        "sklearn_ridgecv_docs",
+        "sklearn_elasticnetcv_docs",
+        "r_glmnet_docs",
+        "sklearn_pipeline_docs",
+        "sklearn_cross_validation_docs",
+        "sklearn_model_selection",
+        "sklearn_ensemble_user_guide",
+        "sklearn_hist_gradient_boosting_docs",
+        "sklearn_random_forest_regressor_docs",
+        "gbdt_vs_dl_tabular",
+        "mapie_docs",
+        "mapie_regression_docs",
+        "angelopoulos_bates_conformal",
+        "r_conformal_inference_docs",
+        "awesome_conformal",
+        "lei_distribution_free_regression",
+        "distribution_free_inference",
+        "ale_apley_zhu",
+        "tidymodels_docs"
+      ],
+      "executor_selected_model": "hist_gradient_boosting",
+      "final_answer_source": "llm_validated",
+      "intent_extraction_method": "heuristic_fallback",
+      "intent_profile": {
+        "advisor_model_requested": "deepseek-r1:32b",
+        "advisor_model_used": null,
+        "advisor_provider_requested": "deterministic",
+        "advisor_provider_used": null,
+        "ambiguities": [
+          "The request mentions prediction but may rely on the separate target-column input."
+        ],
+        "audience": "unclear",
+        "clarification_needed": true,
+        "clarification_reason": "The request mentions prediction but may rely on the separate target-column input.",
+        "compact_style_label": "conservative",
+        "confidence": 0.65,
+        "constraints_preferences": [
+          "Use a more complex model only if the executor shows a material predictive gain."
+        ],
+        "evidence_needed": [
+          "executor_metrics",
+          "model_documentation",
+          "conformal_prediction_evidence",
+          "coverage_caveats"
+        ],
+        "extraction_method": "heuristic_fallback",
+        "free_text_intent_summary": "The user appears to want a performance-sensitive, explainability-aware, conservative, interval-aware recommendation, with final model choice deferred until executor metrics, diagnostics, intervals, and evidence are available.",
+        "inferred_recommendation_style": "performance-sensitive, explainability-aware, conservative, interval-aware",
+        "interpretability_priority": "high",
+        "negative_preferences": [
+          "Avoid a black-box model unless the predictive gain is substantial."
+        ],
+        "original_request": "I care about predictive performance, but I do not want a black-box model unless the gain is substantial. Give me a robust workflow with 90 percent prediction intervals.",
+        "performance_priority": "high",
+        "requested_outputs": [
+          "model_recommendation",
+          "software_workflow",
+          "prediction_intervals"
+        ],
+        "risk_tolerance": "low",
+        "robustness_priority": "high",
+        "schema_warnings": [],
+        "simplicity_priority": "medium",
+        "software_preference": "no_preference",
+        "task_goal": "predictive tabular regression recommendation",
+        "uncertainty_priority": "high"
+      },
+      "latency_seconds": 131.589,
+      "recommendation_decision_method": "heuristic_fallback",
+      "repair_loop_used": false,
+      "run_dir": "reports/llm_default_local_advisor_comparison_2026_06_30/local_advisor_model_comparison_runs/heuristic_current"
+    },
+    {
+      "advisor_latency_seconds": 183.520761,
+      "advisor_model": "deepseek-r1:32b",
+      "advisor_provider": "ollama",
+      "advisor_recommended_model": "regularized_linear_models",
+      "answer_validation_status": "llm_failed_validation",
+      "comparison_id": "deepseek_local",
+      "decision_trade_offs": [
+        "The deterministic executor selected `hist_gradient_boosting` from the bounded candidate set using held-out metrics.",
+        "The best nonlinear candidate should be compared against the interpretable baseline `lasso`; the observed RMSE improvement is about 36.1% when both metrics are available.",
+        "The user's interpretability and audience needs increase the value of a reportable regularized baseline.",
+        "The user's performance priority gives extra weight to the empirical winner when the predictive gain is material.",
+        "The user's conservative risk posture favors avoiding unsupported or overconfident model claims."
+      ],
+      "evidence_ids": [
+        "sklearn_linear_model_user_guide",
+        "sklearn_ridge_docs",
+        "sklearn_ridgecv_docs",
+        "sklearn_elasticnetcv_docs",
+        "r_glmnet_docs",
+        "sklearn_pipeline_docs",
+        "sklearn_cross_validation_docs",
+        "sklearn_model_selection",
+        "sklearn_ensemble_user_guide",
+        "sklearn_hist_gradient_boosting_docs",
+        "sklearn_random_forest_regressor_docs",
+        "gbdt_vs_dl_tabular",
+        "mapie_docs",
+        "mapie_regression_docs",
+        "angelopoulos_bates_conformal",
+        "r_conformal_inference_docs",
+        "awesome_conformal",
+        "nested_cv_varma_simon",
+        "cawley_talbot_selection_bias",
+        "ale_apley_zhu",
+        "lei_distribution_free_regression",
+        "distribution_free_inference",
+        "applied_predictive_modeling",
+        "tidymodels_docs"
+      ],
+      "executor_selected_model": "hist_gradient_boosting",
+      "final_answer_source": "llm_failed_validation",
+      "intent_extraction_method": "llm_json_recovered",
+      "intent_profile": {
+        "advisor_model_requested": "deepseek-r1:32b",
+        "advisor_model_used": "deepseek-r1:32b",
+        "advisor_provider_requested": "ollama",
+        "advisor_provider_used": "ollama",
+        "ambiguities": [
+          "What constitutes a 'substantial' gain in performance?"
+        ],
+        "audience": "technical",
+        "clarification_needed": true,
+        "clarification_reason": "Clarify the threshold for 'substantial' performance gain to better align recommendations.",
+        "compact_style_label": "Robust, Interpretable Workflow with Uncertainty",
+        "confidence": 0.65,
+        "constraints_preferences": [
+          "Avoid black-box models unless performance gain is substantial",
+          "Prefer explainable methods"
+        ],
+        "evidence_needed": [
+          "Data quality and quantity",
+          "Domain knowledge for model selection",
+          "Computational resources"
+        ],
+        "extraction_method": "llm_json_recovered",
+        "free_text_intent_summary": "The user prioritizes predictive performance but prefers interpretable models over black-box approaches unless the performance gain is significant. They require a robust workflow with 90% prediction intervals for uncertainty estimation.",
+        "inferred_recommendation_style": "Detailed, with clear trade-offs between performance and interpretability.",
+        "interpretability_priority": "high",
+        "negative_preferences": [
+          "Overly complex or opaque models without significant benefits"
+        ],
+        "original_request": "I care about predictive performance, but I do not want a black-box model unless the gain is substantial. Give me a robust workflow with 90 percent prediction intervals.",
+        "performance_priority": "high",
+        "requested_outputs": [
+          "Robust predictive workflow description",
+          "Uncertainty quantification (90% prediction intervals)",
+          "Interpretable model options"
+        ],
+        "risk_tolerance": "medium",
+        "robustness_priority": "high",
+        "schema_warnings": [],
+        "simplicity_priority": "medium",
+        "software_preference": "no_preference",
+        "task_goal": "Develop a robust predictive modeling workflow that balances high predictive performance with interpretability and provides uncertainty quantification through prediction intervals.",
+        "uncertainty_priority": "medium"
+      },
+      "latency_seconds": 581.677,
+      "recommendation_decision_method": "llm_json_recovered",
+      "repair_loop_used": true,
+      "run_dir": "reports/llm_default_local_advisor_comparison_2026_06_30/local_advisor_model_comparison_runs/deepseek_local"
+    }
+  ],
+  "schema_version": 1,
+  "summary": {
+    "decision_methods": {
+      "deepseek_local": "llm_json_recovered",
+      "heuristic_current": "heuristic_fallback"
+    },
+    "intent_methods": {
+      "deepseek_local": "llm_json_recovered",
+      "heuristic_current": "heuristic_fallback"
+    },
+    "recommendations": {
+      "deepseek_local": "regularized_linear_models",
+      "heuristic_current": "regularized_linear_models"
+    },
+    "repair_loop_rows": 1,
+    "rows": 2,
+    "validated_answers": 1
+  },
+  "target": "med_house_value_100k",
+  "writer_model": "gemma3:12b",
+  "writer_provider": "ollama"
+}

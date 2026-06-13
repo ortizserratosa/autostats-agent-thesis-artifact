@@ -1,0 +1,45 @@
+{
+  "advisor_model_requested": "deepseek-r1:32b",
+  "advisor_model_used": "deepseek-r1:32b",
+  "advisor_provider_requested": "ollama",
+  "advisor_provider_used": "ollama",
+  "ambiguities": [
+    "unclear what constitutes a 'substantial' gain in performance",
+    "unclear if the user prefers specific types of uncertainty quantification beyond prediction intervals"
+  ],
+  "audience": "technical",
+  "clarification_needed": true,
+  "clarification_reason": "Clarify the threshold for 'substantial' performance gains to better align recommendations with user expectations.",
+  "compact_style_label": "Interpretable & Robust Workflow",
+  "confidence": 0.65,
+  "constraints_preferences": [
+    "prefer interpretable models unless performance gains are substantial",
+    "require 90% prediction intervals"
+  ],
+  "evidence_needed": [
+    "examples of workflows that balance interpretability and performance",
+    "benchmarks for substantial performance gains",
+    "methods for calculating reliable prediction intervals"
+  ],
+  "extraction_method": "llm_json_recovered",
+  "free_text_intent_summary": "The user prioritizes predictive performance but prefers interpretable models over black-box approaches unless there is a significant gain in performance. They require a robust workflow with 90% prediction intervals for uncertainty quantification.",
+  "inferred_recommendation_style": "Balanced between technical details and practical considerations, emphasizing transparency in model choices.",
+  "interpretability_priority": "high",
+  "negative_preferences": [
+    "avoid black-box models without significant performance benefits"
+  ],
+  "original_request": "I care about predictive performance, but I do not want a black-box model unless the gain is substantial. Give me a robust workflow with 90 percent prediction intervals.",
+  "performance_priority": "high",
+  "requested_outputs": [
+    "description of a robust workflow",
+    "methods for calculating prediction intervals",
+    "model recommendations that balance performance and interpretability"
+  ],
+  "risk_tolerance": "medium",
+  "robustness_priority": "high",
+  "schema_warnings": [],
+  "simplicity_priority": "medium",
+  "software_preference": "no_preference",
+  "task_goal": "Develop a robust predictive workflow that balances high performance with interpretability, providing uncertainty estimates through prediction intervals.",
+  "uncertainty_priority": "high"
+}

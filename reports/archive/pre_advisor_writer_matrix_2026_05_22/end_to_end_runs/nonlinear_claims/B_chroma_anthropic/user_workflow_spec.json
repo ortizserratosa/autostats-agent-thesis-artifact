@@ -1,0 +1,46 @@
+{
+  "allow_external_llm": false,
+  "allow_source_discovery": false,
+  "clarification_items": [],
+  "clarification_questions": [],
+  "dataset_path": "/Users/nacho/Documents/Career/Master/TFM3/data/demo/nonlinear_claims_regression.csv",
+  "event_column": null,
+  "group_column": null,
+  "id_columns": [],
+  "leakage_suspect_columns": [],
+  "missing_information": [],
+  "objective": [
+    "prediction",
+    "interpretable_ml",
+    "conformal_prediction"
+  ],
+  "preferred_ecosystem": "python",
+  "problem_type": "regression",
+  "required_diagnostics": [
+    "baseline_metrics",
+    "calibration_split",
+    "cross_validation",
+    "empirical_coverage",
+    "exchangeability_statement",
+    "leakage_scan",
+    "residual_diagnostics",
+    "target_coverage",
+    "train_test_split"
+  ],
+  "required_outputs": [
+    "coverage_metrics",
+    "diagnostics",
+    "evidence",
+    "prediction_intervals",
+    "summary",
+    "validator_report",
+    "workflow_spec"
+  ],
+  "target": "annual_claim_cost",
+  "target_coverage": 0.9,
+  "time_column": null,
+  "treatment_column": null,
+  "user_request": "Recommend a predictive workflow for annual insurance claim cost, compare linear and nonlinear models, and explain prediction intervals.",
+  "workflow_id": "wf_89a0c5e25d40",
+  "workflow_ready": true
+}

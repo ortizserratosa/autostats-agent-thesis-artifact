@@ -1,0 +1,7 @@
+We recommend using either Ridge or ElasticNet regression. These models are a good starting point for your tabular regression problem because they stabilize predictions when you have correlated predictors, which we detected (max VIF=24.52). You can implement this in R using the `glmnet` or `tidymodels` packages, or in Python using scikit-learn's `RidgeCV` and `ElasticNetCV` within a pipeline.
+
+Here's a general workflow: in R, use `rsample` to create split-aware resamples, then apply `glmnet` or tidymodels for tuning. In Python, build a `ColumnTransformer` for preprocessing, then fit `RidgeCV` and `ElasticNetCV` inside a scikit-learn `Pipeline` with cross-validation.  Compare these against HistGradientBoostingRegressor and RandomForestRegressor on a held-out test set. If you need prediction intervals, calibrate split conformal residual intervals on data separate from your training data using MAPIE in Python or `conformalInference` in R.
+
+Keep in mind that these models provide predictions, not cause-and-effect explanations. Also, while we've blocked unqualified interpretation of OLS coefficients due to multicollinearity, tree-based models like HistGradientBoostingRegressor and RandomForestRegressor should only be used if they demonstrably outperform simpler baselines.
+
+To get started, check out the scikit-learn documentation for pipelines, RidgeCV, and ElasticNetCV (in Python) or the `glmnet` and `tidymodels` documentation (in R).  We also used `sklearn_linear_model_user_guide` and `r_glmnet_docs` to inform this recommendation.

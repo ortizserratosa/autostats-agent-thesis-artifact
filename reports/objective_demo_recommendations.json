@@ -1,0 +1,434 @@
+{
+  "classical_inference": {
+    "classification": {
+      "admissible_model_families": [
+        "glm_with_robust_covariance",
+        "ols_with_diagnostics",
+        "robust_linear_models"
+      ],
+      "confidence": "high",
+      "forbidden_claims": [
+        "Do not interpret coefficients as stable under severe multicollinearity.",
+        "Do not use classical OLS inference under heteroscedasticity without robust covariance."
+      ],
+      "missing_information": [],
+      "objective_tags": [
+        "classical_inference"
+      ],
+      "primary_objective": "classical_inference",
+      "required_diagnostics": [
+        "heteroscedasticity_test",
+        "influence_diagnostics",
+        "residual_diagnostics",
+        "vif"
+      ]
+    },
+    "recommendation": {
+      "blocked_claims": [
+        "stable individual coefficient interpretation",
+        "classical OLS p-values",
+        "causal effects"
+      ],
+      "diagnostic_flags": {
+        "breusch_pagan_pvalue": 0.03998828842486466,
+        "max_vif": 359.774733805003
+      },
+      "model": "OLS with HC3 robust covariance for limited inference",
+      "rationale": "Robust covariance is appropriate when heteroscedasticity is detected, but severe multicollinearity blocks stable individual coefficient interpretation.",
+      "status": "partially_allowed_with_caveats"
+    },
+    "request": "Estimate coefficients with p-values, confidence intervals, and robust standard errors.",
+    "software_recommendations": [
+      {
+        "caveats": [
+          "Do not interpret individual coefficients causally or mechanistically without identification and stability checks.",
+          "Ridge may be recommended for stability even when predictive improvement over OLS is marginal."
+        ],
+        "evidence_source_ids": [
+          "sklearn_ridge_docs",
+          "ridge_hoerl_kennard",
+          "elastic_net_zou_hastie",
+          "r_glmnet_docs"
+        ],
+        "implementation_notes": [
+          "Fit preprocessing inside the cross-validation pipeline.",
+          "Report selected alpha and validation metrics."
+        ],
+        "method_family": "regularized_linear_model",
+        "objective": "classical_inference",
+        "primary_python_tools": [
+          "scikit-learn Pipeline",
+          "StandardScaler",
+          "RidgeCV",
+          "ElasticNetCV"
+        ],
+        "primary_r_tools": [
+          "glmnet",
+          "tidymodels workflows"
+        ],
+        "recommended_default": "Python: scikit-learn Pipeline + StandardScaler + RidgeCV for the MVP demo."
+      },
+      {
+        "caveats": [
+          "Robust covariance does not fix omitted-variable bias, misspecification, multicollinearity, or influential observations."
+        ],
+        "evidence_source_ids": [
+          "statsmodels_regression_diagnostics",
+          "white_hc_covariance",
+          "r_sandwich_docs",
+          "r_lmtest_docs"
+        ],
+        "implementation_notes": [
+          "Run residual and influence diagnostics before inference.",
+          "Report robust standard errors when heteroscedasticity is detected."
+        ],
+        "method_family": "robust_linear_inference",
+        "objective": "classical_inference",
+        "primary_python_tools": [
+          "statsmodels OLS",
+          "cov_type='HC3'",
+          "OLSInfluence"
+        ],
+        "primary_r_tools": [
+          "lm",
+          "sandwich",
+          "lmtest",
+          "fixest"
+        ],
+        "recommended_default": "Python: statsmodels OLS with HC3 robust covariance when classical inference is needed."
+      }
+    ]
+  },
+  "conformal_prediction": {
+    "classification": {
+      "admissible_model_families": [
+        "calibrated_classifiers",
+        "conformalized_quantile_regression",
+        "gbdt",
+        "regularized_linear_models",
+        "split_conformal",
+        "tree_ensembles"
+      ],
+      "confidence": "medium",
+      "forbidden_claims": [
+        "Do not claim conditional coverage without method-specific evidence.",
+        "Do not make causal claims from predictive association alone.",
+        "Do not report test performance after tuning on the test set."
+      ],
+      "missing_information": [],
+      "objective_tags": [
+        "prediction",
+        "uncertainty_quantification",
+        "conformal_prediction",
+        "tabular_ml"
+      ],
+      "primary_objective": "conformal_prediction",
+      "required_diagnostics": [
+        "baseline_metrics",
+        "calibration_split",
+        "cross_validation",
+        "empirical_coverage",
+        "exchangeability_statement",
+        "leakage_scan",
+        "target_coverage",
+        "train_test_split"
+      ]
+    },
+    "recommendation": {
+      "blocked_claims": [
+        "coverage guarantee without calibration split",
+        "conditional coverage without stronger method-specific evidence"
+      ],
+      "model": "ridge plus split conformal wrapper",
+      "rationale": "Conformal prediction requires a separate calibration design, target coverage, empirical coverage, interval width, and exchangeability statement.",
+      "status": "blocked_until_interval_workflow_is_run"
+    },
+    "request": "Generate conformal prediction intervals with target coverage for tabular regression.",
+    "software_recommendations": [
+      {
+        "caveats": [
+          "Do not interpret individual coefficients causally or mechanistically without identification and stability checks.",
+          "Ridge may be recommended for stability even when predictive improvement over OLS is marginal."
+        ],
+        "evidence_source_ids": [
+          "sklearn_ridge_docs",
+          "ridge_hoerl_kennard",
+          "elastic_net_zou_hastie",
+          "r_glmnet_docs"
+        ],
+        "implementation_notes": [
+          "Fit preprocessing inside the cross-validation pipeline.",
+          "Report selected alpha and validation metrics."
+        ],
+        "method_family": "regularized_linear_model",
+        "objective": "conformal_prediction",
+        "primary_python_tools": [
+          "scikit-learn Pipeline",
+          "StandardScaler",
+          "RidgeCV",
+          "ElasticNetCV"
+        ],
+        "primary_r_tools": [
+          "glmnet",
+          "tidymodels workflows"
+        ],
+        "recommended_default": "Python: scikit-learn Pipeline + StandardScaler + RidgeCV for the MVP demo."
+      },
+      {
+        "caveats": [
+          "Robust covariance does not fix omitted-variable bias, misspecification, multicollinearity, or influential observations."
+        ],
+        "evidence_source_ids": [
+          "statsmodels_regression_diagnostics",
+          "white_hc_covariance",
+          "r_sandwich_docs",
+          "r_lmtest_docs"
+        ],
+        "implementation_notes": [
+          "Run residual and influence diagnostics before inference.",
+          "Report robust standard errors when heteroscedasticity is detected."
+        ],
+        "method_family": "robust_linear_inference",
+        "objective": "conformal_prediction",
+        "primary_python_tools": [
+          "statsmodels OLS",
+          "cov_type='HC3'",
+          "OLSInfluence"
+        ],
+        "primary_r_tools": [
+          "lm",
+          "sandwich",
+          "lmtest",
+          "fixest"
+        ],
+        "recommended_default": "Python: statsmodels OLS with HC3 robust covariance when classical inference is needed."
+      },
+      {
+        "caveats": [
+          "State exchangeability assumptions; do not claim conditional coverage without stronger evidence."
+        ],
+        "evidence_source_ids": [
+          "mapie_docs",
+          "angelopoulos_bates_conformal",
+          "cqr",
+          "r_conformal_inference_docs"
+        ],
+        "implementation_notes": [
+          "Keep calibration data separate from model fitting/tuning.",
+          "Report target coverage, empirical coverage, and interval width."
+        ],
+        "method_family": "conformal_wrapper",
+        "objective": "conformal_prediction",
+        "primary_python_tools": [
+          "MAPIE",
+          "custom split conformal wrapper",
+          "crepes"
+        ],
+        "primary_r_tools": [
+          "conformalInference"
+        ],
+        "recommended_default": "Python: MAPIE or a simple split conformal wrapper for prediction intervals."
+      }
+    ]
+  },
+  "interpretable_ml": {
+    "classification": {
+      "admissible_model_families": [
+        "calibrated_classifiers",
+        "gam",
+        "gbdt",
+        "model_inspection",
+        "monotonic_gbdt",
+        "regularized_linear_models",
+        "sparse_regularized_models",
+        "tree_ensembles"
+      ],
+      "confidence": "high",
+      "forbidden_claims": [
+        "Do not make causal claims from predictive association alone.",
+        "Do not report test performance after tuning on the test set."
+      ],
+      "missing_information": [],
+      "objective_tags": [
+        "prediction",
+        "interpretable_ml",
+        "tabular_ml"
+      ],
+      "primary_objective": "interpretable_ml",
+      "required_diagnostics": [
+        "baseline_metrics",
+        "cross_validation",
+        "leakage_scan",
+        "train_test_split"
+      ]
+    },
+    "recommendation": {
+      "blocked_claims": [
+        "causal feature effects",
+        "unqualified black-box importance"
+      ],
+      "model": "regularized linear model or GAM candidate",
+      "rationale": "Ridge is stable but not fully interpretable for individual effects under collinearity; a GAM may help nonlinear effect visualization but needs validation and caveats.",
+      "status": "candidate_only"
+    },
+    "request": "Build an interpretable model for nonlinear tabular regression with feature effects.",
+    "software_recommendations": [
+      {
+        "caveats": [
+          "Do not interpret individual coefficients causally or mechanistically without identification and stability checks.",
+          "Ridge may be recommended for stability even when predictive improvement over OLS is marginal."
+        ],
+        "evidence_source_ids": [
+          "sklearn_ridge_docs",
+          "ridge_hoerl_kennard",
+          "elastic_net_zou_hastie",
+          "r_glmnet_docs"
+        ],
+        "implementation_notes": [
+          "Fit preprocessing inside the cross-validation pipeline.",
+          "Report selected alpha and validation metrics."
+        ],
+        "method_family": "regularized_linear_model",
+        "objective": "interpretable_ml",
+        "primary_python_tools": [
+          "scikit-learn Pipeline",
+          "StandardScaler",
+          "RidgeCV",
+          "ElasticNetCV"
+        ],
+        "primary_r_tools": [
+          "glmnet",
+          "tidymodels workflows"
+        ],
+        "recommended_default": "Python: scikit-learn Pipeline + StandardScaler + RidgeCV for the MVP demo."
+      },
+      {
+        "caveats": [
+          "Robust covariance does not fix omitted-variable bias, misspecification, multicollinearity, or influential observations."
+        ],
+        "evidence_source_ids": [
+          "statsmodels_regression_diagnostics",
+          "white_hc_covariance",
+          "r_sandwich_docs",
+          "r_lmtest_docs"
+        ],
+        "implementation_notes": [
+          "Run residual and influence diagnostics before inference.",
+          "Report robust standard errors when heteroscedasticity is detected."
+        ],
+        "method_family": "robust_linear_inference",
+        "objective": "interpretable_ml",
+        "primary_python_tools": [
+          "statsmodels OLS",
+          "cov_type='HC3'",
+          "OLSInfluence"
+        ],
+        "primary_r_tools": [
+          "lm",
+          "sandwich",
+          "lmtest",
+          "fixest"
+        ],
+        "recommended_default": "Python: statsmodels OLS with HC3 robust covariance when classical inference is needed."
+      }
+    ]
+  },
+  "prediction": {
+    "classification": {
+      "admissible_model_families": [
+        "calibrated_classifiers",
+        "gbdt",
+        "regularized_linear_models",
+        "tree_ensembles"
+      ],
+      "confidence": "high",
+      "forbidden_claims": [
+        "Do not make causal claims from predictive association alone.",
+        "Do not report test performance after tuning on the test set."
+      ],
+      "missing_information": [],
+      "objective_tags": [
+        "prediction",
+        "tabular_ml"
+      ],
+      "primary_objective": "prediction",
+      "required_diagnostics": [
+        "baseline_metrics",
+        "cross_validation",
+        "leakage_scan",
+        "train_test_split"
+      ]
+    },
+    "recommendation": {
+      "blocked_claims": [
+        "causal interpretation",
+        "test-set tuning",
+        "unstable OLS coefficient interpretation"
+      ],
+      "model": "ridge",
+      "rationale": "Use the Validator-approved synthetic-demo model; describe Ridge as conservative because RMSE improvement over OLS is marginal.",
+      "status": "approved"
+    },
+    "request": "Predict tabular regression outcomes with cross-validation and leakage prevention.",
+    "software_recommendations": [
+      {
+        "caveats": [
+          "Do not interpret individual coefficients causally or mechanistically without identification and stability checks.",
+          "Ridge may be recommended for stability even when predictive improvement over OLS is marginal."
+        ],
+        "evidence_source_ids": [
+          "sklearn_ridge_docs",
+          "ridge_hoerl_kennard",
+          "elastic_net_zou_hastie",
+          "r_glmnet_docs"
+        ],
+        "implementation_notes": [
+          "Fit preprocessing inside the cross-validation pipeline.",
+          "Report selected alpha and validation metrics."
+        ],
+        "method_family": "regularized_linear_model",
+        "objective": "prediction",
+        "primary_python_tools": [
+          "scikit-learn Pipeline",
+          "StandardScaler",
+          "RidgeCV",
+          "ElasticNetCV"
+        ],
+        "primary_r_tools": [
+          "glmnet",
+          "tidymodels workflows"
+        ],
+        "recommended_default": "Python: scikit-learn Pipeline + StandardScaler + RidgeCV for the MVP demo."
+      },
+      {
+        "caveats": [
+          "Robust covariance does not fix omitted-variable bias, misspecification, multicollinearity, or influential observations."
+        ],
+        "evidence_source_ids": [
+          "statsmodels_regression_diagnostics",
+          "white_hc_covariance",
+          "r_sandwich_docs",
+          "r_lmtest_docs"
+        ],
+        "implementation_notes": [
+          "Run residual and influence diagnostics before inference.",
+          "Report robust standard errors when heteroscedasticity is detected."
+        ],
+        "method_family": "robust_linear_inference",
+        "objective": "prediction",
+        "primary_python_tools": [
+          "statsmodels OLS",
+          "cov_type='HC3'",
+          "OLSInfluence"
+        ],
+        "primary_r_tools": [
+          "lm",
+          "sandwich",
+          "lmtest",
+          "fixest"
+        ],
+        "recommended_default": "Python: statsmodels OLS with HC3 robust covariance when classical inference is needed."
+      }
+    ]
+  }
+}

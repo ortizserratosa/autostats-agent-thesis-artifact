@@ -1,0 +1,557 @@
+{
+  "dataset": {
+    "column_count": 13,
+    "dataset_path": "/Users/nacho/Documents/Career/Master/TFM3/data/real/bike_sharing_day.csv",
+    "objectives": [
+      "prediction",
+      "interpretable_ml",
+      "conformal_prediction",
+      "tabular_ml"
+    ],
+    "problem_type": "regression",
+    "row_count": 731,
+    "target": "total_rentals",
+    "target_coverage": 0.9
+  },
+  "dataset_path": "/Users/nacho/Documents/Career/Master/TFM3/data/real/bike_sharing_day.csv",
+  "diagnostics": {
+    "breusch_pagan_pvalue": 1.2423091972598366e-09,
+    "breusch_pagan_statistic": 64.67149543812631,
+    "calibration_size": 146,
+    "categorical_feature_count": 0,
+    "condition_number": 29.629657453786194,
+    "cooks_threshold": 0.0091324200913242,
+    "diagnostic_feature_space": "numeric_only",
+    "feature_columns": [
+      "season",
+      "year",
+      "month",
+      "holiday",
+      "weekday",
+      "workingday",
+      "weather_situation",
+      "temperature_normalized",
+      "feeling_temperature_normalized",
+      "humidity_normalized",
+      "windspeed"
+    ],
+    "features": [
+      "numeric__season",
+      "numeric__year",
+      "numeric__month",
+      "numeric__holiday",
+      "numeric__weekday",
+      "numeric__workingday",
+      "numeric__weather_situation",
+      "numeric__temperature_normalized",
+      "numeric__feeling_temperature_normalized",
+      "numeric__humidity_normalized",
+      "numeric__windspeed"
+    ],
+    "hc3_required": true,
+    "heteroscedasticity_detected": true,
+    "high_cardinality_categorical_columns": [],
+    "high_influence_count": 32,
+    "high_leverage_count": 28,
+    "high_missingness_columns": [],
+    "largest_classical_pvalue": 0.5925546228342791,
+    "largest_hc3_pvalue": 0.6845670900268104,
+    "leakage_features_detected": [],
+    "leverage_threshold": 0.0547945205479452,
+    "max_abs_pairwise_correlation": 0.9965385136258132,
+    "max_abs_pairwise_correlation_pair": [
+      "temperature_normalized",
+      "feeling_temperature_normalized"
+    ],
+    "max_cooks_distance": 0.10402375816151048,
+    "max_leverage": 0.17990532230037365,
+    "max_vif": 1316.3538978155427,
+    "n_observations": 438,
+    "numeric_feature_count": 11,
+    "ols_adj_r_squared": 0.7791893929673374,
+    "ols_r_squared": 0.784747554700425,
+    "potential_id_columns": [],
+    "potential_time_columns": [
+      "date"
+    ],
+    "random_seed": 42,
+    "rows_dropped_missing_target": 0,
+    "target": "total_rentals",
+    "test_size": 147,
+    "train_size": 438,
+    "vif": [
+      {
+        "feature": "feeling_temperature_normalized",
+        "vif": 1316.3538978155427
+      },
+      {
+        "feature": "temperature_normalized",
+        "vif": 1157.9156529627078
+      },
+      {
+        "feature": "humidity_normalized",
+        "vif": 29.87576314837088
+      },
+      {
+        "feature": "season",
+        "vif": 21.68162114045217
+      },
+      {
+        "feature": "month",
+        "vif": 15.33757206746905
+      },
+      {
+        "feature": "weather_situation",
+        "vif": 12.991988824027136
+      },
+      {
+        "feature": "windspeed",
+        "vif": 5.503855929359583
+      },
+      {
+        "feature": "workingday",
+        "vif": 3.2446098590013075
+      },
+      {
+        "feature": "weekday",
+        "vif": 3.136742873250124
+      },
+      {
+        "feature": "year",
+        "vif": 2.177726448608364
+      },
+      {
+        "feature": "holiday",
+        "vif": 1.1065725840222844
+      }
+    ]
+  },
+  "leaderboard": [
+    {
+      "average_interval_width": 1893.964104442868,
+      "empirical_coverage": 0.891156462585034,
+      "latency_seconds": 0.20361525000043912,
+      "model": "hist_gradient_boosting",
+      "r2": 0.8982266685726846,
+      "rmse": 638.8263294045778,
+      "selected": true
+    },
+    {
+      "average_interval_width": 2133.4750000000004,
+      "empirical_coverage": 0.9251700680272109,
+      "latency_seconds": 0.11273925000023155,
+      "model": "random_forest",
+      "r2": 0.8779573256511771,
+      "rmse": 699.5546857270731,
+      "selected": false
+    },
+    {
+      "average_interval_width": 2378.529137362324,
+      "empirical_coverage": 0.891156462585034,
+      "latency_seconds": 0.024846667000019806,
+      "model": "ridge",
+      "r2": 0.8259117858069063,
+      "rmse": 835.5077777878613,
+      "selected": false
+    },
+    {
+      "average_interval_width": 2403.666915732658,
+      "empirical_coverage": 0.8979591836734694,
+      "latency_seconds": 0.0026632499993866077,
+      "model": "ols",
+      "r2": 0.8257129148085958,
+      "rmse": 835.9848659143587,
+      "selected": false
+    },
+    {
+      "average_interval_width": 2332.2770015870033,
+      "empirical_coverage": 0.8775510204081632,
+      "latency_seconds": 0.008128165998641634,
+      "model": "lasso",
+      "r2": 0.8250826864823673,
+      "rmse": 837.4949775616304,
+      "selected": false
+    }
+  ],
+  "models": {
+    "hist_gradient_boosting": {
+      "average_interval_width": 1893.964104442868,
+      "calibration_size": 146,
+      "conformal_q_hat": 946.9820522214341,
+      "cv_rmse_mean": 695.9528801814942,
+      "cv_rmse_std": 48.47516543430536,
+      "empirical_coverage": 0.891156462585034,
+      "generalization_gap": 0.3385848735618457,
+      "latency_seconds": 0.20361525000043912,
+      "learning_rate": 0.05,
+      "max_depth": 3,
+      "max_iter": 240,
+      "median_interval_width": 1893.9641044428681,
+      "min_samples_leaf": 10,
+      "model_family": "gbdt",
+      "target_coverage": 0.9,
+      "test_mae": 440.6388134968013,
+      "test_r2": 0.8982266685726846,
+      "test_rmse": 638.8263294045778,
+      "test_size": 147,
+      "train_mae": 306.77802295420236,
+      "train_r2": 0.9534911120356386,
+      "train_rmse": 422.5293974351508
+    },
+    "lasso": {
+      "alpha": 10.0,
+      "average_interval_width": 2332.2770015870033,
+      "calibration_size": 146,
+      "conformal_q_hat": 1166.1385007935014,
+      "cv_rmse_mean": 931.4112223568666,
+      "cv_rmse_std": 110.9253441102183,
+      "empirical_coverage": 0.8775510204081632,
+      "generalization_gap": -0.08684476323779419,
+      "latency_seconds": 0.008128165998641634,
+      "median_interval_width": 2332.277001587003,
+      "model_family": "linear_regularized",
+      "target_coverage": 0.9,
+      "test_mae": 628.0362791599507,
+      "test_r2": 0.8250826864823673,
+      "test_rmse": 837.4949775616304,
+      "test_size": 147,
+      "train_mae": 669.3056893401854,
+      "train_r2": 0.7841651589846171,
+      "train_rmse": 910.227030600812
+    },
+    "ols": {
+      "average_interval_width": 2403.666915732658,
+      "calibration_size": 146,
+      "conformal_q_hat": 1201.833457866329,
+      "cv_rmse_mean": 933.1804628831551,
+      "cv_rmse_std": 110.63030630985887,
+      "empirical_coverage": 0.8979591836734694,
+      "generalization_gap": -0.08733804553418151,
+      "hc3_required": true,
+      "inference_covariance": "HC3",
+      "latency_seconds": 0.0026632499993866077,
+      "median_interval_width": 2403.666915732658,
+      "model_family": "linear_baseline",
+      "target_coverage": 0.9,
+      "test_mae": 623.9447002894494,
+      "test_r2": 0.8257129148085958,
+      "test_rmse": 835.9848659143587,
+      "test_size": 147,
+      "train_mae": 669.0983717016024,
+      "train_r2": 0.784747554700425,
+      "train_rmse": 908.9981501994736
+    },
+    "random_forest": {
+      "average_interval_width": 2133.4750000000004,
+      "calibration_size": 146,
+      "conformal_q_hat": 1066.7375000000002,
+      "cv_rmse_mean": 733.9608588592499,
+      "cv_rmse_std": 79.46417738136704,
+      "empirical_coverage": 0.9251700680272109,
+      "generalization_gap": 0.6110104306444896,
+      "latency_seconds": 0.11273925000023155,
+      "max_depth": null,
+      "median_interval_width": 2133.4750000000004,
+      "min_samples_leaf": 1,
+      "model_family": "tree_ensemble",
+      "n_estimators": 160,
+      "target_coverage": 0.9,
+      "test_mae": 443.6522959183673,
+      "test_r2": 0.8779573256511771,
+      "test_rmse": 699.5546857270731,
+      "test_size": 147,
+      "train_mae": 189.04387842465752,
+      "train_r2": 0.9807095949540015,
+      "train_rmse": 272.11947594160364
+    },
+    "ridge": {
+      "alpha": 10.0,
+      "average_interval_width": 2378.529137362324,
+      "calibration_size": 146,
+      "conformal_q_hat": 1189.264568681162,
+      "cv_rmse_mean": 935.124584603506,
+      "cv_rmse_std": 110.68757946106523,
+      "empirical_coverage": 0.891156462585034,
+      "generalization_gap": -0.09072603764921504,
+      "latency_seconds": 0.024846667000019806,
+      "median_interval_width": 2378.529137362324,
+      "model_family": "linear_regularized",
+      "target_coverage": 0.9,
+      "test_mae": 628.7136667616173,
+      "test_r2": 0.8259117858069063,
+      "test_rmse": 835.5077777878613,
+      "test_size": 147,
+      "train_mae": 671.3289789276336,
+      "train_r2": 0.7836512200135398,
+      "train_rmse": 911.3100878916548
+    }
+  },
+  "recommendation": "hist_gradient_boosting",
+  "recommendation_reason": "hist_gradient_boosting achieved the strongest held-out ranking after comparing RMSE, conformal calibration, interval width, and latency.",
+  "retrieval_backend": {
+    "fallback_reason": null,
+    "fallback_used": false,
+    "indexed_chunks": 2374,
+    "requested_backend": "jsonl",
+    "retrieval_backend_requested": "jsonl",
+    "retrieval_backend_used": "jsonl_lexical",
+    "retrieval_fallback_reason": null,
+    "retrieval_fallback_used": false,
+    "retrieved_chunks": 10,
+    "top_k": 10,
+    "used_backend": "jsonl_lexical"
+  },
+  "schema_profile": {
+    "categorical_features": [],
+    "column_count": 13,
+    "columns": [
+      {
+        "dtype": "str",
+        "example_values": [
+          "2011-01-01",
+          "2011-01-02",
+          "2011-01-03"
+        ],
+        "inferred_role": "time",
+        "missing_fraction": 0.0,
+        "name": "date",
+        "unique_count": 731
+      },
+      {
+        "dtype": "int64",
+        "example_values": [
+          "1",
+          "1",
+          "1"
+        ],
+        "inferred_role": "numeric",
+        "missing_fraction": 0.0,
+        "name": "season",
+        "unique_count": 4
+      },
+      {
+        "dtype": "int64",
+        "example_values": [
+          "0",
+          "0",
+          "0"
+        ],
+        "inferred_role": "numeric",
+        "missing_fraction": 0.0,
+        "name": "year",
+        "unique_count": 2
+      },
+      {
+        "dtype": "int64",
+        "example_values": [
+          "1",
+          "1",
+          "1"
+        ],
+        "inferred_role": "numeric",
+        "missing_fraction": 0.0,
+        "name": "month",
+        "unique_count": 12
+      },
+      {
+        "dtype": "int64",
+        "example_values": [
+          "0",
+          "0",
+          "0"
+        ],
+        "inferred_role": "numeric",
+        "missing_fraction": 0.0,
+        "name": "holiday",
+        "unique_count": 2
+      },
+      {
+        "dtype": "int64",
+        "example_values": [
+          "6",
+          "0",
+          "1"
+        ],
+        "inferred_role": "numeric",
+        "missing_fraction": 0.0,
+        "name": "weekday",
+        "unique_count": 7
+      },
+      {
+        "dtype": "int64",
+        "example_values": [
+          "0",
+          "0",
+          "1"
+        ],
+        "inferred_role": "numeric",
+        "missing_fraction": 0.0,
+        "name": "workingday",
+        "unique_count": 2
+      },
+      {
+        "dtype": "int64",
+        "example_values": [
+          "2",
+          "2",
+          "1"
+        ],
+        "inferred_role": "numeric",
+        "missing_fraction": 0.0,
+        "name": "weather_situation",
+        "unique_count": 3
+      },
+      {
+        "dtype": "float64",
+        "example_values": [
+          "0.344167",
+          "0.363478",
+          "0.196364"
+        ],
+        "inferred_role": "numeric",
+        "missing_fraction": 0.0,
+        "name": "temperature_normalized",
+        "unique_count": 499
+      },
+      {
+        "dtype": "float64",
+        "example_values": [
+          "0.363625",
+          "0.353739",
+          "0.189405"
+        ],
+        "inferred_role": "numeric",
+        "missing_fraction": 0.0,
+        "name": "feeling_temperature_normalized",
+        "unique_count": 690
+      },
+      {
+        "dtype": "float64",
+        "example_values": [
+          "0.805833",
+          "0.696087",
+          "0.437273"
+        ],
+        "inferred_role": "numeric",
+        "missing_fraction": 0.0,
+        "name": "humidity_normalized",
+        "unique_count": 595
+      },
+      {
+        "dtype": "float64",
+        "example_values": [
+          "0.160446",
+          "0.248539",
+          "0.248309"
+        ],
+        "inferred_role": "numeric",
+        "missing_fraction": 0.0,
+        "name": "windspeed",
+        "unique_count": 650
+      },
+      {
+        "dtype": "int64",
+        "example_values": [
+          "985",
+          "801",
+          "1349"
+        ],
+        "inferred_role": "numeric",
+        "missing_fraction": 0.0,
+        "name": "total_rentals",
+        "unique_count": 696
+      }
+    ],
+    "high_cardinality_categorical_columns": [],
+    "high_missingness_columns": [],
+    "numeric_features": [
+      "season",
+      "year",
+      "month",
+      "holiday",
+      "weekday",
+      "workingday",
+      "weather_situation",
+      "temperature_normalized",
+      "feeling_temperature_normalized",
+      "humidity_normalized",
+      "windspeed"
+    ],
+    "potential_id_columns": [],
+    "potential_time_columns": [
+      "date"
+    ],
+    "row_count": 731,
+    "target_summary": {
+      "dtype": "int64",
+      "is_numeric": true,
+      "missing_fraction": 0.0,
+      "present": true,
+      "target": "total_rentals",
+      "unique_count": 696
+    }
+  },
+  "software_recommendations": [
+    {
+      "caveats": [
+        "Do not interpret individual coefficients causally or mechanistically without identification and stability checks.",
+        "Ridge may be recommended for stability even when predictive improvement over OLS is marginal."
+      ],
+      "evidence_source_ids": [
+        "sklearn_ridge_docs",
+        "ridge_hoerl_kennard",
+        "elastic_net_zou_hastie",
+        "r_glmnet_docs"
+      ],
+      "implementation_notes": [
+        "Fit preprocessing inside the cross-validation pipeline.",
+        "Report selected alpha and validation metrics."
+      ],
+      "method_family": "regularized_linear_model",
+      "objective": "prediction",
+      "primary_python_tools": [
+        "scikit-learn Pipeline",
+        "StandardScaler",
+        "RidgeCV",
+        "ElasticNetCV"
+      ],
+      "primary_r_tools": [
+        "glmnet",
+        "tidymodels workflows"
+      ],
+      "recommended_default": "Python: scikit-learn Pipeline + StandardScaler + RidgeCV for the MVP demo."
+    },
+    {
+      "caveats": [
+        "Robust covariance does not fix omitted-variable bias, misspecification, multicollinearity, or influential observations."
+      ],
+      "evidence_source_ids": [
+        "statsmodels_regression_diagnostics",
+        "white_hc_covariance",
+        "r_sandwich_docs",
+        "r_lmtest_docs"
+      ],
+      "implementation_notes": [
+        "Run residual and influence diagnostics before inference.",
+        "Report robust standard errors when heteroscedasticity is detected."
+      ],
+      "method_family": "robust_linear_inference",
+      "objective": "prediction",
+      "primary_python_tools": [
+        "statsmodels OLS",
+        "cov_type='HC3'",
+        "OLSInfluence"
+      ],
+      "primary_r_tools": [
+        "lm",
+        "sandwich",
+        "lmtest",
+        "fixest"
+      ],
+      "recommended_default": "Python: statsmodels OLS with HC3 robust covariance when classical inference is needed."
+    }
+  ],
+  "target": "total_rentals",
+  "workflow_path": "generalized_regression_dataset",
+  "workflow_ready": true
+}

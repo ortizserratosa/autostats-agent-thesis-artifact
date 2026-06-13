@@ -1,0 +1,1 @@
+I could not produce a validated natural-language answer because the configured ollama provider failed unexpectedly. The structured recommendation is still available in the technical details and downloadable reports. Reported issue: Ollama call failed: timed out

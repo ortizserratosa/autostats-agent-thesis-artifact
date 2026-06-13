@@ -1,0 +1,41 @@
+{
+  "advisor_model_requested": "deepseek-r1:32b",
+  "advisor_model_used": "deepseek-r1:32b",
+  "advisor_provider_requested": "ollama",
+  "advisor_provider_used": "ollama",
+  "ambiguities": [
+    "Unclear whether the data has temporal or other specific characteristics that might influence model choice.",
+    "No information about potential constraints on model complexity or interpretability beyond the stated preferences."
+  ],
+  "audience": "nontechnical",
+  "clarification_needed": true,
+  "clarification_reason": "Additional details about the dataset characteristics and specific requirements for prediction intervals would help refine the recommendation.",
+  "compact_style_label": "Uncertainty-focused prediction",
+  "confidence": 0.65,
+  "constraints_preferences": [
+    "R workflow if defensible"
+  ],
+  "evidence_needed": [
+    "More details about the distribution of exam scores and potential predictors.",
+    "Clarification on whether the prediction intervals should be conditional (based on predictors) or unconditional.",
+    "Information on the size and quality of the dataset."
+  ],
+  "extraction_method": "llm_json_recovered",
+  "free_text_intent_summary": "The user wants to predict final exam scores and quantify uncertainty using prediction intervals. They prefer an R-based approach but are open to other workflows as long as they can be justified.",
+  "inferred_recommendation_style": "Clear, concise, and focused on uncertainty quantification while balancing performance and interpretability.",
+  "interpretability_priority": "medium",
+  "negative_preferences": [],
+  "original_request": "Recommend a model for final exam score with 90 percent prediction intervals. Prefer an R workflow if it is defensible.",
+  "performance_priority": "high",
+  "requested_outputs": [
+    "predicted exam scores",
+    "90% prediction intervals"
+  ],
+  "risk_tolerance": "medium",
+  "robustness_priority": "medium",
+  "schema_warnings": [],
+  "simplicity_priority": "low",
+  "software_preference": "r",
+  "task_goal": "Predict final exam scores with uncertainty quantification (90% prediction intervals)",
+  "uncertainty_priority": "high"
+}

@@ -1,0 +1,34 @@
+{
+  "limit": 8,
+  "providers": [
+    {
+      "candidates": [],
+      "error": "",
+      "provider": "openalex",
+      "skip_reason": "OPENALEX_API_KEY is not set.",
+      "skipped": true
+    },
+    {
+      "candidates": [],
+      "error": "",
+      "provider": "crossref",
+      "skip_reason": "CROSSREF_MAILTO is not set.",
+      "skipped": true
+    },
+    {
+      "candidates": [],
+      "error": "",
+      "provider": "semantic_scholar",
+      "skip_reason": "SEMANTIC_SCHOLAR_API_KEY is not set.",
+      "skipped": true
+    }
+  ],
+  "query": "generalized regression diagnostics robust covariance heteroskedasticity conformal prediction model selection",
+  "unpaywall": {
+    "attempted": 0,
+    "enabled": false,
+    "matched": 0,
+    "skip_reason": "UNPAYWALL_EMAIL is not set.",
+    "skipped": true
+  }
+}

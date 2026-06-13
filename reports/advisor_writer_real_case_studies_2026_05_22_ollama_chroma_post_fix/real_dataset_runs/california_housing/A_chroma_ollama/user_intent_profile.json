@@ -1,0 +1,45 @@
+{
+  "advisor_model_requested": "deepseek-r1:32b",
+  "advisor_model_used": "deepseek-r1:32b",
+  "advisor_provider_requested": "ollama",
+  "advisor_provider_used": "ollama",
+  "ambiguities": [
+    "Unclear whether cross-validation or other validation techniques are required for model comparison.",
+    "Unclear whether the prediction intervals should be frequentist or Bayesian."
+  ],
+  "audience": "technical",
+  "clarification_needed": true,
+  "clarification_reason": "Clarification is needed on whether cross-validation should be used for model comparison and the type of prediction intervals (frequentist or Bayesian) required.",
+  "compact_style_label": "regression_comparison_analysis",
+  "confidence": 0.65,
+  "constraints_preferences": [
+    "Computational efficiency",
+    "Data quality considerations"
+  ],
+  "evidence_needed": [
+    "Model assumptions (linearity, homoscedasticity, etc.)",
+    "Performance metrics (RMSE, R-squared, etc.)"
+  ],
+  "extraction_method": "llm_json_recovered",
+  "free_text_intent_summary": "The user wants to perform a regression analysis to predict median house value (in hundreds of thousands) using available predictors. They are interested in comparing the performance of linear and nonlinear regression models, assessing model diagnostics, and generating prediction intervals to quantify uncertainty around predictions.",
+  "inferred_recommendation_style": "detailed",
+  "interpretability_priority": "medium",
+  "negative_preferences": [
+    "Black-box models without interpretability",
+    "Overly complex models without clear benefits"
+  ],
+  "original_request": "Use supervised tabular regression to predict med_house_value_100k from the available predictors. Compare linear and nonlinear regression models, report diagnostics, and generate 90 percent prediction intervals.",
+  "performance_priority": "high",
+  "requested_outputs": [
+    "90% prediction intervals for med_house_value_100k",
+    "Comparison of linear and nonlinear regression models",
+    "Model diagnostics (e.g., goodness-of-fit, residual analysis)"
+  ],
+  "risk_tolerance": "medium",
+  "robustness_priority": "medium",
+  "schema_warnings": [],
+  "simplicity_priority": "medium",
+  "software_preference": "no_preference",
+  "task_goal": "Predict med_house_value_100k using supervised tabular regression by comparing linear and nonlinear models.",
+  "uncertainty_priority": "high"
+}

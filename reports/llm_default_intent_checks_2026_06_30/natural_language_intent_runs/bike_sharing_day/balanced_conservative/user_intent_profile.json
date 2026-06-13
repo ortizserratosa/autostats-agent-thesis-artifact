@@ -1,0 +1,41 @@
+{
+  "advisor_model_requested": "deepseek-r1:32b",
+  "advisor_model_used": "deepseek-r1:32b",
+  "advisor_provider_requested": "ollama",
+  "advisor_provider_used": "ollama",
+  "ambiguities": [
+    "What constitutes a 'substantial' gain in performance?"
+  ],
+  "audience": "technical",
+  "clarification_needed": true,
+  "clarification_reason": "Clarify what constitutes a 'substantial' gain in performance to better align recommendations.",
+  "compact_style_label": "Performance & Robustness with Interpretability",
+  "confidence": 0.65,
+  "constraints_preferences": [
+    "Avoid black-box models unless performance gain is substantial"
+  ],
+  "evidence_needed": [
+    "Benchmark comparisons to justify model choices",
+    "Uncertainty quantification methods for prediction intervals"
+  ],
+  "extraction_method": "llm_json_recovered",
+  "free_text_intent_summary": "The user prioritizes predictive performance but prefers interpretable models over black-box ones unless there's a substantial performance gain. They also want a robust workflow that includes prediction intervals for uncertainty quantification.",
+  "inferred_recommendation_style": "Balanced approach emphasizing performance and interpretability with robustness considerations.",
+  "interpretability_priority": "high",
+  "negative_preferences": [
+    "Black-box models without significant performance benefits"
+  ],
+  "original_request": "I care about predictive performance, but I do not want a black-box model unless the gain is substantial. Give me a robust workflow with prediction intervals.",
+  "performance_priority": "high",
+  "requested_outputs": [
+    "Robust predictive workflow",
+    "Prediction intervals"
+  ],
+  "risk_tolerance": "medium",
+  "robustness_priority": "medium",
+  "schema_warnings": [],
+  "simplicity_priority": "low",
+  "software_preference": "no_preference",
+  "task_goal": "Build a predictive model with high performance while maintaining interpretability unless the gain in performance is significant.",
+  "uncertainty_priority": "medium"
+}

@@ -1,0 +1,44 @@
+{
+  "advisor_model_requested": "deepseek-r1:32b",
+  "advisor_model_used": null,
+  "advisor_provider_requested": "deterministic",
+  "advisor_provider_used": null,
+  "ambiguities": [
+    "The request mentions prediction but may rely on the separate target-column input."
+  ],
+  "audience": "unclear",
+  "clarification_needed": true,
+  "clarification_reason": "The request mentions prediction but may rely on the separate target-column input.",
+  "compact_style_label": "conservative",
+  "confidence": 0.65,
+  "constraints_preferences": [
+    "Use a more complex model only if the executor shows a material predictive gain."
+  ],
+  "evidence_needed": [
+    "executor_metrics",
+    "model_documentation",
+    "conformal_prediction_evidence",
+    "coverage_caveats"
+  ],
+  "extraction_method": "heuristic_fallback",
+  "free_text_intent_summary": "The user appears to want a performance-sensitive, explainability-aware, conservative, interval-aware recommendation, with final model choice deferred until executor metrics, diagnostics, intervals, and evidence are available.",
+  "inferred_recommendation_style": "performance-sensitive, explainability-aware, conservative, interval-aware",
+  "interpretability_priority": "high",
+  "negative_preferences": [
+    "Avoid a black-box model unless the predictive gain is substantial."
+  ],
+  "original_request": "I care about predictive performance, but I do not want a black-box model unless the gain is substantial. Give me a robust workflow with 90 percent prediction intervals.",
+  "performance_priority": "high",
+  "requested_outputs": [
+    "model_recommendation",
+    "software_workflow",
+    "prediction_intervals"
+  ],
+  "risk_tolerance": "low",
+  "robustness_priority": "high",
+  "schema_warnings": [],
+  "simplicity_priority": "medium",
+  "software_preference": "no_preference",
+  "task_goal": "predictive tabular regression recommendation",
+  "uncertainty_priority": "high"
+}

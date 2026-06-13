@@ -1,0 +1,47 @@
+{
+  "allow_external_llm": false,
+  "allow_source_discovery": false,
+  "clarification_items": [],
+  "clarification_questions": [],
+  "dataset_path": "/Users/nacho/Documents/Career/Master/TFM3/data/real/bike_sharing_day.csv",
+  "event_column": null,
+  "group_column": null,
+  "id_columns": [],
+  "leakage_suspect_columns": [],
+  "missing_information": [],
+  "objective": [
+    "prediction",
+    "interpretable_ml",
+    "conformal_prediction",
+    "tabular_ml"
+  ],
+  "preferred_ecosystem": "python",
+  "problem_type": "regression",
+  "required_diagnostics": [
+    "baseline_metrics",
+    "calibration_split",
+    "cross_validation",
+    "empirical_coverage",
+    "exchangeability_statement",
+    "leakage_scan",
+    "residual_diagnostics",
+    "target_coverage",
+    "train_test_split"
+  ],
+  "required_outputs": [
+    "coverage_metrics",
+    "diagnostics",
+    "evidence",
+    "prediction_intervals",
+    "summary",
+    "validator_report",
+    "workflow_spec"
+  ],
+  "target": "total_rentals",
+  "target_coverage": 0.9,
+  "time_column": null,
+  "treatment_column": null,
+  "user_request": "Use supervised tabular regression to predict total_rentals from weather and categorical context fields. Compare linear and nonlinear regression models and explain 90 percent prediction intervals.",
+  "workflow_id": "wf_5c259f0b50b7",
+  "workflow_ready": true
+}

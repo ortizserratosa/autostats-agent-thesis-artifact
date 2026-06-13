@@ -1,0 +1,11 @@
+{
+  "available": true,
+  "backend": "chroma",
+  "collection": "autostats_sources",
+  "embedding_device": "cpu",
+  "embedding_family": "sentence_transformer",
+  "embedding_model_name": "all-MiniLM-L6-v2",
+  "embedding_normalization": true,
+  "indexed_chunks": 2374,
+  "persist_dir": "/Users/nacho/Documents/Career/Master/TFM3/vectorstore/chroma"
+}

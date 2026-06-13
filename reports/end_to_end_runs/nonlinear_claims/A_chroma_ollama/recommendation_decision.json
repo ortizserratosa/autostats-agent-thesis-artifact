@@ -1,0 +1,157 @@
+{
+  "advisor_model_requested": "deepseek-r1:32b",
+  "advisor_model_used": "deepseek-r1:32b",
+  "advisor_provider_requested": "ollama",
+  "advisor_provider_used": "ollama",
+  "advisor_recommended_model": "hist_gradient_boosting",
+  "advisor_recommended_workflow": "python_hist_gradient_boosting_with_conformal_intervals",
+  "compact_style_label": "general",
+  "confidence": 0.85,
+  "decision_method": "llm_json_recovered",
+  "diagnostic_constraints": [
+    "Heteroscedasticity requires robust inference caveats for linear-model claims."
+  ],
+  "executor_leaderboard_summary": [
+    {
+      "average_interval_width": 917.3218659237093,
+      "empirical_coverage": 0.953125,
+      "model": "hist_gradient_boosting",
+      "selected": true,
+      "test_r2": 0.8098389687704852,
+      "test_rmse": 264.67755389042935
+    },
+    {
+      "average_interval_width": 1174.08975,
+      "empirical_coverage": 0.921875,
+      "model": "random_forest",
+      "selected": false,
+      "test_r2": 0.7124993552331709,
+      "test_rmse": 325.44361986739983
+    },
+    {
+      "average_interval_width": 1569.3006380515626,
+      "empirical_coverage": 0.84375,
+      "model": "ridge",
+      "selected": false,
+      "test_r2": 0.10798528585563705,
+      "test_rmse": 573.2477509524637
+    },
+    {
+      "average_interval_width": 1582.1490450214928,
+      "empirical_coverage": 0.84375,
+      "model": "lasso",
+      "selected": false,
+      "test_r2": 0.07832078704741408,
+      "test_rmse": 582.701648515516
+    },
+    {
+      "average_interval_width": 1586.5305734264666,
+      "empirical_coverage": 0.84375,
+      "model": "ols",
+      "selected": false,
+      "test_r2": 0.06224259983508307,
+      "test_rmse": 587.7621295746153
+    }
+  ],
+  "executor_ranking_metric": "test_rmse",
+  "executor_selected_model": "hist_gradient_boosting",
+  "executor_selection_basis": "hist_gradient_boosting achieved the strongest held-out ranking after comparing RMSE, conformal calibration, interval width, and latency.",
+  "interpretable_baseline": "ridge",
+  "nonlinear_benchmark": "hist_gradient_boosting",
+  "performance_candidate": "hist_gradient_boosting",
+  "rag_evidence_used_for_recommendation": [
+    "sklearn_linear_model_user_guide",
+    "sklearn_ridge_docs",
+    "sklearn_ridgecv_docs",
+    "sklearn_elasticnetcv_docs",
+    "r_glmnet_docs",
+    "sklearn_pipeline_docs",
+    "sklearn_cross_validation_docs",
+    "sklearn_model_selection",
+    "sklearn_ensemble_user_guide",
+    "sklearn_hist_gradient_boosting_docs",
+    "sklearn_random_forest_regressor_docs",
+    "gbdt_vs_dl_tabular",
+    "mapie_docs",
+    "mapie_regression_docs",
+    "angelopoulos_bates_conformal",
+    "r_conformal_inference_docs",
+    "awesome_conformal",
+    "lei_distribution_free_regression",
+    "distribution_free_inference",
+    "conformal_reliable_ml",
+    "tidymodels_docs"
+  ],
+  "schema_warnings": [],
+  "software_workflow": {
+    "caveats": [
+      "Keep preprocessing inside the cross-validation pipeline.",
+      "Do not tune or calibrate on the final test set."
+    ],
+    "ecosystem": "python",
+    "evidence_source_ids": [
+      "sklearn_pipeline_docs",
+      "sklearn_ridgecv_docs",
+      "sklearn_elasticnetcv_docs",
+      "sklearn_model_selection",
+      "mapie_regression_docs"
+    ],
+    "packages": [
+      "scikit-learn",
+      "MAPIE"
+    ],
+    "workflow_steps": [
+      "Build a ColumnTransformer for numeric/categorical preprocessing.",
+      "Fit RidgeCV and ElasticNetCV inside a Pipeline with cross-validation.",
+      "Compare against HistGradientBoostingRegressor and RandomForestRegressor on an untouched test split.",
+      "If intervals are requested, calibrate split conformal residual intervals on data disjoint from training."
+    ]
+  },
+  "trade_offs": [
+    "The deterministic executor selected `hist_gradient_boosting` from the bounded candidate set using held-out metrics.",
+    "The best nonlinear candidate should be compared against the interpretable baseline `ridge`; the observed RMSE improvement is about 53.8% when both metrics are available.",
+    "Prediction intervals must be reported as split-conformal marginal intervals with empirical coverage and width.",
+    "Heteroscedasticity requires robust inference caveats for linear-model claims."
+  ],
+  "user_intent_profile": {
+    "advisor_model_requested": "deepseek-r1:32b",
+    "advisor_model_used": "deepseek-r1:32b",
+    "advisor_provider_requested": "ollama",
+    "advisor_provider_used": "ollama",
+    "ambiguities": [
+      "The request mentions prediction but may rely on the separate target-column input."
+    ],
+    "audience": "unclear",
+    "clarification_needed": true,
+    "clarification_reason": "The request mentions prediction but may rely on the separate target-column input.",
+    "compact_style_label": "general",
+    "confidence": 0.65,
+    "constraints_preferences": [],
+    "evidence_needed": [
+      "executor_metrics",
+      "model_documentation",
+      "conformal_prediction_evidence",
+      "coverage_caveats"
+    ],
+    "extraction_method": "llm_json_recovered",
+    "free_text_intent_summary": "The user appears to want a interval-aware recommendation, with final model choice deferred until executor metrics, diagnostics, intervals, and evidence are available.",
+    "inferred_recommendation_style": "interval-aware",
+    "interpretability_priority": "medium",
+    "negative_preferences": [],
+    "original_request": "Recommend a predictive workflow for annual insurance claim cost, compare linear and nonlinear models, and explain prediction intervals.",
+    "performance_priority": "medium",
+    "requested_outputs": [
+      "model_recommendation",
+      "software_workflow",
+      "prediction_intervals"
+    ],
+    "risk_tolerance": "medium",
+    "robustness_priority": "medium",
+    "schema_warnings": [],
+    "simplicity_priority": "medium",
+    "software_preference": "no_preference",
+    "task_goal": "predictive tabular regression recommendation",
+    "uncertainty_priority": "high"
+  },
+  "why_recommendation_may_differ_from_executor": null
+}

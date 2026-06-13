@@ -1,0 +1,15 @@
+Copyright (c) 2026 Ignacio Ortiz Serratosa.
+
+This repository is provided as an academic reproducibility artifact accompanying
+the master's thesis "AutoStats-Agent: An Agentic RAG System for
+Evidence-Grounded Statistical Workflow Recommendation".
+
+Permission is granted to thesis examiners, supervisors, academic reviewers, and
+readers of the thesis to inspect, run, and cite this artifact for the limited
+purpose of reviewing and reproducing the thesis evidence. Redistribution,
+commercial use, and incorporation into other software are not granted by this
+notice unless the author later replaces this file with an explicit open-source
+license.
+
+The recorded reports are research evidence, not a production software release.
+The software is provided as-is, without warranty of any kind.

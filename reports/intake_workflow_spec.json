@@ -1,0 +1,44 @@
+{
+  "allow_external_llm": false,
+  "allow_source_discovery": false,
+  "clarification_questions": [],
+  "dataset_path": null,
+  "event_column": null,
+  "group_column": null,
+  "id_columns": [],
+  "leakage_suspect_columns": [],
+  "missing_information": [],
+  "objective": [
+    "prediction",
+    "conformal_prediction"
+  ],
+  "preferred_ecosystem": "python",
+  "problem_type": "regression",
+  "required_diagnostics": [
+    "baseline_metrics",
+    "calibration_split",
+    "cross_validation",
+    "empirical_coverage",
+    "exchangeability_statement",
+    "leakage_scan",
+    "residual_diagnostics",
+    "target_coverage",
+    "train_test_split"
+  ],
+  "required_outputs": [
+    "coverage_metrics",
+    "diagnostics",
+    "evidence",
+    "prediction_intervals",
+    "summary",
+    "validator_report",
+    "workflow_spec"
+  ],
+  "target": "y",
+  "target_coverage": 0.9,
+  "time_column": null,
+  "treatment_column": null,
+  "user_request": "I want 90 percent prediction intervals for y",
+  "workflow_id": "wf_a7e10b37149f",
+  "workflow_ready": true
+}

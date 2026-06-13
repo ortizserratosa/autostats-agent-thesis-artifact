@@ -1,0 +1,161 @@
+{
+  "advisor_model_requested": "deepseek-r1:32b",
+  "advisor_model_used": "deepseek-r1:32b",
+  "advisor_provider_requested": "ollama",
+  "advisor_provider_used": "ollama",
+  "advisor_recommended_model": "regularized_linear_models",
+  "advisor_recommended_workflow": "r_regularized_linear_models_with_conformal_intervals",
+  "compact_style_label": "Uncertainty-focused prediction",
+  "confidence": 0.85,
+  "decision_method": "llm_json_recovered",
+  "diagnostic_constraints": [
+    "High collinearity limits stable individual coefficient interpretation.",
+    "High-missingness columns require explicit preprocessing and caveats.",
+    "High-cardinality categorical predictors require encoding and leakage-aware validation caveats."
+  ],
+  "executor_leaderboard_summary": [
+    {
+      "average_interval_width": 21.818211013400514,
+      "empirical_coverage": 0.9583333333333334,
+      "model": "ridge",
+      "selected": true,
+      "test_r2": 0.6745228921651701,
+      "test_rmse": 5.847688073566226
+    },
+    {
+      "average_interval_width": 23.04918434528483,
+      "empirical_coverage": 0.9583333333333334,
+      "model": "lasso",
+      "selected": false,
+      "test_r2": 0.6704004477072554,
+      "test_rmse": 5.884604518910585
+    },
+    {
+      "average_interval_width": 29.103717414639704,
+      "empirical_coverage": 1.0,
+      "model": "hist_gradient_boosting",
+      "selected": false,
+      "test_r2": 0.6073711135969578,
+      "test_rmse": 6.422662460596739
+    },
+    {
+      "average_interval_width": 25.868383957231885,
+      "empirical_coverage": 0.9583333333333334,
+      "model": "random_forest",
+      "selected": false,
+      "test_r2": 0.5918582973411814,
+      "test_rmse": 6.548313459104546
+    },
+    {
+      "average_interval_width": 26.7903711629518,
+      "empirical_coverage": 0.9791666666666666,
+      "model": "ols",
+      "selected": false,
+      "test_r2": 0.5894753872403802,
+      "test_rmse": 6.567401600086327
+    }
+  ],
+  "executor_ranking_metric": "test_rmse",
+  "executor_selected_model": "ridge",
+  "executor_selection_basis": "Severe multicollinearity favors Ridge; its held-out error is within 5 percent of the best candidate while offering a more stable linear baseline.",
+  "interpretable_baseline": "ridge",
+  "nonlinear_benchmark": "hist_gradient_boosting",
+  "performance_candidate": "ridge",
+  "rag_evidence_used_for_recommendation": [
+    "sklearn_linear_model_user_guide",
+    "sklearn_ridge_docs",
+    "sklearn_ridgecv_docs",
+    "sklearn_elasticnetcv_docs",
+    "r_glmnet_docs",
+    "sklearn_pipeline_docs",
+    "sklearn_cross_validation_docs",
+    "sklearn_model_selection",
+    "sklearn_ensemble_user_guide",
+    "sklearn_hist_gradient_boosting_docs",
+    "sklearn_random_forest_regressor_docs",
+    "gbdt_vs_dl_tabular",
+    "mapie_docs",
+    "mapie_regression_docs",
+    "angelopoulos_bates_conformal",
+    "r_conformal_inference_docs",
+    "awesome_conformal",
+    "lei_distribution_free_regression",
+    "distribution_free_inference",
+    "conformal_reliable_ml",
+    "shafer_vovk_conformal_tutorial",
+    "conformal_time_series",
+    "tidymodels_docs"
+  ],
+  "schema_warnings": [],
+  "software_workflow": {
+    "caveats": [
+      "Use robust inference tooling only for inference claims, not as a substitute for predictive validation."
+    ],
+    "ecosystem": "r",
+    "evidence_source_ids": [
+      "r_glmnet_docs",
+      "tidymodels_docs",
+      "r_conformal_inference_docs"
+    ],
+    "packages": [
+      "glmnet",
+      "tidymodels",
+      "yardstick",
+      "rsample",
+      "conformalInference"
+    ],
+    "workflow_steps": [
+      "Create split-aware resamples with rsample.",
+      "Use glmnet or tidymodels workflows for ridge/elastic net tuning.",
+      "Report RMSE/R2 and interval coverage where applicable."
+    ]
+  },
+  "trade_offs": [
+    "The deterministic executor selected `ridge` from the bounded candidate set using held-out metrics.",
+    "The best nonlinear candidate should be compared against the interpretable baseline `ridge`; the observed RMSE improvement is about 0.0% when both metrics are available.",
+    "The user's performance priority gives extra weight to the empirical winner when the predictive gain is material.",
+    "Prediction intervals must be reported as split-conformal marginal intervals with empirical coverage and width."
+  ],
+  "user_intent_profile": {
+    "advisor_model_requested": "deepseek-r1:32b",
+    "advisor_model_used": "deepseek-r1:32b",
+    "advisor_provider_requested": "ollama",
+    "advisor_provider_used": "ollama",
+    "ambiguities": [
+      "Unclear whether the data has temporal or other specific characteristics that might influence model choice.",
+      "No information about potential constraints on model complexity or interpretability beyond the stated preferences."
+    ],
+    "audience": "nontechnical",
+    "clarification_needed": true,
+    "clarification_reason": "Additional details about the dataset characteristics and specific requirements for prediction intervals would help refine the recommendation.",
+    "compact_style_label": "Uncertainty-focused prediction",
+    "confidence": 0.65,
+    "constraints_preferences": [
+      "R workflow if defensible"
+    ],
+    "evidence_needed": [
+      "More details about the distribution of exam scores and potential predictors.",
+      "Clarification on whether the prediction intervals should be conditional (based on predictors) or unconditional.",
+      "Information on the size and quality of the dataset."
+    ],
+    "extraction_method": "llm_json_recovered",
+    "free_text_intent_summary": "The user wants to predict final exam scores and quantify uncertainty using prediction intervals. They prefer an R-based approach but are open to other workflows as long as they can be justified.",
+    "inferred_recommendation_style": "Clear, concise, and focused on uncertainty quantification while balancing performance and interpretability.",
+    "interpretability_priority": "medium",
+    "negative_preferences": [],
+    "original_request": "Recommend a model for final exam score with 90 percent prediction intervals. Prefer an R workflow if it is defensible.",
+    "performance_priority": "high",
+    "requested_outputs": [
+      "predicted exam scores",
+      "90% prediction intervals"
+    ],
+    "risk_tolerance": "medium",
+    "robustness_priority": "medium",
+    "schema_warnings": [],
+    "simplicity_priority": "low",
+    "software_preference": "r",
+    "task_goal": "Predict final exam scores with uncertainty quantification (90% prediction intervals)",
+    "uncertainty_priority": "high"
+  },
+  "why_recommendation_may_differ_from_executor": "The executor winner is the best empirical candidate among tested models, but the advisor recommendation reflects the user's interpretability, robustness, software, and communication preferences plus Validator guardrails."
+}

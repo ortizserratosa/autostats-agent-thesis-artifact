@@ -1,0 +1,162 @@
+{
+  "advisor_model_requested": "deepseek-r1:32b",
+  "advisor_model_used": "deepseek-r1:32b",
+  "advisor_provider_requested": "ollama",
+  "advisor_provider_used": "ollama",
+  "advisor_recommended_model": "hist_gradient_boosting",
+  "advisor_recommended_workflow": "python_hist_gradient_boosting_with_conformal_intervals",
+  "compact_style_label": "general",
+  "confidence": 0.8500000000000001,
+  "decision_method": "heuristic_fallback",
+  "diagnostic_constraints": [
+    "High collinearity limits stable individual coefficient interpretation.",
+    "Heteroscedasticity requires robust inference caveats for linear-model claims."
+  ],
+  "executor_leaderboard_summary": [
+    {
+      "average_interval_width": 1.4326026520917883,
+      "empirical_coverage": 0.8960755813953488,
+      "model": "hist_gradient_boosting",
+      "selected": true,
+      "test_r2": 0.8269944661060098,
+      "test_rmse": 0.47613864041899073
+    },
+    {
+      "average_interval_width": 1.5567751250000015,
+      "empirical_coverage": 0.8970445736434108,
+      "model": "random_forest",
+      "selected": false,
+      "test_r2": 0.8011960725405378,
+      "test_rmse": 0.5104061632194813
+    },
+    {
+      "average_interval_width": 2.1568222744355277,
+      "empirical_coverage": 0.9004360465116279,
+      "model": "lasso",
+      "selected": false,
+      "test_r2": 0.5767281885585719,
+      "test_rmse": 0.744754444061354
+    },
+    {
+      "average_interval_width": 2.157172936747799,
+      "empirical_coverage": 0.9006782945736435,
+      "model": "ridge",
+      "selected": false,
+      "test_r2": 0.5764572609841316,
+      "test_rmse": 0.7449927569279692
+    },
+    {
+      "average_interval_width": 2.1549654544940364,
+      "empirical_coverage": 0.9006782945736435,
+      "model": "ols",
+      "selected": false,
+      "test_r2": 0.5763487405394436,
+      "test_rmse": 0.7450881921223673
+    }
+  ],
+  "executor_ranking_metric": "test_rmse",
+  "executor_selected_model": "hist_gradient_boosting",
+  "executor_selection_basis": "hist_gradient_boosting materially improved held-out RMSE over the best linear baseline (lasso) without an excessive generalization gap.",
+  "interpretable_baseline": "lasso",
+  "nonlinear_benchmark": "hist_gradient_boosting",
+  "performance_candidate": "hist_gradient_boosting",
+  "rag_evidence_used_for_recommendation": [
+    "sklearn_linear_model_user_guide",
+    "sklearn_ridge_docs",
+    "sklearn_ridgecv_docs",
+    "sklearn_elasticnetcv_docs",
+    "r_glmnet_docs",
+    "sklearn_pipeline_docs",
+    "sklearn_cross_validation_docs",
+    "sklearn_model_selection",
+    "sklearn_ensemble_user_guide",
+    "sklearn_hist_gradient_boosting_docs",
+    "sklearn_random_forest_regressor_docs",
+    "gbdt_vs_dl_tabular",
+    "mapie_docs",
+    "mapie_regression_docs",
+    "angelopoulos_bates_conformal",
+    "r_conformal_inference_docs",
+    "awesome_conformal",
+    "lei_distribution_free_regression",
+    "tidymodels_docs"
+  ],
+  "schema_warnings": [
+    "recommendation_decision_fallback: LLMRuntimeError"
+  ],
+  "software_workflow": {
+    "caveats": [
+      "Keep preprocessing inside the cross-validation pipeline.",
+      "Do not tune or calibrate on the final test set."
+    ],
+    "ecosystem": "python",
+    "evidence_source_ids": [
+      "sklearn_pipeline_docs",
+      "sklearn_ridgecv_docs",
+      "sklearn_elasticnetcv_docs",
+      "sklearn_model_selection",
+      "mapie_regression_docs"
+    ],
+    "packages": [
+      "scikit-learn",
+      "MAPIE"
+    ],
+    "workflow_steps": [
+      "Build a ColumnTransformer for numeric/categorical preprocessing.",
+      "Fit RidgeCV and ElasticNetCV inside a Pipeline with cross-validation.",
+      "Compare against HistGradientBoostingRegressor and RandomForestRegressor on an untouched test split.",
+      "If intervals are requested, calibrate split conformal residual intervals on data disjoint from training."
+    ]
+  },
+  "trade_offs": [
+    "The deterministic executor selected `hist_gradient_boosting` from the bounded candidate set using held-out metrics.",
+    "The best nonlinear candidate should be compared against the interpretable baseline `lasso`; the observed RMSE improvement is about 36.1% when both metrics are available.",
+    "Prediction intervals must be reported as split-conformal marginal intervals with empirical coverage and width.",
+    "High collinearity limits stable individual coefficient interpretation.",
+    "Heteroscedasticity requires robust inference caveats for linear-model claims."
+  ],
+  "user_intent_profile": {
+    "advisor_model_requested": "deepseek-r1:32b",
+    "advisor_model_used": null,
+    "advisor_provider_requested": "ollama",
+    "advisor_provider_used": null,
+    "ambiguities": [
+      "The request mentions prediction but may rely on the separate target-column input."
+    ],
+    "audience": "unclear",
+    "clarification_needed": true,
+    "clarification_reason": "The request mentions prediction but may rely on the separate target-column input.",
+    "compact_style_label": "general",
+    "confidence": 0.65,
+    "constraints_preferences": [],
+    "evidence_needed": [
+      "executor_metrics",
+      "model_documentation",
+      "conformal_prediction_evidence",
+      "coverage_caveats"
+    ],
+    "extraction_method": "heuristic_fallback",
+    "free_text_intent_summary": "The user appears to want a interval-aware recommendation, with final model choice deferred until executor metrics, diagnostics, intervals, and evidence are available.",
+    "inferred_recommendation_style": "interval-aware",
+    "interpretability_priority": "medium",
+    "negative_preferences": [],
+    "original_request": "Use supervised tabular regression to predict med_house_value_100k from the available predictors. Compare linear and nonlinear regression models, report diagnostics, and generate 90 percent prediction intervals.",
+    "performance_priority": "medium",
+    "requested_outputs": [
+      "model_recommendation",
+      "software_workflow",
+      "prediction_intervals",
+      "diagnostics"
+    ],
+    "risk_tolerance": "medium",
+    "robustness_priority": "medium",
+    "schema_warnings": [
+      "intent_extraction_fallback: LLMRuntimeError"
+    ],
+    "simplicity_priority": "medium",
+    "software_preference": "no_preference",
+    "task_goal": "predictive tabular regression recommendation",
+    "uncertainty_priority": "high"
+  },
+  "why_recommendation_may_differ_from_executor": null
+}

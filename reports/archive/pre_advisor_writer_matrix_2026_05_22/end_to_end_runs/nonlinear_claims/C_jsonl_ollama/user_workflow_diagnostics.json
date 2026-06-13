@@ -1,0 +1,448 @@
+{
+  "dataset": {
+    "column_count": 9,
+    "dataset_path": "/Users/nacho/Documents/Career/Master/TFM3/data/demo/nonlinear_claims_regression.csv",
+    "objectives": [
+      "prediction",
+      "interpretable_ml",
+      "conformal_prediction"
+    ],
+    "problem_type": "regression",
+    "row_count": 320,
+    "target": "annual_claim_cost",
+    "target_coverage": 0.9
+  },
+  "dataset_path": "/Users/nacho/Documents/Career/Master/TFM3/data/demo/nonlinear_claims_regression.csv",
+  "diagnostics": {
+    "breusch_pagan_pvalue": 0.04156380917249891,
+    "breusch_pagan_statistic": 20.28643112496745,
+    "calibration_size": 64,
+    "categorical_feature_count": 2,
+    "condition_number": 8.259517528482075,
+    "cooks_threshold": 0.020833333333333332,
+    "diagnostic_feature_space": "numeric_only",
+    "feature_columns": [
+      "driver_age",
+      "vehicle_age",
+      "annual_mileage_km",
+      "prior_claims",
+      "telematics_score",
+      "region",
+      "vehicle_type"
+    ],
+    "features": [
+      "numeric__driver_age",
+      "numeric__vehicle_age",
+      "numeric__annual_mileage_km",
+      "numeric__prior_claims",
+      "numeric__telematics_score",
+      "categorical__region_rural",
+      "categorical__region_suburban",
+      "categorical__region_urban",
+      "categorical__vehicle_type_sedan",
+      "categorical__vehicle_type_suv",
+      "categorical__vehicle_type_van"
+    ],
+    "hc3_required": true,
+    "heteroscedasticity_detected": true,
+    "high_cardinality_categorical_columns": [],
+    "high_influence_count": 13,
+    "high_leverage_count": 3,
+    "high_missingness_columns": [],
+    "largest_classical_pvalue": 0.9309594277072649,
+    "largest_hc3_pvalue": 0.9371741791875232,
+    "leakage_features_detected": [],
+    "leverage_threshold": 0.125,
+    "max_abs_pairwise_correlation": 0.13940968298491152,
+    "max_abs_pairwise_correlation_pair": [
+      "annual_mileage_km",
+      "telematics_score"
+    ],
+    "max_cooks_distance": 0.08729733147030036,
+    "max_leverage": 0.15658426640657147,
+    "max_vif": 8.147663603319153,
+    "n_observations": 192,
+    "numeric_feature_count": 5,
+    "ols_adj_r_squared": 0.5506612410098539,
+    "ols_r_squared": 0.5765393894333701,
+    "potential_id_columns": [
+      "policy_id"
+    ],
+    "potential_time_columns": [],
+    "random_seed": 42,
+    "rows_dropped_missing_target": 0,
+    "target": "annual_claim_cost",
+    "test_size": 64,
+    "train_size": 192,
+    "vif": [
+      {
+        "feature": "telematics_score",
+        "vif": 8.147663603319153
+      },
+      {
+        "feature": "driver_age",
+        "vif": 6.850743527495465
+      },
+      {
+        "feature": "annual_mileage_km",
+        "vif": 5.8113719931491445
+      },
+      {
+        "feature": "vehicle_age",
+        "vif": 3.3631191530986744
+      },
+      {
+        "feature": "prior_claims",
+        "vif": 1.5975143543629622
+      }
+    ]
+  },
+  "leaderboard": [
+    {
+      "average_interval_width": 917.3218659237093,
+      "empirical_coverage": 0.953125,
+      "latency_seconds": 0.2667375410092063,
+      "model": "hist_gradient_boosting",
+      "r2": 0.8098389687704852,
+      "rmse": 264.67755389042935,
+      "selected": true
+    },
+    {
+      "average_interval_width": 1174.08975,
+      "empirical_coverage": 0.921875,
+      "latency_seconds": 0.06634874999872409,
+      "model": "random_forest",
+      "r2": 0.7124993552331709,
+      "rmse": 325.44361986739983,
+      "selected": false
+    },
+    {
+      "average_interval_width": 1569.3006380515626,
+      "empirical_coverage": 0.84375,
+      "latency_seconds": 0.025588124990463257,
+      "model": "ridge",
+      "r2": 0.10798528585563705,
+      "rmse": 573.2477509524637,
+      "selected": false
+    },
+    {
+      "average_interval_width": 1582.1490450214928,
+      "empirical_coverage": 0.84375,
+      "latency_seconds": 0.0047181660193018615,
+      "model": "lasso",
+      "r2": 0.07832078704741408,
+      "rmse": 582.701648515516,
+      "selected": false
+    },
+    {
+      "average_interval_width": 1586.5305734264666,
+      "empirical_coverage": 0.84375,
+      "latency_seconds": 0.005287334002787247,
+      "model": "ols",
+      "r2": 0.06224259983508307,
+      "rmse": 587.7621295746153,
+      "selected": false
+    }
+  ],
+  "models": {
+    "hist_gradient_boosting": {
+      "average_interval_width": 917.3218659237093,
+      "calibration_size": 64,
+      "conformal_q_hat": 458.66093296185466,
+      "cv_rmse_mean": 252.4705207937158,
+      "cv_rmse_std": 40.80768028187943,
+      "empirical_coverage": 0.953125,
+      "generalization_gap": 0.6335820883685902,
+      "latency_seconds": 0.2667375410092063,
+      "learning_rate": 0.05,
+      "max_depth": 3,
+      "max_iter": 240,
+      "median_interval_width": 917.3218659237093,
+      "min_samples_leaf": 10,
+      "model_family": "gbdt",
+      "target_coverage": 0.9,
+      "test_mae": 184.97661510493515,
+      "test_r2": 0.8098389687704852,
+      "test_rmse": 264.67755389042935,
+      "test_size": 64,
+      "train_mae": 76.89593587083384,
+      "train_r2": 0.9720136560036803,
+      "train_rmse": 96.98259655224105
+    },
+    "lasso": {
+      "alpha": 2.782559402207126,
+      "average_interval_width": 1582.1490450214928,
+      "calibration_size": 64,
+      "conformal_q_hat": 791.0745225107464,
+      "cv_rmse_mean": 417.58204779403303,
+      "cv_rmse_std": 24.901160534669753,
+      "empirical_coverage": 0.84375,
+      "generalization_gap": 0.3518063866601369,
+      "latency_seconds": 0.0047181660193018615,
+      "median_interval_width": 1582.1490450214928,
+      "model_family": "linear_regularized",
+      "target_coverage": 0.9,
+      "test_mae": 426.7616379340301,
+      "test_r2": 0.07832078704741408,
+      "test_rmse": 582.701648515516,
+      "test_size": 64,
+      "train_mae": 306.6919543729848,
+      "train_r2": 0.5755167656337791,
+      "train_rmse": 377.7034870503672
+    },
+    "ols": {
+      "average_interval_width": 1586.5305734264666,
+      "calibration_size": 64,
+      "conformal_q_hat": 793.2652867132333,
+      "cv_rmse_mean": 416.033310219741,
+      "cv_rmse_std": 25.95733121393486,
+      "empirical_coverage": 0.84375,
+      "generalization_gap": 0.3581616942680006,
+      "hc3_required": true,
+      "inference_covariance": "HC3",
+      "latency_seconds": 0.005287334002787247,
+      "median_interval_width": 1586.5305734264666,
+      "model_family": "linear_baseline",
+      "target_coverage": 0.9,
+      "test_mae": 429.7391953090756,
+      "test_r2": 0.06224259983508307,
+      "test_rmse": 587.7621295746153,
+      "test_size": 64,
+      "train_mae": 305.94023526802613,
+      "train_r2": 0.5765393894333701,
+      "train_rmse": 377.248249419603
+    },
+    "random_forest": {
+      "average_interval_width": 1174.08975,
+      "calibration_size": 64,
+      "conformal_q_hat": 587.044875,
+      "cv_rmse_mean": 314.67574723542856,
+      "cv_rmse_std": 67.43448936726577,
+      "empirical_coverage": 0.921875,
+      "generalization_gap": 0.650190481314869,
+      "latency_seconds": 0.06634874999872409,
+      "max_depth": null,
+      "median_interval_width": 1174.08975,
+      "min_samples_leaf": 1,
+      "model_family": "tree_ensemble",
+      "n_estimators": 160,
+      "target_coverage": 0.9,
+      "test_mae": 243.7788261718748,
+      "test_r2": 0.7124993552331709,
+      "test_rmse": 325.44361986739983,
+      "test_size": 64,
+      "train_mae": 82.31228613281252,
+      "train_r2": 0.9614367771037209,
+      "train_rmse": 113.8432760249619
+    },
+    "ridge": {
+      "alpha": 3.1622776601683795,
+      "average_interval_width": 1569.3006380515626,
+      "calibration_size": 64,
+      "conformal_q_hat": 784.6503190257813,
+      "cv_rmse_mean": 416.54270690792083,
+      "cv_rmse_std": 19.535637294730154,
+      "empirical_coverage": 0.84375,
+      "generalization_gap": 0.338881523584204,
+      "latency_seconds": 0.025588124990463257,
+      "median_interval_width": 1569.3006380515626,
+      "model_family": "linear_regularized",
+      "target_coverage": 0.9,
+      "test_mae": 420.81447232693637,
+      "test_r2": 0.10798528585563705,
+      "test_rmse": 573.2477509524637,
+      "test_size": 64,
+      "train_mae": 308.2029346425716,
+      "train_r2": 0.5726321368006811,
+      "train_rmse": 378.98467971847447
+    }
+  },
+  "recommendation": "hist_gradient_boosting",
+  "recommendation_reason": "hist_gradient_boosting achieved the strongest held-out ranking after comparing RMSE, conformal calibration, interval width, and latency.",
+  "retrieval_backend": {
+    "fallback_reason": null,
+    "fallback_used": false,
+    "indexed_chunks": 2374,
+    "requested_backend": "jsonl",
+    "retrieval_backend_requested": "jsonl",
+    "retrieval_backend_used": "jsonl_lexical",
+    "retrieval_fallback_reason": null,
+    "retrieval_fallback_used": false,
+    "retrieved_chunks": 10,
+    "top_k": 10,
+    "used_backend": "jsonl_lexical"
+  },
+  "schema_profile": {
+    "categorical_features": [
+      "region",
+      "vehicle_type"
+    ],
+    "column_count": 9,
+    "columns": [
+      {
+        "dtype": "str",
+        "example_values": [
+          "pol-00000",
+          "pol-00001",
+          "pol-00002"
+        ],
+        "inferred_role": "id",
+        "missing_fraction": 0.0,
+        "name": "policy_id",
+        "unique_count": 320
+      },
+      {
+        "dtype": "int64",
+        "example_values": [
+          "38",
+          "67",
+          "42"
+        ],
+        "inferred_role": "numeric",
+        "missing_fraction": 0.0,
+        "name": "driver_age",
+        "unique_count": 59
+      },
+      {
+        "dtype": "int64",
+        "example_values": [
+          "8",
+          "7",
+          "1"
+        ],
+        "inferred_role": "numeric",
+        "missing_fraction": 0.0,
+        "name": "vehicle_age",
+        "unique_count": 18
+      },
+      {
+        "dtype": "int64",
+        "example_values": [
+          "9421",
+          "10770",
+          "25954"
+        ],
+        "inferred_role": "numeric",
+        "missing_fraction": 0.0,
+        "name": "annual_mileage_km",
+        "unique_count": 318
+      },
+      {
+        "dtype": "int64",
+        "example_values": [
+          "0",
+          "0",
+          "2"
+        ],
+        "inferred_role": "numeric",
+        "missing_fraction": 0.0,
+        "name": "prior_claims",
+        "unique_count": 5
+      },
+      {
+        "dtype": "float64",
+        "example_values": [
+          "0.701",
+          "0.419",
+          "0.848"
+        ],
+        "inferred_role": "numeric",
+        "missing_fraction": 0.0,
+        "name": "telematics_score",
+        "unique_count": 243
+      },
+      {
+        "dtype": "str",
+        "example_values": [
+          "rural",
+          "urban",
+          "urban"
+        ],
+        "inferred_role": "categorical",
+        "missing_fraction": 0.0,
+        "name": "region",
+        "unique_count": 4
+      },
+      {
+        "dtype": "str",
+        "example_values": [
+          "sedan",
+          "compact",
+          "sedan"
+        ],
+        "inferred_role": "categorical",
+        "missing_fraction": 0.0,
+        "name": "vehicle_type",
+        "unique_count": 4
+      },
+      {
+        "dtype": "float64",
+        "example_values": [
+          "700.49",
+          "1183.34",
+          "2005.84"
+        ],
+        "inferred_role": "numeric",
+        "missing_fraction": 0.0,
+        "name": "annual_claim_cost",
+        "unique_count": 320
+      }
+    ],
+    "high_cardinality_categorical_columns": [],
+    "high_missingness_columns": [],
+    "numeric_features": [
+      "driver_age",
+      "vehicle_age",
+      "annual_mileage_km",
+      "prior_claims",
+      "telematics_score"
+    ],
+    "potential_id_columns": [
+      "policy_id"
+    ],
+    "potential_time_columns": [],
+    "row_count": 320,
+    "target_summary": {
+      "dtype": "float64",
+      "is_numeric": true,
+      "missing_fraction": 0.0,
+      "present": true,
+      "target": "annual_claim_cost",
+      "unique_count": 320
+    }
+  },
+  "software_recommendations": [
+    {
+      "caveats": [
+        "Robust covariance does not fix omitted-variable bias, misspecification, multicollinearity, or influential observations."
+      ],
+      "evidence_source_ids": [
+        "statsmodels_regression_diagnostics",
+        "white_hc_covariance",
+        "r_sandwich_docs",
+        "r_lmtest_docs"
+      ],
+      "implementation_notes": [
+        "Run residual and influence diagnostics before inference.",
+        "Report robust standard errors when heteroscedasticity is detected."
+      ],
+      "method_family": "robust_linear_inference",
+      "objective": "prediction",
+      "primary_python_tools": [
+        "statsmodels OLS",
+        "cov_type='HC3'",
+        "OLSInfluence"
+      ],
+      "primary_r_tools": [
+        "lm",
+        "sandwich",
+        "lmtest",
+        "fixest"
+      ],
+      "recommended_default": "Python: statsmodels OLS with HC3 robust covariance when classical inference is needed."
+    }
+  ],
+  "target": "annual_claim_cost",
+  "workflow_path": "generalized_regression_dataset",
+  "workflow_ready": true
+}

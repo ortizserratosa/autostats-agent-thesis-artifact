@@ -1,0 +1,167 @@
+{
+  "advisor_model_requested": "deepseek-r1:32b",
+  "advisor_model_used": null,
+  "advisor_provider_requested": "deterministic",
+  "advisor_provider_used": null,
+  "advisor_recommended_model": "regularized_linear_models",
+  "advisor_recommended_workflow": "python_regularized_linear_models_with_conformal_intervals",
+  "compact_style_label": "conservative",
+  "confidence": 0.8500000000000001,
+  "decision_method": "heuristic_fallback",
+  "diagnostic_constraints": [
+    "High collinearity limits stable individual coefficient interpretation.",
+    "Heteroscedasticity requires robust inference caveats for linear-model claims."
+  ],
+  "executor_leaderboard_summary": [
+    {
+      "average_interval_width": 1893.964104442868,
+      "empirical_coverage": 0.891156462585034,
+      "model": "hist_gradient_boosting",
+      "selected": true,
+      "test_r2": 0.8982266685726846,
+      "test_rmse": 638.8263294045778
+    },
+    {
+      "average_interval_width": 2133.4750000000004,
+      "empirical_coverage": 0.9251700680272109,
+      "model": "random_forest",
+      "selected": false,
+      "test_r2": 0.8779573256511771,
+      "test_rmse": 699.5546857270731
+    },
+    {
+      "average_interval_width": 2378.529137362324,
+      "empirical_coverage": 0.891156462585034,
+      "model": "ridge",
+      "selected": false,
+      "test_r2": 0.8259117858069063,
+      "test_rmse": 835.5077777878613
+    },
+    {
+      "average_interval_width": 2403.666915732658,
+      "empirical_coverage": 0.8979591836734694,
+      "model": "ols",
+      "selected": false,
+      "test_r2": 0.8257129148085958,
+      "test_rmse": 835.9848659143587
+    },
+    {
+      "average_interval_width": 2332.2770015870033,
+      "empirical_coverage": 0.8775510204081632,
+      "model": "lasso",
+      "selected": false,
+      "test_r2": 0.8250826864823673,
+      "test_rmse": 837.4949775616304
+    }
+  ],
+  "executor_ranking_metric": "test_rmse",
+  "executor_selected_model": "hist_gradient_boosting",
+  "executor_selection_basis": "hist_gradient_boosting achieved the strongest held-out ranking after comparing RMSE, conformal calibration, interval width, and latency.",
+  "interpretable_baseline": "ridge",
+  "nonlinear_benchmark": "hist_gradient_boosting",
+  "performance_candidate": "hist_gradient_boosting",
+  "rag_evidence_used_for_recommendation": [
+    "sklearn_linear_model_user_guide",
+    "sklearn_ridge_docs",
+    "sklearn_ridgecv_docs",
+    "sklearn_elasticnetcv_docs",
+    "r_glmnet_docs",
+    "sklearn_pipeline_docs",
+    "sklearn_cross_validation_docs",
+    "sklearn_model_selection",
+    "sklearn_ensemble_user_guide",
+    "sklearn_hist_gradient_boosting_docs",
+    "sklearn_random_forest_regressor_docs",
+    "gbdt_vs_dl_tabular",
+    "mapie_docs",
+    "mapie_regression_docs",
+    "angelopoulos_bates_conformal",
+    "r_conformal_inference_docs",
+    "awesome_conformal",
+    "lei_distribution_free_regression",
+    "distribution_free_inference",
+    "ale_apley_zhu",
+    "tidymodels_docs"
+  ],
+  "schema_warnings": [],
+  "software_workflow": {
+    "caveats": [
+      "Keep preprocessing inside the cross-validation pipeline.",
+      "Do not tune or calibrate on the final test set."
+    ],
+    "ecosystem": "python",
+    "evidence_source_ids": [
+      "sklearn_pipeline_docs",
+      "sklearn_ridgecv_docs",
+      "sklearn_elasticnetcv_docs",
+      "sklearn_model_selection",
+      "mapie_regression_docs"
+    ],
+    "packages": [
+      "scikit-learn",
+      "MAPIE"
+    ],
+    "workflow_steps": [
+      "Build a ColumnTransformer for numeric/categorical preprocessing.",
+      "Fit RidgeCV and ElasticNetCV inside a Pipeline with cross-validation.",
+      "Compare against HistGradientBoostingRegressor and RandomForestRegressor on an untouched test split.",
+      "If intervals are requested, calibrate split conformal residual intervals on data disjoint from training."
+    ]
+  },
+  "trade_offs": [
+    "The deterministic executor selected `hist_gradient_boosting` from the bounded candidate set using held-out metrics.",
+    "The best nonlinear candidate should be compared against the interpretable baseline `ridge`; the observed RMSE improvement is about 23.5% when both metrics are available.",
+    "The user's interpretability and audience needs increase the value of a reportable regularized baseline.",
+    "The user's performance priority gives extra weight to the empirical winner when the predictive gain is material.",
+    "The user's conservative risk posture favors avoiding unsupported or overconfident model claims.",
+    "Prediction intervals must be reported as split-conformal marginal intervals with empirical coverage and width.",
+    "The advisor recommendation differs from the executor winner because user-facing defensibility can differ from pure predictive rank.",
+    "High collinearity limits stable individual coefficient interpretation.",
+    "Heteroscedasticity requires robust inference caveats for linear-model claims."
+  ],
+  "user_intent_profile": {
+    "advisor_model_requested": "deepseek-r1:32b",
+    "advisor_model_used": null,
+    "advisor_provider_requested": "deterministic",
+    "advisor_provider_used": null,
+    "ambiguities": [
+      "The request mentions prediction but may rely on the separate target-column input."
+    ],
+    "audience": "unclear",
+    "clarification_needed": true,
+    "clarification_reason": "The request mentions prediction but may rely on the separate target-column input.",
+    "compact_style_label": "conservative",
+    "confidence": 0.65,
+    "constraints_preferences": [
+      "Use a more complex model only if the executor shows a material predictive gain."
+    ],
+    "evidence_needed": [
+      "executor_metrics",
+      "model_documentation",
+      "conformal_prediction_evidence",
+      "coverage_caveats"
+    ],
+    "extraction_method": "heuristic_fallback",
+    "free_text_intent_summary": "The user appears to want a performance-sensitive, explainability-aware, conservative, interval-aware recommendation, with final model choice deferred until executor metrics, diagnostics, intervals, and evidence are available.",
+    "inferred_recommendation_style": "performance-sensitive, explainability-aware, conservative, interval-aware",
+    "interpretability_priority": "high",
+    "negative_preferences": [
+      "Avoid a black-box model unless the predictive gain is substantial."
+    ],
+    "original_request": "I care about predictive performance, but I do not want a black-box model unless the gain is substantial. Give me a robust workflow with prediction intervals.",
+    "performance_priority": "high",
+    "requested_outputs": [
+      "model_recommendation",
+      "software_workflow",
+      "prediction_intervals"
+    ],
+    "risk_tolerance": "low",
+    "robustness_priority": "high",
+    "schema_warnings": [],
+    "simplicity_priority": "medium",
+    "software_preference": "no_preference",
+    "task_goal": "predictive tabular regression recommendation",
+    "uncertainty_priority": "high"
+  },
+  "why_recommendation_may_differ_from_executor": "The executor winner is the best empirical candidate among tested models, but the advisor recommendation reflects the user's interpretability, robustness, software, and communication preferences plus Validator guardrails."
+}

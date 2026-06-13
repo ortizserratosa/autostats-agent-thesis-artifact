@@ -1,0 +1,623 @@
+{
+  "backends": [
+    {
+      "available": true,
+      "backend": "jsonl_lexical",
+      "error": null,
+      "expected_source_hit_rate": 1.0,
+      "indexed_chunks": 2374,
+      "latency_seconds_max": 0.15422412499901839,
+      "latency_seconds_mean": 0.15122280371412802,
+      "mrr": 0.8214285714285714,
+      "queries": [
+        {
+          "expected_source_hit": 1.0,
+          "expected_source_ids": [
+            "r_glmnet_docs",
+            "ridge_hoerl_kennard",
+            "sklearn_ridge_docs",
+            "sklearn_ridgecv_docs"
+          ],
+          "latency_seconds": 0.15152908299933188,
+          "mrr": 1.0,
+          "query": "severe multicollinearity ridge regularization",
+          "recall_at_k": 0.75,
+          "retrieved_source_ids": [
+            "sklearn_ridge_docs",
+            "sklearn_ridge_docs",
+            "ridge_hoerl_kennard",
+            "sklearn_ridgecv_docs",
+            "sklearn_ridgecv_docs",
+            "elastic_net_zou_hastie",
+            "sklearn_elasticnetcv_docs",
+            "sklearn_elasticnetcv_docs"
+          ]
+        },
+        {
+          "expected_source_hit": 1.0,
+          "expected_source_ids": [
+            "r_lmtest_docs",
+            "r_sandwich_docs",
+            "statsmodels_regression_diagnostics",
+            "statsmodels_robust_covariance_docs"
+          ],
+          "latency_seconds": 0.14857070900325198,
+          "mrr": 1.0,
+          "query": "heteroscedasticity robust standard errors HC3",
+          "recall_at_k": 0.75,
+          "retrieved_source_ids": [
+            "statsmodels_robust_covariance_docs",
+            "statsmodels_robust_covariance_docs",
+            "long_ervin_hc_se",
+            "breusch_pagan_test",
+            "white_hc_covariance",
+            "statsmodels_regression_diagnostics",
+            "r_sandwich_docs",
+            "statsmodels_regression_diagnostics"
+          ]
+        },
+        {
+          "expected_source_hit": 1.0,
+          "expected_source_ids": [
+            "angelopoulos_bates_conformal",
+            "cqr",
+            "mapie_docs",
+            "mapie_regression_docs"
+          ],
+          "latency_seconds": 0.15422412499901839,
+          "mrr": 0.5,
+          "query": "split conformal prediction calibration coverage",
+          "recall_at_k": 0.25,
+          "retrieved_source_ids": [
+            "awesome_conformal",
+            "awesome_conformal",
+            "angelopoulos_bates_conformal",
+            "angelopoulos_bates_conformal",
+            "conformal_reliable_ml",
+            "shafer_vovk_conformal_tutorial",
+            "r_conformal_inference_docs",
+            "conformal_time_series"
+          ]
+        },
+        {
+          "expected_source_hit": 1.0,
+          "expected_source_ids": [
+            "cox_life_tables",
+            "lifelines_docs",
+            "r_survival_docs",
+            "scikit_survival_docs"
+          ],
+          "latency_seconds": 0.14850441699672956,
+          "mrr": 0.25,
+          "query": "right censored survival Cox proportional hazards",
+          "recall_at_k": 0.75,
+          "retrieved_source_ids": [
+            "deepsurv",
+            "survival_auc_cindex",
+            "therneau_grambsch",
+            "cox_life_tables",
+            "scikit_survival_docs",
+            "r_survival_docs",
+            "r_survival_docs",
+            "r_survival_vignettes"
+          ]
+        },
+        {
+          "expected_source_hit": 1.0,
+          "expected_source_ids": [
+            "catboost_docs",
+            "gbdt_vs_dl_tabular",
+            "lightgbm_docs",
+            "sklearn_hist_gradient_boosting_docs",
+            "xgboost_docs"
+          ],
+          "latency_seconds": 0.14970158399955835,
+          "mrr": 1.0,
+          "query": "tabular gradient boosting versus deep learning",
+          "recall_at_k": 0.4,
+          "retrieved_source_ids": [
+            "gbdt_vs_dl_tabular",
+            "ft_transformer",
+            "ft_transformer",
+            "revisiting_dl_tabular",
+            "node_tabular",
+            "tabm",
+            "tabm",
+            "sklearn_hist_gradient_boosting_docs"
+          ]
+        },
+        {
+          "expected_source_hit": 1.0,
+          "expected_source_ids": [
+            "cawley_talbot_selection_bias",
+            "nested_cv_varma_simon",
+            "sklearn_cross_validation_docs",
+            "sklearn_grid_search_docs"
+          ],
+          "latency_seconds": 0.15358408300380688,
+          "mrr": 1.0,
+          "query": "cross-validation model selection bias nested CV",
+          "recall_at_k": 0.75,
+          "retrieved_source_ids": [
+            "nested_cv_varma_simon",
+            "cawley_talbot_selection_bias",
+            "cawley_talbot_selection_bias",
+            "time_series_cv_bergmeir",
+            "sklearn_cross_validation_docs",
+            "sklearn_cross_validation_docs",
+            "sklearn_model_selection",
+            "sklearn_model_selection"
+          ]
+        },
+        {
+          "expected_source_hit": 1.0,
+          "expected_source_ids": [
+            "leakage_kaufman",
+            "nested_cv_varma_simon",
+            "sklearn_model_selection",
+            "sklearn_pipeline_docs"
+          ],
+          "latency_seconds": 0.15244562499719905,
+          "mrr": 1.0,
+          "query": "leakage prevention split-aware preprocessing pipeline",
+          "recall_at_k": 0.75,
+          "retrieved_source_ids": [
+            "sklearn_pipeline_docs",
+            "leakage_reproducibility_kapoor",
+            "target_leakage_kaggle_walmart",
+            "leakage_kaufman",
+            "sklearn_pipeline_docs",
+            "time_series_cv_bergmeir",
+            "nested_cv_varma_simon",
+            "sklearn_docs"
+          ]
+        }
+      ],
+      "recall_at_k": 0.6285714285714286,
+      "top_k": 8
+    },
+    {
+      "available": true,
+      "backend": "chroma_dense",
+      "collection": "autostats_sources",
+      "embedding_device": "cpu",
+      "embedding_family": "sentence_transformer",
+      "embedding_model_name": "all-MiniLM-L6-v2",
+      "embedding_normalization": true,
+      "error": null,
+      "expected_source_hit_rate": 0.8571428571428571,
+      "indexed_chunks": 2374,
+      "latency_seconds_max": 0.0071516249954584055,
+      "latency_seconds_mean": 0.005614345286241067,
+      "mrr": 0.7619047619047619,
+      "persist_dir": "/Users/nacho/Documents/Career/Master/TFM3/vectorstore/chroma",
+      "queries": [
+        {
+          "expected_source_hit": 1.0,
+          "expected_source_ids": [
+            "r_glmnet_docs",
+            "ridge_hoerl_kennard",
+            "sklearn_ridge_docs",
+            "sklearn_ridgecv_docs"
+          ],
+          "latency_seconds": 0.0071516249954584055,
+          "mrr": 1.0,
+          "query": "severe multicollinearity ridge regularization",
+          "recall_at_k": 0.25,
+          "retrieved_source_ids": [
+            "sklearn_ridge_docs",
+            "sklearn_linear_model_user_guide",
+            "sklearn_docs",
+            "sklearn_docs_repo",
+            "sklearn_docs",
+            "sklearn_docs_repo",
+            "sklearn_linear_model_user_guide",
+            "sklearn_linear_model_user_guide"
+          ]
+        },
+        {
+          "expected_source_hit": 0.0,
+          "expected_source_ids": [
+            "r_lmtest_docs",
+            "r_sandwich_docs",
+            "statsmodels_regression_diagnostics",
+            "statsmodels_robust_covariance_docs"
+          ],
+          "latency_seconds": 0.005567625004914589,
+          "mrr": 0.0,
+          "query": "heteroscedasticity robust standard errors HC3",
+          "recall_at_k": 0.0,
+          "retrieved_source_ids": [
+            "long_ervin_hc_se",
+            "white_hc_covariance",
+            "r_plm_vignette",
+            "r_plm_vignette",
+            "statsmodels_docs",
+            "statsmodels_docs_repo",
+            "r_ivreg_vignette",
+            "r_plm_vignette"
+          ]
+        },
+        {
+          "expected_source_hit": 1.0,
+          "expected_source_ids": [
+            "angelopoulos_bates_conformal",
+            "cqr",
+            "mapie_docs",
+            "mapie_regression_docs"
+          ],
+          "latency_seconds": 0.00533920900488738,
+          "mrr": 1.0,
+          "query": "split conformal prediction calibration coverage",
+          "recall_at_k": 0.25,
+          "retrieved_source_ids": [
+            "angelopoulos_bates_conformal",
+            "angelopoulos_bates_conformal",
+            "awesome_conformal",
+            "distribution_free_inference",
+            "awesome_conformal",
+            "awesome_conformal",
+            "mapie_classification_docs",
+            "awesome_conformal"
+          ]
+        },
+        {
+          "expected_source_hit": 1.0,
+          "expected_source_ids": [
+            "cox_life_tables",
+            "lifelines_docs",
+            "r_survival_docs",
+            "scikit_survival_docs"
+          ],
+          "latency_seconds": 0.005275458002870437,
+          "mrr": 0.3333333333333333,
+          "query": "right censored survival Cox proportional hazards",
+          "recall_at_k": 0.25,
+          "retrieved_source_ids": [
+            "r_survival_vignettes",
+            "survival_auc_cindex",
+            "r_survival_docs",
+            "r_grf_docs",
+            "r_survival_docs",
+            "r_flexsurv_docs",
+            "r_cmprsk_docs",
+            "torchsurv_docs"
+          ]
+        },
+        {
+          "expected_source_hit": 1.0,
+          "expected_source_ids": [
+            "catboost_docs",
+            "gbdt_vs_dl_tabular",
+            "lightgbm_docs",
+            "sklearn_hist_gradient_boosting_docs",
+            "xgboost_docs"
+          ],
+          "latency_seconds": 0.005349917002604343,
+          "mrr": 1.0,
+          "query": "tabular gradient boosting versus deep learning",
+          "recall_at_k": 0.2,
+          "retrieved_source_ids": [
+            "gbdt_vs_dl_tabular",
+            "deepgbm",
+            "ft_transformer",
+            "revisiting_dl_tabular",
+            "pytorch_tabular_docs",
+            "saint",
+            "sklearn_ensemble_user_guide",
+            "sklearn_ensemble_user_guide"
+          ]
+        },
+        {
+          "expected_source_hit": 1.0,
+          "expected_source_ids": [
+            "cawley_talbot_selection_bias",
+            "nested_cv_varma_simon",
+            "sklearn_cross_validation_docs",
+            "sklearn_grid_search_docs"
+          ],
+          "latency_seconds": 0.0051741249990300275,
+          "mrr": 1.0,
+          "query": "cross-validation model selection bias nested CV",
+          "recall_at_k": 0.75,
+          "retrieved_source_ids": [
+            "nested_cv_varma_simon",
+            "cawley_talbot_selection_bias",
+            "sklearn_model_selection",
+            "sklearn_lassocv_docs",
+            "sklearn_cross_validation_docs",
+            "sklearn_model_selection",
+            "sklearn_docs",
+            "sklearn_docs_repo"
+          ]
+        },
+        {
+          "expected_source_hit": 1.0,
+          "expected_source_ids": [
+            "leakage_kaufman",
+            "nested_cv_varma_simon",
+            "sklearn_model_selection",
+            "sklearn_pipeline_docs"
+          ],
+          "latency_seconds": 0.0054424579939222895,
+          "mrr": 1.0,
+          "query": "leakage prevention split-aware preprocessing pipeline",
+          "recall_at_k": 0.75,
+          "retrieved_source_ids": [
+            "sklearn_pipeline_docs",
+            "sklearn_docs",
+            "sklearn_docs_repo",
+            "sklearn_model_selection",
+            "sklearn_docs",
+            "sklearn_docs_repo",
+            "leakage_kaufman",
+            "sklearn_pipeline_docs"
+          ]
+        }
+      ],
+      "recall_at_k": 0.35,
+      "top_k": 8
+    },
+    {
+      "available": true,
+      "backend": "hybrid_lexical_chroma",
+      "collection": "autostats_sources",
+      "embedding_device": "cpu",
+      "embedding_family": "sentence_transformer",
+      "embedding_model_name": "all-MiniLM-L6-v2",
+      "embedding_normalization": true,
+      "error": null,
+      "expected_source_hit_rate": 1.0,
+      "indexed_chunks": 2374,
+      "latency_seconds_max": 0.20011408300342737,
+      "latency_seconds_mean": 0.171513809141678,
+      "mrr": 0.8142857142857143,
+      "persist_dir": "/Users/nacho/Documents/Career/Master/TFM3/vectorstore/chroma",
+      "queries": [
+        {
+          "expected_source_hit": 1.0,
+          "expected_source_ids": [
+            "r_glmnet_docs",
+            "ridge_hoerl_kennard",
+            "sklearn_ridge_docs",
+            "sklearn_ridgecv_docs"
+          ],
+          "latency_seconds": 0.19809770800202386,
+          "mrr": 1.0,
+          "query": "severe multicollinearity ridge regularization",
+          "recall_at_k": 0.75,
+          "retrieved_source_ids": [
+            "sklearn_ridge_docs",
+            "sklearn_ridgecv_docs",
+            "sklearn_ridge_docs",
+            "sklearn_ridge_docs",
+            "sklearn_linear_model_user_guide",
+            "ridge_hoerl_kennard",
+            "sklearn_linear_model_user_guide",
+            "sklearn_ridgecv_docs"
+          ]
+        },
+        {
+          "expected_source_hit": 1.0,
+          "expected_source_ids": [
+            "r_lmtest_docs",
+            "r_sandwich_docs",
+            "statsmodels_regression_diagnostics",
+            "statsmodels_robust_covariance_docs"
+          ],
+          "latency_seconds": 0.1589831659948686,
+          "mrr": 0.5,
+          "query": "heteroscedasticity robust standard errors HC3",
+          "recall_at_k": 0.25,
+          "retrieved_source_ids": [
+            "long_ervin_hc_se",
+            "statsmodels_robust_covariance_docs",
+            "statsmodels_robust_covariance_docs",
+            "white_hc_covariance",
+            "breusch_pagan_test",
+            "r_plm_vignette",
+            "r_plm_vignette",
+            "statsmodels_docs_repo"
+          ]
+        },
+        {
+          "expected_source_hit": 1.0,
+          "expected_source_ids": [
+            "angelopoulos_bates_conformal",
+            "cqr",
+            "mapie_docs",
+            "mapie_regression_docs"
+          ],
+          "latency_seconds": 0.16231458399852272,
+          "mrr": 1.0,
+          "query": "split conformal prediction calibration coverage",
+          "recall_at_k": 0.25,
+          "retrieved_source_ids": [
+            "angelopoulos_bates_conformal",
+            "awesome_conformal",
+            "angelopoulos_bates_conformal",
+            "r_conformal_inference_docs",
+            "awesome_conformal",
+            "awesome_conformal",
+            "distribution_free_inference",
+            "awesome_conformal"
+          ]
+        },
+        {
+          "expected_source_hit": 1.0,
+          "expected_source_ids": [
+            "cox_life_tables",
+            "lifelines_docs",
+            "r_survival_docs",
+            "scikit_survival_docs"
+          ],
+          "latency_seconds": 0.15826966599706793,
+          "mrr": 0.2,
+          "query": "right censored survival Cox proportional hazards",
+          "recall_at_k": 0.5,
+          "retrieved_source_ids": [
+            "survival_auc_cindex",
+            "r_survival_vignettes",
+            "deepsurv",
+            "therneau_grambsch",
+            "r_survival_docs",
+            "scikit_survival_docs",
+            "r_survival_docs",
+            "pycox_docs"
+          ]
+        },
+        {
+          "expected_source_hit": 1.0,
+          "expected_source_ids": [
+            "catboost_docs",
+            "gbdt_vs_dl_tabular",
+            "lightgbm_docs",
+            "sklearn_hist_gradient_boosting_docs",
+            "xgboost_docs"
+          ],
+          "latency_seconds": 0.15812229099537944,
+          "mrr": 1.0,
+          "query": "tabular gradient boosting versus deep learning",
+          "recall_at_k": 0.2,
+          "retrieved_source_ids": [
+            "gbdt_vs_dl_tabular",
+            "ft_transformer",
+            "ft_transformer",
+            "revisiting_dl_tabular",
+            "node_tabular",
+            "deepgbm",
+            "tabm",
+            "tabnet"
+          ]
+        },
+        {
+          "expected_source_hit": 1.0,
+          "expected_source_ids": [
+            "cawley_talbot_selection_bias",
+            "nested_cv_varma_simon",
+            "sklearn_cross_validation_docs",
+            "sklearn_grid_search_docs"
+          ],
+          "latency_seconds": 0.16469516600045608,
+          "mrr": 1.0,
+          "query": "cross-validation model selection bias nested CV",
+          "recall_at_k": 0.75,
+          "retrieved_source_ids": [
+            "nested_cv_varma_simon",
+            "cawley_talbot_selection_bias",
+            "sklearn_model_selection",
+            "sklearn_cross_validation_docs",
+            "sklearn_cross_validation_docs",
+            "sklearn_lassocv_docs",
+            "sklearn_model_selection",
+            "sklearn_docs"
+          ]
+        },
+        {
+          "expected_source_hit": 1.0,
+          "expected_source_ids": [
+            "leakage_kaufman",
+            "nested_cv_varma_simon",
+            "sklearn_model_selection",
+            "sklearn_pipeline_docs"
+          ],
+          "latency_seconds": 0.20011408300342737,
+          "mrr": 1.0,
+          "query": "leakage prevention split-aware preprocessing pipeline",
+          "recall_at_k": 0.75,
+          "retrieved_source_ids": [
+            "sklearn_pipeline_docs",
+            "sklearn_pipeline_docs",
+            "leakage_reproducibility_kapoor",
+            "leakage_kaufman",
+            "target_leakage_kaggle_walmart",
+            "sklearn_docs",
+            "sklearn_model_selection",
+            "sklearn_docs_repo"
+          ]
+        }
+      ],
+      "recall_at_k": 0.4928571428571429,
+      "top_k": 8
+    }
+  ],
+  "chroma_build": {
+    "available": true,
+    "backend": "chroma",
+    "collection": "autostats_sources",
+    "embedding_device": "cpu",
+    "embedding_family": "sentence_transformer",
+    "embedding_model_name": "all-MiniLM-L6-v2",
+    "embedding_normalization": true,
+    "indexed_chunks": 2374,
+    "persist_dir": "/Users/nacho/Documents/Career/Master/TFM3/vectorstore/chroma"
+  },
+  "queries": [
+    {
+      "expected_source_ids": [
+        "r_glmnet_docs",
+        "ridge_hoerl_kennard",
+        "sklearn_ridge_docs",
+        "sklearn_ridgecv_docs"
+      ],
+      "query": "severe multicollinearity ridge regularization"
+    },
+    {
+      "expected_source_ids": [
+        "r_lmtest_docs",
+        "r_sandwich_docs",
+        "statsmodels_regression_diagnostics",
+        "statsmodels_robust_covariance_docs"
+      ],
+      "query": "heteroscedasticity robust standard errors HC3"
+    },
+    {
+      "expected_source_ids": [
+        "angelopoulos_bates_conformal",
+        "cqr",
+        "mapie_docs",
+        "mapie_regression_docs"
+      ],
+      "query": "split conformal prediction calibration coverage"
+    },
+    {
+      "expected_source_ids": [
+        "cox_life_tables",
+        "lifelines_docs",
+        "r_survival_docs",
+        "scikit_survival_docs"
+      ],
+      "query": "right censored survival Cox proportional hazards"
+    },
+    {
+      "expected_source_ids": [
+        "catboost_docs",
+        "gbdt_vs_dl_tabular",
+        "lightgbm_docs",
+        "sklearn_hist_gradient_boosting_docs",
+        "xgboost_docs"
+      ],
+      "query": "tabular gradient boosting versus deep learning"
+    },
+    {
+      "expected_source_ids": [
+        "cawley_talbot_selection_bias",
+        "nested_cv_varma_simon",
+        "sklearn_cross_validation_docs",
+        "sklearn_grid_search_docs"
+      ],
+      "query": "cross-validation model selection bias nested CV"
+    },
+    {
+      "expected_source_ids": [
+        "leakage_kaufman",
+        "nested_cv_varma_simon",
+        "sklearn_model_selection",
+        "sklearn_pipeline_docs"
+      ],
+      "query": "leakage prevention split-aware preprocessing pipeline"
+    }
+  ],
+  "query_count": 7,
+  "top_k": 8
+}

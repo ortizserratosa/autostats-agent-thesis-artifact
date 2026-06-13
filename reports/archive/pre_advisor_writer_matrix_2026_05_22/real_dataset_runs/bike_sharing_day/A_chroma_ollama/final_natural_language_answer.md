@@ -1,0 +1,1 @@
+I could not produce a safely validated natural-language answer after 3 attempts. The structured recommendation is available in the technical details and downloadable reports, but I will not present it as a final recommendation because the generated text failed validation.

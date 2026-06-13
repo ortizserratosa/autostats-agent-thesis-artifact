@@ -1,0 +1,41 @@
+{
+  "advisor_model_requested": "deepseek-r1:32b",
+  "advisor_model_used": "deepseek-r1:32b",
+  "advisor_provider_requested": "ollama",
+  "advisor_provider_used": "ollama",
+  "ambiguities": [
+    "The request mentions prediction but may rely on the separate target-column input."
+  ],
+  "audience": "unclear",
+  "clarification_needed": true,
+  "clarification_reason": "Clarify model selection criteria and desired outputs.",
+  "compact_style_label": "ModelComparison-Stats-Diagnostics",
+  "confidence": 0.65,
+  "constraints_preferences": [],
+  "evidence_needed": [
+    "executor_metrics",
+    "model_documentation",
+    "conformal_prediction_evidence",
+    "coverage_caveats"
+  ],
+  "extraction_method": "llm_json_recovered",
+  "free_text_intent_summary": "The user appears to want a interval-aware recommendation, with final model choice deferred until executor metrics, diagnostics, intervals, and evidence are available.",
+  "inferred_recommendation_style": "interval-aware",
+  "interpretability_priority": "medium",
+  "negative_preferences": [],
+  "original_request": "Compare linear and nonlinear regression models for monthly energy use, report diagnostics, and generate 90 percent prediction intervals.",
+  "performance_priority": "medium",
+  "requested_outputs": [
+    "model_recommendation",
+    "software_workflow",
+    "prediction_intervals",
+    "diagnostics"
+  ],
+  "risk_tolerance": "medium",
+  "robustness_priority": "medium",
+  "schema_warnings": [],
+  "simplicity_priority": "medium",
+  "software_preference": "no_preference",
+  "task_goal": "predictive tabular regression recommendation",
+  "uncertainty_priority": "high"
+}

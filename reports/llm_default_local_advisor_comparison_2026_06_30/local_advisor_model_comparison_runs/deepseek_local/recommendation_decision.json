@@ -1,0 +1,166 @@
+{
+  "advisor_model_requested": "deepseek-r1:32b",
+  "advisor_model_used": "deepseek-r1:32b",
+  "advisor_provider_requested": "ollama",
+  "advisor_provider_used": "ollama",
+  "advisor_recommended_model": "regularized_linear_models",
+  "advisor_recommended_workflow": "python_regularized_linear_models_with_conformal_intervals",
+  "compact_style_label": "Robust, Interpretable Workflow with Uncertainty",
+  "confidence": 0.85,
+  "decision_method": "llm_json_recovered",
+  "diagnostic_constraints": [
+    "High collinearity limits stable individual coefficient interpretation.",
+    "Heteroscedasticity requires robust inference caveats for linear-model claims."
+  ],
+  "executor_leaderboard_summary": [
+    {
+      "average_interval_width": 1.4326026520917883,
+      "empirical_coverage": 0.8960755813953488,
+      "model": "hist_gradient_boosting",
+      "selected": true,
+      "test_r2": 0.8269944661060098,
+      "test_rmse": 0.47613864041899073
+    },
+    {
+      "average_interval_width": 1.5567751250000015,
+      "empirical_coverage": 0.8970445736434108,
+      "model": "random_forest",
+      "selected": false,
+      "test_r2": 0.8011960725405378,
+      "test_rmse": 0.5104061632194813
+    },
+    {
+      "average_interval_width": 2.1568222744355277,
+      "empirical_coverage": 0.9004360465116279,
+      "model": "lasso",
+      "selected": false,
+      "test_r2": 0.5767281885585719,
+      "test_rmse": 0.744754444061354
+    },
+    {
+      "average_interval_width": 2.157172936747799,
+      "empirical_coverage": 0.9006782945736435,
+      "model": "ridge",
+      "selected": false,
+      "test_r2": 0.5764572609841316,
+      "test_rmse": 0.7449927569279692
+    },
+    {
+      "average_interval_width": 2.1549654544940364,
+      "empirical_coverage": 0.9006782945736435,
+      "model": "ols",
+      "selected": false,
+      "test_r2": 0.5763487405394436,
+      "test_rmse": 0.7450881921223673
+    }
+  ],
+  "executor_ranking_metric": "test_rmse",
+  "executor_selected_model": "hist_gradient_boosting",
+  "executor_selection_basis": "hist_gradient_boosting materially improved held-out RMSE over the best linear baseline (lasso) without an excessive generalization gap.",
+  "interpretable_baseline": "lasso",
+  "nonlinear_benchmark": "hist_gradient_boosting",
+  "performance_candidate": "hist_gradient_boosting",
+  "rag_evidence_used_for_recommendation": [
+    "sklearn_linear_model_user_guide",
+    "sklearn_ridge_docs",
+    "sklearn_ridgecv_docs",
+    "sklearn_elasticnetcv_docs",
+    "r_glmnet_docs",
+    "sklearn_pipeline_docs",
+    "sklearn_cross_validation_docs",
+    "sklearn_model_selection",
+    "sklearn_ensemble_user_guide",
+    "sklearn_hist_gradient_boosting_docs",
+    "sklearn_random_forest_regressor_docs",
+    "gbdt_vs_dl_tabular",
+    "mapie_docs",
+    "mapie_regression_docs",
+    "angelopoulos_bates_conformal",
+    "r_conformal_inference_docs",
+    "awesome_conformal",
+    "nested_cv_varma_simon",
+    "cawley_talbot_selection_bias",
+    "ale_apley_zhu",
+    "lei_distribution_free_regression",
+    "distribution_free_inference",
+    "applied_predictive_modeling",
+    "tidymodels_docs"
+  ],
+  "schema_warnings": [],
+  "software_workflow": {
+    "caveats": [
+      "Keep preprocessing inside the cross-validation pipeline.",
+      "Do not tune or calibrate on the final test set."
+    ],
+    "ecosystem": "python",
+    "evidence_source_ids": [
+      "sklearn_pipeline_docs",
+      "sklearn_ridgecv_docs",
+      "sklearn_elasticnetcv_docs",
+      "sklearn_model_selection",
+      "mapie_regression_docs"
+    ],
+    "packages": [
+      "scikit-learn",
+      "MAPIE"
+    ],
+    "workflow_steps": [
+      "Build a ColumnTransformer for numeric/categorical preprocessing.",
+      "Fit RidgeCV and ElasticNetCV inside a Pipeline with cross-validation.",
+      "Compare against HistGradientBoostingRegressor and RandomForestRegressor on an untouched test split.",
+      "If intervals are requested, calibrate split conformal residual intervals on data disjoint from training."
+    ]
+  },
+  "trade_offs": [
+    "The deterministic executor selected `hist_gradient_boosting` from the bounded candidate set using held-out metrics.",
+    "The best nonlinear candidate should be compared against the interpretable baseline `lasso`; the observed RMSE improvement is about 36.1% when both metrics are available.",
+    "The user's interpretability and audience needs increase the value of a reportable regularized baseline.",
+    "The user's performance priority gives extra weight to the empirical winner when the predictive gain is material.",
+    "The user's conservative risk posture favors avoiding unsupported or overconfident model claims."
+  ],
+  "user_intent_profile": {
+    "advisor_model_requested": "deepseek-r1:32b",
+    "advisor_model_used": "deepseek-r1:32b",
+    "advisor_provider_requested": "ollama",
+    "advisor_provider_used": "ollama",
+    "ambiguities": [
+      "What constitutes a 'substantial' gain in performance?"
+    ],
+    "audience": "technical",
+    "clarification_needed": true,
+    "clarification_reason": "Clarify the threshold for 'substantial' performance gain to better align recommendations.",
+    "compact_style_label": "Robust, Interpretable Workflow with Uncertainty",
+    "confidence": 0.65,
+    "constraints_preferences": [
+      "Avoid black-box models unless performance gain is substantial",
+      "Prefer explainable methods"
+    ],
+    "evidence_needed": [
+      "Data quality and quantity",
+      "Domain knowledge for model selection",
+      "Computational resources"
+    ],
+    "extraction_method": "llm_json_recovered",
+    "free_text_intent_summary": "The user prioritizes predictive performance but prefers interpretable models over black-box approaches unless the performance gain is significant. They require a robust workflow with 90% prediction intervals for uncertainty estimation.",
+    "inferred_recommendation_style": "Detailed, with clear trade-offs between performance and interpretability.",
+    "interpretability_priority": "high",
+    "negative_preferences": [
+      "Overly complex or opaque models without significant benefits"
+    ],
+    "original_request": "I care about predictive performance, but I do not want a black-box model unless the gain is substantial. Give me a robust workflow with 90 percent prediction intervals.",
+    "performance_priority": "high",
+    "requested_outputs": [
+      "Robust predictive workflow description",
+      "Uncertainty quantification (90% prediction intervals)",
+      "Interpretable model options"
+    ],
+    "risk_tolerance": "medium",
+    "robustness_priority": "high",
+    "schema_warnings": [],
+    "simplicity_priority": "medium",
+    "software_preference": "no_preference",
+    "task_goal": "Develop a robust predictive modeling workflow that balances high predictive performance with interpretability and provides uncertainty quantification through prediction intervals.",
+    "uncertainty_priority": "medium"
+  },
+  "why_recommendation_may_differ_from_executor": "The executor winner is the best empirical candidate among tested models, but the advisor recommendation reflects the user's interpretability, robustness, software, and communication preferences plus Validator guardrails."
+}

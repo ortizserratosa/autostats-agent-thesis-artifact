@@ -1,0 +1,61 @@
+.DS_Store
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+credentials*
+secrets*
+
+# Python environments and caches
+.venv/
+venv/
+env/
+test_env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+
+# Node/frontend generated dependencies
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.pytest_cache/
+
+# Runtime uploads, generated stores, and local indexes
+data/uploads/
+data/real/.sklearn_cache/
+vectorstore/chroma/
+chroma/
+
+# Build outputs and temporary files
+dist/
+build/
+*.log
+*.tmp
+*.bak
+
+# LaTeX generated files
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.lot
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+
+# Notebook/editor noise
+.ipynb_checkpoints/
+.idea/
+.vscode/

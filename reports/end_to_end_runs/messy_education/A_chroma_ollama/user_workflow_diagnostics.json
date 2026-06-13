@@ -1,0 +1,555 @@
+{
+  "dataset": {
+    "column_count": 12,
+    "dataset_path": "/Users/nacho/Documents/Career/Master/TFM3/data/demo/messy_education_regression.csv",
+    "objectives": [
+      "prediction",
+      "conformal_prediction"
+    ],
+    "problem_type": "regression",
+    "row_count": 240,
+    "target": "final_exam_score",
+    "target_coverage": 0.9
+  },
+  "dataset_path": "/Users/nacho/Documents/Career/Master/TFM3/data/demo/messy_education_regression.csv",
+  "diagnostics": {
+    "breusch_pagan_pvalue": 0.17469816553700823,
+    "breusch_pagan_statistic": 64.67134816256288,
+    "calibration_size": 48,
+    "categorical_feature_count": 3,
+    "condition_number": 99.61830654233744,
+    "cooks_threshold": 0.027777777777777776,
+    "diagnostic_feature_space": "numeric_only",
+    "feature_columns": [
+      "school_name",
+      "district",
+      "program_track",
+      "prior_gpa",
+      "attendance_rate",
+      "study_hours_week",
+      "tutoring_hours",
+      "parent_education_years",
+      "prior_absences"
+    ],
+    "features": [
+      "numeric__prior_gpa",
+      "numeric__attendance_rate",
+      "numeric__study_hours_week",
+      "numeric__tutoring_hours",
+      "numeric__parent_education_years",
+      "numeric__prior_absences",
+      "categorical__school_name_school_02",
+      "categorical__school_name_school_03",
+      "categorical__school_name_school_04",
+      "categorical__school_name_school_06",
+      "categorical__school_name_school_07",
+      "categorical__school_name_school_08",
+      "categorical__school_name_school_09",
+      "categorical__school_name_school_10",
+      "categorical__school_name_school_12",
+      "categorical__school_name_school_13",
+      "categorical__school_name_school_14",
+      "categorical__school_name_school_15",
+      "categorical__school_name_school_16",
+      "categorical__school_name_school_17",
+      "categorical__school_name_school_18",
+      "categorical__school_name_school_19",
+      "categorical__school_name_school_20",
+      "categorical__school_name_school_21",
+      "categorical__school_name_school_22",
+      "categorical__school_name_school_23",
+      "categorical__school_name_school_24",
+      "categorical__school_name_school_25",
+      "categorical__school_name_school_26",
+      "categorical__school_name_school_28",
+      "categorical__school_name_school_29",
+      "categorical__school_name_school_30",
+      "categorical__school_name_school_31",
+      "categorical__school_name_school_32",
+      "categorical__school_name_school_33",
+      "categorical__school_name_school_34",
+      "categorical__school_name_school_35",
+      "categorical__school_name_school_36",
+      "categorical__school_name_school_37",
+      "categorical__school_name_school_38",
+      "categorical__school_name_school_39",
+      "categorical__school_name_school_40",
+      "categorical__school_name_school_41",
+      "categorical__school_name_school_44",
+      "categorical__school_name_school_45",
+      "categorical__district_district_2",
+      "categorical__district_district_3",
+      "categorical__district_district_4",
+      "categorical__district_district_5",
+      "categorical__district_district_6",
+      "categorical__district_district_7",
+      "categorical__district_district_8",
+      "categorical__program_track_general",
+      "categorical__program_track_stem",
+      "categorical__program_track_vocational"
+    ],
+    "hc3_required": false,
+    "heteroscedasticity_detected": false,
+    "high_cardinality_categorical_columns": [
+      "school_name"
+    ],
+    "high_influence_count": 17,
+    "high_leverage_count": 3,
+    "high_missingness_columns": [
+      "prior_absences"
+    ],
+    "largest_classical_pvalue": 0.8945295552104224,
+    "largest_hc3_pvalue": 0.9526015348953157,
+    "leakage_features_detected": [],
+    "leverage_threshold": 0.7777777777777778,
+    "max_abs_pairwise_correlation": 0.2031240101940663,
+    "max_abs_pairwise_correlation_pair": [
+      "study_hours_week",
+      "prior_absences"
+    ],
+    "max_cooks_distance": NaN,
+    "max_leverage": 1.0000000000000002,
+    "max_vif": 30.774013203740783,
+    "n_observations": 144,
+    "numeric_feature_count": 6,
+    "ols_adj_r_squared": 0.6328871342266935,
+    "ols_r_squared": 0.7740843902933499,
+    "potential_id_columns": [
+      "student_id"
+    ],
+    "potential_time_columns": [
+      "enrollment_date"
+    ],
+    "random_seed": 42,
+    "rows_dropped_missing_target": 0,
+    "target": "final_exam_score",
+    "test_size": 48,
+    "train_size": 144,
+    "vif": [
+      {
+        "feature": "attendance_rate",
+        "vif": 30.774013203740783
+      },
+      {
+        "feature": "prior_gpa",
+        "vif": 28.109416409571025
+      },
+      {
+        "feature": "parent_education_years",
+        "vif": 22.369112302926915
+      },
+      {
+        "feature": "prior_absences",
+        "vif": 10.277244897752439
+      },
+      {
+        "feature": "study_hours_week",
+        "vif": 4.255502781803489
+      },
+      {
+        "feature": "tutoring_hours",
+        "vif": 3.0869044907916234
+      }
+    ]
+  },
+  "leaderboard": [
+    {
+      "average_interval_width": 21.818211013400514,
+      "empirical_coverage": 0.9583333333333334,
+      "latency_seconds": 0.03030008300265763,
+      "model": "ridge",
+      "r2": 0.6745228921651701,
+      "rmse": 5.847688073566226,
+      "selected": true
+    },
+    {
+      "average_interval_width": 23.04918434528483,
+      "empirical_coverage": 0.9583333333333334,
+      "latency_seconds": 0.007513958000345156,
+      "model": "lasso",
+      "r2": 0.6704004477072554,
+      "rmse": 5.884604518910585,
+      "selected": false
+    },
+    {
+      "average_interval_width": 29.103717414639704,
+      "empirical_coverage": 1.0,
+      "latency_seconds": 0.1405038750017411,
+      "model": "hist_gradient_boosting",
+      "r2": 0.6073711135969578,
+      "rmse": 6.422662460596739,
+      "selected": false
+    },
+    {
+      "average_interval_width": 25.868383957231885,
+      "empirical_coverage": 0.9583333333333334,
+      "latency_seconds": 0.09073795799486106,
+      "model": "random_forest",
+      "r2": 0.5918582973411814,
+      "rmse": 6.548313459104546,
+      "selected": false
+    },
+    {
+      "average_interval_width": 26.7903711629518,
+      "empirical_coverage": 0.9791666666666666,
+      "latency_seconds": 0.010562582996499259,
+      "model": "ols",
+      "r2": 0.5894753872403802,
+      "rmse": 6.567401600086327,
+      "selected": false
+    }
+  ],
+  "models": {
+    "hist_gradient_boosting": {
+      "average_interval_width": 29.103717414639704,
+      "calibration_size": 48,
+      "conformal_q_hat": 14.551858707319852,
+      "cv_rmse_mean": 6.376737476502468,
+      "cv_rmse_std": 0.9781862809086697,
+      "empirical_coverage": 1.0,
+      "generalization_gap": 0.5599863912659917,
+      "latency_seconds": 0.1405038750017411,
+      "learning_rate": 0.1,
+      "max_depth": 3,
+      "max_iter": 180,
+      "median_interval_width": 29.103717414639704,
+      "min_samples_leaf": 20,
+      "model_family": "gbdt",
+      "target_coverage": 0.9,
+      "test_mae": 5.593078372304308,
+      "test_r2": 0.6073711135969578,
+      "test_rmse": 6.422662460596739,
+      "test_size": 48,
+      "train_mae": 2.1932111525191957,
+      "train_r2": 0.8967812348848326,
+      "train_rmse": 2.8260588869676164
+    },
+    "lasso": {
+      "alpha": 0.05994842503189409,
+      "average_interval_width": 23.04918434528483,
+      "calibration_size": 48,
+      "conformal_q_hat": 11.524592172642414,
+      "cv_rmse_mean": 6.2064098990867365,
+      "cv_rmse_std": 0.8992585175678979,
+      "empirical_coverage": 0.9583333333333334,
+      "generalization_gap": 0.20355635455727106,
+      "latency_seconds": 0.007513958000345156,
+      "median_interval_width": 23.04918434528483,
+      "model_family": "linear_regularized",
+      "target_coverage": 0.9,
+      "test_mae": 4.8917644081837075,
+      "test_r2": 0.6704004477072554,
+      "test_rmse": 5.884604518910585,
+      "test_size": 48,
+      "train_mae": 3.705665647050852,
+      "train_r2": 0.7161160040159651,
+      "train_rmse": 4.6867558750299025
+    },
+    "ols": {
+      "average_interval_width": 26.7903711629518,
+      "calibration_size": 48,
+      "conformal_q_hat": 13.3951855814759,
+      "cv_rmse_mean": 7.4475955540222305,
+      "cv_rmse_std": 0.7817849759138623,
+      "empirical_coverage": 0.9791666666666666,
+      "generalization_gap": 0.36337832199731296,
+      "hc3_required": false,
+      "inference_covariance": "classical",
+      "latency_seconds": 0.010562582996499259,
+      "median_interval_width": 26.7903711629518,
+      "model_family": "linear_baseline",
+      "target_coverage": 0.9,
+      "test_mae": 5.289150793013517,
+      "test_r2": 0.5894753872403802,
+      "test_rmse": 6.567401600086327,
+      "test_size": 48,
+      "train_mae": 3.295600410068219,
+      "train_r2": 0.7740843902933499,
+      "train_rmse": 4.180950226764489
+    },
+    "random_forest": {
+      "average_interval_width": 25.868383957231885,
+      "calibration_size": 48,
+      "conformal_q_hat": 12.934191978615942,
+      "cv_rmse_mean": 6.2686660752138295,
+      "cv_rmse_std": 0.8755031744280064,
+      "empirical_coverage": 0.9583333333333334,
+      "generalization_gap": 0.38655166523886364,
+      "latency_seconds": 0.09073795799486106,
+      "max_depth": 12,
+      "median_interval_width": 25.868383957231885,
+      "min_samples_leaf": 4,
+      "model_family": "tree_ensemble",
+      "n_estimators": 260,
+      "target_coverage": 0.9,
+      "test_mae": 5.538212762159422,
+      "test_r2": 0.5918582973411814,
+      "test_rmse": 6.548313459104546,
+      "test_size": 48,
+      "train_mae": 3.2287825057582573,
+      "train_r2": 0.7914495413495996,
+      "train_rmse": 4.01705198698162
+    },
+    "ridge": {
+      "alpha": 3.1622776601683795,
+      "average_interval_width": 21.818211013400514,
+      "calibration_size": 48,
+      "conformal_q_hat": 10.909105506700257,
+      "cv_rmse_mean": 6.048643668338469,
+      "cv_rmse_std": 0.9069923837764237,
+      "empirical_coverage": 0.9583333333333334,
+      "generalization_gap": 0.22104205679919253,
+      "latency_seconds": 0.03030008300265763,
+      "median_interval_width": 21.818211013400514,
+      "model_family": "linear_regularized",
+      "target_coverage": 0.9,
+      "test_mae": 4.940784040120956,
+      "test_r2": 0.6745228921651701,
+      "test_rmse": 5.847688073566226,
+      "test_size": 48,
+      "train_mae": 3.6007216693062754,
+      "train_r2": 0.7318408240393679,
+      "train_rmse": 4.555103074265039
+    }
+  },
+  "recommendation": "ridge",
+  "recommendation_reason": "Severe multicollinearity favors Ridge; its held-out error is within 5 percent of the best candidate while offering a more stable linear baseline.",
+  "retrieval_backend": {
+    "available": true,
+    "backend": "chroma",
+    "collection": "autostats_sources",
+    "embedding_device": "cpu",
+    "embedding_family": "sentence_transformer",
+    "embedding_model_name": "all-MiniLM-L6-v2",
+    "embedding_normalization": true,
+    "fallback_reason": null,
+    "fallback_used": false,
+    "indexed_chunks": 2374,
+    "persist_dir": "/Users/nacho/Documents/Career/Master/TFM3/vectorstore/chroma",
+    "requested_backend": "chroma",
+    "retrieval_backend_requested": "chroma",
+    "retrieval_backend_used": "chroma",
+    "retrieval_fallback_reason": null,
+    "retrieval_fallback_used": false,
+    "retrieved_chunks": 10,
+    "top_k": 10,
+    "used_backend": "chroma"
+  },
+  "schema_profile": {
+    "categorical_features": [
+      "school_name",
+      "district",
+      "program_track"
+    ],
+    "column_count": 12,
+    "columns": [
+      {
+        "dtype": "str",
+        "example_values": [
+          "stu-00000",
+          "stu-00001",
+          "stu-00002"
+        ],
+        "inferred_role": "id",
+        "missing_fraction": 0.0,
+        "name": "student_id",
+        "unique_count": 240
+      },
+      {
+        "dtype": "str",
+        "example_values": [
+          "2024-09-02",
+          "2024-09-03",
+          "2024-09-04"
+        ],
+        "inferred_role": "time",
+        "missing_fraction": 0.0,
+        "name": "enrollment_date",
+        "unique_count": 240
+      },
+      {
+        "dtype": "str",
+        "example_values": [
+          "school_09",
+          "school_44",
+          "school_20"
+        ],
+        "inferred_role": "categorical",
+        "missing_fraction": 0.0,
+        "name": "school_name",
+        "unique_count": 45
+      },
+      {
+        "dtype": "str",
+        "example_values": [
+          "district_7",
+          "district_4",
+          "district_2"
+        ],
+        "inferred_role": "categorical",
+        "missing_fraction": 0.0,
+        "name": "district",
+        "unique_count": 8
+      },
+      {
+        "dtype": "str",
+        "example_values": [
+          "general",
+          "general",
+          "vocational"
+        ],
+        "inferred_role": "categorical",
+        "missing_fraction": 0.07916666666666666,
+        "name": "program_track",
+        "unique_count": 4
+      },
+      {
+        "dtype": "float64",
+        "example_values": [
+          "6.97",
+          "6.98",
+          "6.12"
+        ],
+        "inferred_role": "numeric",
+        "missing_fraction": 0.0,
+        "name": "prior_gpa",
+        "unique_count": 182
+      },
+      {
+        "dtype": "float64",
+        "example_values": [
+          "0.932",
+          "0.93",
+          "0.853"
+        ],
+        "inferred_role": "numeric",
+        "missing_fraction": 0.0,
+        "name": "attendance_rate",
+        "unique_count": 184
+      },
+      {
+        "dtype": "float64",
+        "example_values": [
+          "9.7",
+          "2.73",
+          "11.64"
+        ],
+        "inferred_role": "numeric",
+        "missing_fraction": 0.0,
+        "name": "study_hours_week",
+        "unique_count": 214
+      },
+      {
+        "dtype": "float64",
+        "example_values": [
+          "1.62",
+          "6.62",
+          "2.3"
+        ],
+        "inferred_role": "numeric",
+        "missing_fraction": 0.09166666666666666,
+        "name": "tutoring_hours",
+        "unique_count": 174
+      },
+      {
+        "dtype": "float64",
+        "example_values": [
+          "14.9",
+          "12.4",
+          "13.5"
+        ],
+        "inferred_role": "numeric",
+        "missing_fraction": 0.0625,
+        "name": "parent_education_years",
+        "unique_count": 101
+      },
+      {
+        "dtype": "float64",
+        "example_values": [
+          "5.0",
+          "5.0",
+          "2.0"
+        ],
+        "inferred_role": "numeric",
+        "missing_fraction": 0.5,
+        "name": "prior_absences",
+        "unique_count": 13
+      },
+      {
+        "dtype": "float64",
+        "example_values": [
+          "79.54",
+          "90.17",
+          "100.0"
+        ],
+        "inferred_role": "numeric",
+        "missing_fraction": 0.0,
+        "name": "final_exam_score",
+        "unique_count": 190
+      }
+    ],
+    "high_cardinality_categorical_columns": [
+      "school_name"
+    ],
+    "high_missingness_columns": [
+      "prior_absences"
+    ],
+    "numeric_features": [
+      "prior_gpa",
+      "attendance_rate",
+      "study_hours_week",
+      "tutoring_hours",
+      "parent_education_years",
+      "prior_absences"
+    ],
+    "potential_id_columns": [
+      "student_id"
+    ],
+    "potential_time_columns": [
+      "enrollment_date"
+    ],
+    "row_count": 240,
+    "target_summary": {
+      "dtype": "float64",
+      "is_numeric": true,
+      "missing_fraction": 0.0,
+      "present": true,
+      "target": "final_exam_score",
+      "unique_count": 190
+    }
+  },
+  "software_recommendations": [
+    {
+      "caveats": [
+        "Do not interpret individual coefficients causally or mechanistically without identification and stability checks.",
+        "Ridge may be recommended for stability even when predictive improvement over OLS is marginal."
+      ],
+      "evidence_source_ids": [
+        "sklearn_ridge_docs",
+        "ridge_hoerl_kennard",
+        "elastic_net_zou_hastie",
+        "r_glmnet_docs"
+      ],
+      "implementation_notes": [
+        "Fit preprocessing inside the cross-validation pipeline.",
+        "Report selected alpha and validation metrics."
+      ],
+      "method_family": "regularized_linear_model",
+      "objective": "prediction",
+      "primary_python_tools": [
+        "scikit-learn Pipeline",
+        "StandardScaler",
+        "RidgeCV",
+        "ElasticNetCV"
+      ],
+      "primary_r_tools": [
+        "glmnet",
+        "tidymodels workflows"
+      ],
+      "recommended_default": "Python: scikit-learn Pipeline + StandardScaler + RidgeCV for the MVP demo."
+    }
+  ],
+  "target": "final_exam_score",
+  "workflow_path": "generalized_regression_dataset",
+  "workflow_ready": true
+}

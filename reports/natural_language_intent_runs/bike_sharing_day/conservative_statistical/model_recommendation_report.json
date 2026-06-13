@@ -1,0 +1,1846 @@
+{
+  "advisor_metadata": {
+    "advisor_model_requested": "deepseek-r1:32b",
+    "advisor_model_used": null,
+    "advisor_provider_requested": "deterministic",
+    "advisor_provider_used": null,
+    "intent_extraction_available": false,
+    "intent_extraction_error": null,
+    "intent_extraction_latency_seconds": 2e-05,
+    "intent_extraction_method": "heuristic_fallback",
+    "intent_extraction_schema_warnings": [],
+    "recommendation_decision_available": false,
+    "recommendation_decision_error": null,
+    "recommendation_decision_latency_seconds": 5.8e-05,
+    "recommendation_decision_method": "heuristic_fallback",
+    "recommendation_decision_schema_warnings": []
+  },
+  "diagnostics": {
+    "dataset": {
+      "column_count": 13,
+      "dataset_path": "/Users/nacho/Documents/Career/Master/TFM3/data/real/bike_sharing_day.csv",
+      "objectives": [
+        "prediction"
+      ],
+      "problem_type": "regression",
+      "row_count": 731,
+      "target": "total_rentals",
+      "target_coverage": 0.9
+    },
+    "dataset_path": "/Users/nacho/Documents/Career/Master/TFM3/data/real/bike_sharing_day.csv",
+    "diagnostics": {
+      "breusch_pagan_pvalue": 1.2423091972598366e-09,
+      "breusch_pagan_statistic": 64.67149543812631,
+      "calibration_size": 146,
+      "categorical_feature_count": 0,
+      "condition_number": 29.629657453786194,
+      "cooks_threshold": 0.0091324200913242,
+      "diagnostic_feature_space": "numeric_only",
+      "feature_columns": [
+        "season",
+        "year",
+        "month",
+        "holiday",
+        "weekday",
+        "workingday",
+        "weather_situation",
+        "temperature_normalized",
+        "feeling_temperature_normalized",
+        "humidity_normalized",
+        "windspeed"
+      ],
+      "features": [
+        "numeric__season",
+        "numeric__year",
+        "numeric__month",
+        "numeric__holiday",
+        "numeric__weekday",
+        "numeric__workingday",
+        "numeric__weather_situation",
+        "numeric__temperature_normalized",
+        "numeric__feeling_temperature_normalized",
+        "numeric__humidity_normalized",
+        "numeric__windspeed"
+      ],
+      "hc3_required": true,
+      "heteroscedasticity_detected": true,
+      "high_cardinality_categorical_columns": [],
+      "high_influence_count": 32,
+      "high_leverage_count": 28,
+      "high_missingness_columns": [],
+      "largest_classical_pvalue": 0.5925546228342791,
+      "largest_hc3_pvalue": 0.6845670900268104,
+      "leakage_features_detected": [],
+      "leverage_threshold": 0.0547945205479452,
+      "max_abs_pairwise_correlation": 0.9965385136258132,
+      "max_abs_pairwise_correlation_pair": [
+        "temperature_normalized",
+        "feeling_temperature_normalized"
+      ],
+      "max_cooks_distance": 0.10402375816151048,
+      "max_leverage": 0.17990532230037365,
+      "max_vif": 1316.3538978155427,
+      "n_observations": 438,
+      "numeric_feature_count": 11,
+      "ols_adj_r_squared": 0.7791893929673374,
+      "ols_r_squared": 0.784747554700425,
+      "potential_id_columns": [],
+      "potential_time_columns": [
+        "date"
+      ],
+      "random_seed": 42,
+      "rows_dropped_missing_target": 0,
+      "target": "total_rentals",
+      "test_size": 147,
+      "train_size": 438,
+      "vif": [
+        {
+          "feature": "feeling_temperature_normalized",
+          "vif": 1316.3538978155427
+        },
+        {
+          "feature": "temperature_normalized",
+          "vif": 1157.9156529627078
+        },
+        {
+          "feature": "humidity_normalized",
+          "vif": 29.87576314837088
+        },
+        {
+          "feature": "season",
+          "vif": 21.68162114045217
+        },
+        {
+          "feature": "month",
+          "vif": 15.33757206746905
+        },
+        {
+          "feature": "weather_situation",
+          "vif": 12.991988824027136
+        },
+        {
+          "feature": "windspeed",
+          "vif": 5.503855929359583
+        },
+        {
+          "feature": "workingday",
+          "vif": 3.2446098590013075
+        },
+        {
+          "feature": "weekday",
+          "vif": 3.136742873250124
+        },
+        {
+          "feature": "year",
+          "vif": 2.177726448608364
+        },
+        {
+          "feature": "holiday",
+          "vif": 1.1065725840222844
+        }
+      ]
+    },
+    "leaderboard": [
+      {
+        "average_interval_width": 1893.964104442868,
+        "empirical_coverage": 0.891156462585034,
+        "latency_seconds": 0.5615224590001162,
+        "model": "hist_gradient_boosting",
+        "r2": 0.8982266685726846,
+        "rmse": 638.8263294045778,
+        "selected": true
+      },
+      {
+        "average_interval_width": 2133.4750000000004,
+        "empirical_coverage": 0.9251700680272109,
+        "latency_seconds": 0.11601900000096066,
+        "model": "random_forest",
+        "r2": 0.8779573256511771,
+        "rmse": 699.5546857270731,
+        "selected": false
+      },
+      {
+        "average_interval_width": 2378.529137362324,
+        "empirical_coverage": 0.891156462585034,
+        "latency_seconds": 0.02788137500465382,
+        "model": "ridge",
+        "r2": 0.8259117858069063,
+        "rmse": 835.5077777878613,
+        "selected": false
+      },
+      {
+        "average_interval_width": 2403.666915732658,
+        "empirical_coverage": 0.8979591836734694,
+        "latency_seconds": 0.0027806670041172765,
+        "model": "ols",
+        "r2": 0.8257129148085958,
+        "rmse": 835.9848659143587,
+        "selected": false
+      },
+      {
+        "average_interval_width": 2332.2770015870033,
+        "empirical_coverage": 0.8775510204081632,
+        "latency_seconds": 0.00878720900072949,
+        "model": "lasso",
+        "r2": 0.8250826864823673,
+        "rmse": 837.4949775616304,
+        "selected": false
+      }
+    ],
+    "models": {
+      "hist_gradient_boosting": {
+        "average_interval_width": 1893.964104442868,
+        "calibration_size": 146,
+        "conformal_q_hat": 946.9820522214341,
+        "cv_rmse_mean": 695.9528801814942,
+        "cv_rmse_std": 48.47516543430536,
+        "empirical_coverage": 0.891156462585034,
+        "generalization_gap": 0.3385848735618457,
+        "latency_seconds": 0.5615224590001162,
+        "learning_rate": 0.05,
+        "max_depth": 3,
+        "max_iter": 240,
+        "median_interval_width": 1893.9641044428681,
+        "min_samples_leaf": 10,
+        "model_family": "gbdt",
+        "target_coverage": 0.9,
+        "test_mae": 440.6388134968013,
+        "test_r2": 0.8982266685726846,
+        "test_rmse": 638.8263294045778,
+        "test_size": 147,
+        "train_mae": 306.77802295420236,
+        "train_r2": 0.9534911120356386,
+        "train_rmse": 422.5293974351508
+      },
+      "lasso": {
+        "alpha": 10.0,
+        "average_interval_width": 2332.2770015870033,
+        "calibration_size": 146,
+        "conformal_q_hat": 1166.1385007935014,
+        "cv_rmse_mean": 931.4112223568666,
+        "cv_rmse_std": 110.9253441102183,
+        "empirical_coverage": 0.8775510204081632,
+        "generalization_gap": -0.08684476323779419,
+        "latency_seconds": 0.00878720900072949,
+        "median_interval_width": 2332.277001587003,
+        "model_family": "linear_regularized",
+        "target_coverage": 0.9,
+        "test_mae": 628.0362791599507,
+        "test_r2": 0.8250826864823673,
+        "test_rmse": 837.4949775616304,
+        "test_size": 147,
+        "train_mae": 669.3056893401854,
+        "train_r2": 0.7841651589846171,
+        "train_rmse": 910.227030600812
+      },
+      "ols": {
+        "average_interval_width": 2403.666915732658,
+        "calibration_size": 146,
+        "conformal_q_hat": 1201.833457866329,
+        "cv_rmse_mean": 933.1804628831551,
+        "cv_rmse_std": 110.63030630985887,
+        "empirical_coverage": 0.8979591836734694,
+        "generalization_gap": -0.08733804553418151,
+        "hc3_required": true,
+        "inference_covariance": "HC3",
+        "latency_seconds": 0.0027806670041172765,
+        "median_interval_width": 2403.666915732658,
+        "model_family": "linear_baseline",
+        "target_coverage": 0.9,
+        "test_mae": 623.9447002894494,
+        "test_r2": 0.8257129148085958,
+        "test_rmse": 835.9848659143587,
+        "test_size": 147,
+        "train_mae": 669.0983717016024,
+        "train_r2": 0.784747554700425,
+        "train_rmse": 908.9981501994736
+      },
+      "random_forest": {
+        "average_interval_width": 2133.4750000000004,
+        "calibration_size": 146,
+        "conformal_q_hat": 1066.7375000000002,
+        "cv_rmse_mean": 733.9608588592499,
+        "cv_rmse_std": 79.46417738136704,
+        "empirical_coverage": 0.9251700680272109,
+        "generalization_gap": 0.6110104306444896,
+        "latency_seconds": 0.11601900000096066,
+        "max_depth": null,
+        "median_interval_width": 2133.4750000000004,
+        "min_samples_leaf": 1,
+        "model_family": "tree_ensemble",
+        "n_estimators": 160,
+        "target_coverage": 0.9,
+        "test_mae": 443.6522959183673,
+        "test_r2": 0.8779573256511771,
+        "test_rmse": 699.5546857270731,
+        "test_size": 147,
+        "train_mae": 189.04387842465752,
+        "train_r2": 0.9807095949540015,
+        "train_rmse": 272.11947594160364
+      },
+      "ridge": {
+        "alpha": 10.0,
+        "average_interval_width": 2378.529137362324,
+        "calibration_size": 146,
+        "conformal_q_hat": 1189.264568681162,
+        "cv_rmse_mean": 935.124584603506,
+        "cv_rmse_std": 110.68757946106523,
+        "empirical_coverage": 0.891156462585034,
+        "generalization_gap": -0.09072603764921504,
+        "latency_seconds": 0.02788137500465382,
+        "median_interval_width": 2378.529137362324,
+        "model_family": "linear_regularized",
+        "target_coverage": 0.9,
+        "test_mae": 628.7136667616173,
+        "test_r2": 0.8259117858069063,
+        "test_rmse": 835.5077777878613,
+        "test_size": 147,
+        "train_mae": 671.3289789276336,
+        "train_r2": 0.7836512200135398,
+        "train_rmse": 911.3100878916548
+      }
+    },
+    "recommendation": "hist_gradient_boosting",
+    "recommendation_reason": "hist_gradient_boosting achieved the strongest held-out ranking after comparing RMSE, conformal calibration, interval width, and latency.",
+    "retrieval_backend": {
+      "available": true,
+      "backend": "chroma",
+      "collection": "autostats_sources",
+      "embedding_device": "cpu",
+      "embedding_family": "sentence_transformer",
+      "embedding_model_name": "all-MiniLM-L6-v2",
+      "embedding_normalization": true,
+      "fallback_reason": null,
+      "fallback_used": false,
+      "indexed_chunks": 2374,
+      "persist_dir": "/Users/nacho/Documents/Career/Master/TFM3/vectorstore/chroma",
+      "requested_backend": "chroma",
+      "retrieval_backend_requested": "chroma",
+      "retrieval_backend_used": "chroma",
+      "retrieval_fallback_reason": null,
+      "retrieval_fallback_used": false,
+      "retrieved_chunks": 10,
+      "top_k": 10,
+      "used_backend": "chroma"
+    },
+    "schema_profile": {
+      "categorical_features": [],
+      "column_count": 13,
+      "columns": [
+        {
+          "dtype": "str",
+          "example_values": [
+            "2011-01-01",
+            "2011-01-02",
+            "2011-01-03"
+          ],
+          "inferred_role": "time",
+          "missing_fraction": 0.0,
+          "name": "date",
+          "unique_count": 731
+        },
+        {
+          "dtype": "int64",
+          "example_values": [
+            "1",
+            "1",
+            "1"
+          ],
+          "inferred_role": "numeric",
+          "missing_fraction": 0.0,
+          "name": "season",
+          "unique_count": 4
+        },
+        {
+          "dtype": "int64",
+          "example_values": [
+            "0",
+            "0",
+            "0"
+          ],
+          "inferred_role": "numeric",
+          "missing_fraction": 0.0,
+          "name": "year",
+          "unique_count": 2
+        },
+        {
+          "dtype": "int64",
+          "example_values": [
+            "1",
+            "1",
+            "1"
+          ],
+          "inferred_role": "numeric",
+          "missing_fraction": 0.0,
+          "name": "month",
+          "unique_count": 12
+        },
+        {
+          "dtype": "int64",
+          "example_values": [
+            "0",
+            "0",
+            "0"
+          ],
+          "inferred_role": "numeric",
+          "missing_fraction": 0.0,
+          "name": "holiday",
+          "unique_count": 2
+        },
+        {
+          "dtype": "int64",
+          "example_values": [
+            "6",
+            "0",
+            "1"
+          ],
+          "inferred_role": "numeric",
+          "missing_fraction": 0.0,
+          "name": "weekday",
+          "unique_count": 7
+        },
+        {
+          "dtype": "int64",
+          "example_values": [
+            "0",
+            "0",
+            "1"
+          ],
+          "inferred_role": "numeric",
+          "missing_fraction": 0.0,
+          "name": "workingday",
+          "unique_count": 2
+        },
+        {
+          "dtype": "int64",
+          "example_values": [
+            "2",
+            "2",
+            "1"
+          ],
+          "inferred_role": "numeric",
+          "missing_fraction": 0.0,
+          "name": "weather_situation",
+          "unique_count": 3
+        },
+        {
+          "dtype": "float64",
+          "example_values": [
+            "0.344167",
+            "0.363478",
+            "0.196364"
+          ],
+          "inferred_role": "numeric",
+          "missing_fraction": 0.0,
+          "name": "temperature_normalized",
+          "unique_count": 499
+        },
+        {
+          "dtype": "float64",
+          "example_values": [
+            "0.363625",
+            "0.353739",
+            "0.189405"
+          ],
+          "inferred_role": "numeric",
+          "missing_fraction": 0.0,
+          "name": "feeling_temperature_normalized",
+          "unique_count": 690
+        },
+        {
+          "dtype": "float64",
+          "example_values": [
+            "0.805833",
+            "0.696087",
+            "0.437273"
+          ],
+          "inferred_role": "numeric",
+          "missing_fraction": 0.0,
+          "name": "humidity_normalized",
+          "unique_count": 595
+        },
+        {
+          "dtype": "float64",
+          "example_values": [
+            "0.160446",
+            "0.248539",
+            "0.248309"
+          ],
+          "inferred_role": "numeric",
+          "missing_fraction": 0.0,
+          "name": "windspeed",
+          "unique_count": 650
+        },
+        {
+          "dtype": "int64",
+          "example_values": [
+            "985",
+            "801",
+            "1349"
+          ],
+          "inferred_role": "numeric",
+          "missing_fraction": 0.0,
+          "name": "total_rentals",
+          "unique_count": 696
+        }
+      ],
+      "high_cardinality_categorical_columns": [],
+      "high_missingness_columns": [],
+      "numeric_features": [
+        "season",
+        "year",
+        "month",
+        "holiday",
+        "weekday",
+        "workingday",
+        "weather_situation",
+        "temperature_normalized",
+        "feeling_temperature_normalized",
+        "humidity_normalized",
+        "windspeed"
+      ],
+      "potential_id_columns": [],
+      "potential_time_columns": [
+        "date"
+      ],
+      "row_count": 731,
+      "target_summary": {
+        "dtype": "int64",
+        "is_numeric": true,
+        "missing_fraction": 0.0,
+        "present": true,
+        "target": "total_rentals",
+        "unique_count": 696
+      }
+    },
+    "software_recommendations": [
+      {
+        "caveats": [
+          "Do not interpret individual coefficients causally or mechanistically without identification and stability checks.",
+          "Ridge may be recommended for stability even when predictive improvement over OLS is marginal."
+        ],
+        "evidence_source_ids": [
+          "sklearn_ridge_docs",
+          "ridge_hoerl_kennard",
+          "elastic_net_zou_hastie",
+          "r_glmnet_docs"
+        ],
+        "implementation_notes": [
+          "Fit preprocessing inside the cross-validation pipeline.",
+          "Report selected alpha and validation metrics."
+        ],
+        "method_family": "regularized_linear_model",
+        "objective": "prediction",
+        "primary_python_tools": [
+          "scikit-learn Pipeline",
+          "StandardScaler",
+          "RidgeCV",
+          "ElasticNetCV"
+        ],
+        "primary_r_tools": [
+          "glmnet",
+          "tidymodels workflows"
+        ],
+        "recommended_default": "Python: scikit-learn Pipeline + StandardScaler + RidgeCV for the MVP demo."
+      },
+      {
+        "caveats": [
+          "Robust covariance does not fix omitted-variable bias, misspecification, multicollinearity, or influential observations."
+        ],
+        "evidence_source_ids": [
+          "statsmodels_regression_diagnostics",
+          "white_hc_covariance",
+          "r_sandwich_docs",
+          "r_lmtest_docs"
+        ],
+        "implementation_notes": [
+          "Run residual and influence diagnostics before inference.",
+          "Report robust standard errors when heteroscedasticity is detected."
+        ],
+        "method_family": "robust_linear_inference",
+        "objective": "prediction",
+        "primary_python_tools": [
+          "statsmodels OLS",
+          "cov_type='HC3'",
+          "OLSInfluence"
+        ],
+        "primary_r_tools": [
+          "lm",
+          "sandwich",
+          "lmtest",
+          "fixest"
+        ],
+        "recommended_default": "Python: statsmodels OLS with HC3 robust covariance when classical inference is needed."
+      }
+    ],
+    "target": "total_rentals",
+    "workflow_path": "generalized_regression_dataset",
+    "workflow_ready": true
+  },
+  "evidence": {
+    "evidence_cards": [
+      {
+        "card_id": "selected_model_hist_gradient_boosting",
+        "claim": "Histogram gradient boosting is the selected nonlinear baseline for this run. hist_gradient_boosting achieved the strongest held-out ranking after comparing RMSE, conformal calibration, interval width, and latency.",
+        "evidence_snippets": [
+          "Histogram gradient boosting reference for the planned tabular benchmark.",
+          "Official reference for gradient boosted trees and model parameters.",
+          "Evidence supporting strong tree/baseline comparisons before DL on tabular data."
+        ],
+        "limitations": [],
+        "provenance_summary": {
+          "full_text": 2,
+          "summary_note": 1
+        },
+        "provenance_type_counts": {
+          "official_full_text": 2,
+          "open_access_derived_excerpt": 1
+        },
+        "python_tool": "sklearn.ensemble.HistGradientBoostingRegressor",
+        "r_tool": "xgboost::xgboost",
+        "required_diagnostics": [
+          "cross_validation",
+          "generalization_gap",
+          "overfitting_checks"
+        ],
+        "role": "Selected model",
+        "source_ids": [
+          "sklearn_hist_gradient_boosting_docs",
+          "xgboost_docs",
+          "gbdt_vs_dl_tabular"
+        ],
+        "supporting_sources": [
+          {
+            "provenance_type": "official_full_text",
+            "reliability_tier": "official",
+            "source_id": "sklearn_hist_gradient_boosting_docs",
+            "text_representation": "full_text",
+            "title": "scikit-learn HistGradientBoostingRegressor Documentation",
+            "url": "https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.HistGradientBoostingRegressor.html",
+            "word_count": 2997
+          },
+          {
+            "provenance_type": "official_full_text",
+            "reliability_tier": "official",
+            "source_id": "xgboost_docs",
+            "text_representation": "full_text",
+            "title": "XGBoost Documentation",
+            "url": "https://xgboost.readthedocs.io/en/stable/",
+            "word_count": 405
+          },
+          {
+            "provenance_type": "open_access_derived_excerpt",
+            "reliability_tier": "peer_reviewed",
+            "source_id": "gbdt_vs_dl_tabular",
+            "text_representation": "summary_note",
+            "title": "Why Do Tree-Based Models Still Outperform Deep Learning on Tabular Data?",
+            "url": "https://arxiv.org/abs/2207.08815",
+            "word_count": 108
+          }
+        ],
+        "title": "Selected Model"
+      },
+      {
+        "card_id": "uncertainty_split_conformal",
+        "claim": "Prediction intervals are grounded in split conformal calibration and should be reported as marginal coverage under exchangeability, not conditional guarantees.",
+        "evidence_snippets": [
+          "Official MAPIE documentation for prediction intervals and sets.",
+          "MAPIE regression interval workflows and coverage reporting.",
+          "Modern conformal prediction tutorial."
+        ],
+        "limitations": [],
+        "provenance_summary": {
+          "full_text": 2,
+          "summary_note": 2
+        },
+        "provenance_type_counts": {
+          "official_doc_derived_excerpt": 1,
+          "official_full_text": 2,
+          "open_access_derived_excerpt": 1
+        },
+        "python_tool": "mapie.regression.MapieRegressor",
+        "r_tool": "conformalInference::conformal.pred",
+        "required_diagnostics": [
+          "calibration_split",
+          "coverage",
+          "interval_width"
+        ],
+        "role": "Uncertainty method",
+        "source_ids": [
+          "mapie_docs",
+          "mapie_regression_docs",
+          "angelopoulos_bates_conformal",
+          "r_conformal_inference_docs"
+        ],
+        "supporting_sources": [
+          {
+            "provenance_type": "official_full_text",
+            "reliability_tier": "official",
+            "source_id": "mapie_docs",
+            "text_representation": "full_text",
+            "title": "MAPIE Documentation",
+            "url": "https://mapie.readthedocs.io/en/latest/",
+            "word_count": 929
+          },
+          {
+            "provenance_type": "official_full_text",
+            "reliability_tier": "official",
+            "source_id": "mapie_regression_docs",
+            "text_representation": "full_text",
+            "title": "MAPIE Regression Documentation",
+            "url": "https://mapie.readthedocs.io/",
+            "word_count": 929
+          },
+          {
+            "provenance_type": "open_access_derived_excerpt",
+            "reliability_tier": "peer_reviewed",
+            "source_id": "angelopoulos_bates_conformal",
+            "text_representation": "summary_note",
+            "title": "A Gentle Introduction to Conformal Prediction and Distribution-Free Uncertainty Quantification",
+            "url": "https://arxiv.org/abs/2107.07511",
+            "word_count": 117
+          },
+          {
+            "provenance_type": "official_doc_derived_excerpt",
+            "reliability_tier": "official",
+            "source_id": "r_conformal_inference_docs",
+            "text_representation": "summary_note",
+            "title": "conformalInference Documentation",
+            "url": "https://cran.r-project.org/package=conformalInference",
+            "word_count": 104
+          }
+        ],
+        "title": "Uncertainty Method"
+      },
+      {
+        "card_id": "guardrail_robust_covariance",
+        "claim": "Detected heteroscedasticity means coefficient inference should use HC3 or sandwich-style robust covariance rather than classical OLS standard errors.",
+        "evidence_snippets": [
+          "Official examples for regression diagnostic tests.",
+          "Robust covariance support for heteroscedasticity-safe inference.",
+          "Seminal robust standard error paper."
+        ],
+        "limitations": [
+          "At least one cited source is metadata-only in the local corpus and should be treated as scope support rather than passage-level evidence."
+        ],
+        "provenance_summary": {
+          "full_text": 3,
+          "metadata_only": 1
+        },
+        "provenance_type_counts": {
+          "official_full_text": 3,
+          "policy_blocked": 1
+        },
+        "python_tool": "statsmodels.api.OLS.fit(cov_type=\"HC3\")",
+        "r_tool": "sandwich::vcovHC(type = \"HC3\") + lmtest::coeftest",
+        "required_diagnostics": [
+          "breusch_pagan",
+          "robust_covariance"
+        ],
+        "role": "Inference safeguard",
+        "source_ids": [
+          "statsmodels_regression_diagnostics",
+          "statsmodels_robust_covariance_docs",
+          "white_hc_covariance",
+          "r_sandwich_docs"
+        ],
+        "supporting_sources": [
+          {
+            "provenance_type": "official_full_text",
+            "reliability_tier": "official",
+            "source_id": "statsmodels_regression_diagnostics",
+            "text_representation": "full_text",
+            "title": "statsmodels Regression Diagnostics",
+            "url": "https://www.statsmodels.org/stable/examples/notebooks/generated/regression_diagnostics.html",
+            "word_count": 672
+          },
+          {
+            "provenance_type": "official_full_text",
+            "reliability_tier": "official",
+            "source_id": "statsmodels_robust_covariance_docs",
+            "text_representation": "full_text",
+            "title": "statsmodels Robust Covariance Documentation",
+            "url": "https://www.statsmodels.org/stable/generated/statsmodels.regression.linear_model.RegressionResults.get_robustcov_results.html",
+            "word_count": 609
+          },
+          {
+            "provenance_type": "policy_blocked",
+            "reliability_tier": "seminal",
+            "source_id": "white_hc_covariance",
+            "text_representation": "metadata_only",
+            "title": "A Heteroskedasticity-Consistent Covariance Matrix Estimator and a Direct Test for Heteroskedasticity",
+            "url": "https://doi.org/10.2307/1912934",
+            "word_count": 0
+          },
+          {
+            "provenance_type": "official_full_text",
+            "reliability_tier": "official",
+            "source_id": "r_sandwich_docs",
+            "text_representation": "full_text",
+            "title": "sandwich Documentation",
+            "url": "https://sandwich.r-forge.r-project.org/",
+            "word_count": 199
+          }
+        ],
+        "title": "Inference Guardrail"
+      },
+      {
+        "card_id": "guardrail_multicollinearity",
+        "claim": "Severe multicollinearity means coefficient-level interpretation should be treated cautiously even if a linear model wins on held-out prediction.",
+        "evidence_snippets": [
+          "Implementation evidence for Ridge regression and scikit-learn workflows under multicollinearity.",
+          "R implementation reference for elastic net regularization.",
+          "Additional verified source for ridge under nonorthogonal predictors."
+        ],
+        "limitations": [
+          "At least one cited source is metadata-only in the local corpus and should be treated as scope support rather than passage-level evidence."
+        ],
+        "provenance_summary": {
+          "full_text": 2,
+          "metadata_only": 2
+        },
+        "provenance_type_counts": {
+          "official_full_text": 2,
+          "policy_blocked": 2
+        },
+        "python_tool": "sklearn.linear_model.RidgeCV",
+        "r_tool": "glmnet::cv.glmnet",
+        "required_diagnostics": [
+          "vif",
+          "condition_number",
+          "correlation_matrix"
+        ],
+        "role": "Interpretation safeguard",
+        "source_ids": [
+          "sklearn_ridge_docs",
+          "r_glmnet_docs",
+          "ridge_hoerl_kennard",
+          "elastic_net_zou_hastie"
+        ],
+        "supporting_sources": [
+          {
+            "provenance_type": "official_full_text",
+            "reliability_tier": "official",
+            "source_id": "sklearn_ridge_docs",
+            "text_representation": "full_text",
+            "title": "scikit-learn Ridge Documentation",
+            "url": "https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.Ridge.html",
+            "word_count": 1976
+          },
+          {
+            "provenance_type": "official_full_text",
+            "reliability_tier": "official",
+            "source_id": "r_glmnet_docs",
+            "text_representation": "full_text",
+            "title": "glmnet Documentation",
+            "url": "https://glmnet.stanford.edu/",
+            "word_count": 405
+          },
+          {
+            "provenance_type": "policy_blocked",
+            "reliability_tier": "seminal",
+            "source_id": "ridge_hoerl_kennard",
+            "text_representation": "metadata_only",
+            "title": "Ridge Regression: Biased Estimation for Nonorthogonal Problems",
+            "url": "https://doi.org/10.1080/00401706.1970.10488634",
+            "word_count": 0
+          },
+          {
+            "provenance_type": "policy_blocked",
+            "reliability_tier": "seminal",
+            "source_id": "elastic_net_zou_hastie",
+            "text_representation": "metadata_only",
+            "title": "Regularization and Variable Selection via the Elastic Net",
+            "url": "https://doi.org/10.1111/j.1467-9868.2005.00503.x",
+            "word_count": 0
+          }
+        ],
+        "title": "Interpretation Guardrail"
+      }
+    ],
+    "source_ids": [
+      "angelopoulos_bates_conformal",
+      "applied_predictive_modeling",
+      "breusch_pagan_test",
+      "brier_score",
+      "calibration_van_calster",
+      "companion_applied_regression",
+      "cook_distance",
+      "cox_life_tables",
+      "cqr",
+      "dvc_docs",
+      "elastic_net_zou_hastie",
+      "esl",
+      "gam_hastie_tibshirani",
+      "gbdt_vs_dl_tabular",
+      "gpml",
+      "hidden_technical_debt",
+      "islr",
+      "kaplan_meier",
+      "leakage_kaufman",
+      "leakage_reproducibility_kapoor",
+      "lifelines_docs",
+      "lightgbm_docs",
+      "long_ervin_hc_se",
+      "mapie_docs",
+      "mlflow_docs",
+      "nested_cv_varma_simon",
+      "precision_recall_davis_goadrich",
+      "prediction_intervals_hyndman",
+      "pygam_docs",
+      "r_glmnet_docs",
+      "r_survival_docs",
+      "random_forests_breiman",
+      "reproducible_research_peng",
+      "ridge_hoerl_kennard",
+      "roc_fawcett",
+      "scikit_survival_docs",
+      "shafer_vovk_conformal_tutorial",
+      "sklearn_calibration_docs",
+      "sklearn_cross_validation_docs",
+      "sklearn_docs",
+      "sklearn_model_selection",
+      "sklearn_ridge_docs",
+      "statsmodels_gam",
+      "statsmodels_influence",
+      "statsmodels_regression_diagnostics",
+      "statsmodels_statespace_docs",
+      "therneau_grambsch",
+      "time_series_cv_bergmeir",
+      "vif_belsley",
+      "white_hc_covariance",
+      "wood_gam",
+      "feature_engineering_selection",
+      "caret_docs",
+      "sklearn_hist_gradient_boosting_docs",
+      "mlr3book",
+      "r_conformal_inference_docs",
+      "sklearn_blog_examples"
+    ],
+    "top_evidence": [
+      {
+        "chunk_id": "sklearn_model_selection:0004",
+        "chunk_word_count": 116,
+        "evidence_status": "ingested_text",
+        "local_path": "data/rag_sources/text/sklearn_model_selection.md",
+        "methodology_tags": [
+          "model_selection",
+          "cross_validation",
+          "metrics"
+        ],
+        "objective_tags": [
+          "prediction",
+          "tabular_ml"
+        ],
+        "provenance_type": "official_doc_derived_excerpt",
+        "reliability_tier": "official",
+        "retrieval_ready": false,
+        "score": 27.793099,
+        "software_ecosystem": "python",
+        "source_id": "sklearn_model_selection",
+        "source_word_count": 408,
+        "text": "it blocks a common mistake: treating cross-validated predictions as interchangeable with an honest validation estimate.\n\nFor AutoStats-Agent, the reporting implications are straightforward. A recommendation should record the resampling design, the scoring metric, the random seed when relevant, and the fact that the final test set was not used for repeated model choice. When groups or time structure exist, the split strategy should explicitly respect them. Preprocessing, feature selection, target encoding, imputation, scaling, and tuning all belong inside split-aware pipelines or equivalent fold-local workflows. The scikit-learn guide therefore supports the main validator rule for this project: if preprocessing or tuning occurred outside the split boundary, reported metrics are methodologically compromised even if the raw score looks strong.",
+        "text_representation": "derived_excerpt",
+        "title": "scikit-learn Model Selection and Evaluation"
+      },
+      {
+        "chunk_id": "nested_cv_varma_simon:0000",
+        "chunk_word_count": 108,
+        "evidence_status": "ingested_text",
+        "local_path": "data/rag_sources/text/nested_cv_varma_simon.md",
+        "methodology_tags": [
+          "cross_validation",
+          "model_selection",
+          "leakage"
+        ],
+        "objective_tags": [
+          "prediction",
+          "tabular_ml"
+        ],
+        "provenance_type": "local_curated_note",
+        "reliability_tier": "peer_reviewed",
+        "retrieval_ready": false,
+        "score": 27.212184,
+        "software_ecosystem": "general",
+        "source_id": "nested_cv_varma_simon",
+        "source_word_count": 108,
+        "text": "## Varma and Simon Nested Validation - Curated Local Notes\n\nSource ID: `nested_cv_varma_simon` Source URL: https://doi.org/10.1186/1471-2105-7-91 Evidence status: ingested_text\n\nModel selection can bias performance estimates when the same data are used for both selecting hyperparameters and estimating final performance. Nested validation separates inner model selection from outer performance estimation.\n\nImplementation rule: when comparing tuned models, use a validation design that avoids selecting and evaluating on the same held-out observations. For smaller MVP workflows, a clearly separated train/calibration/test or train/validation/test split can be acceptable when nested CV is too expensive.\n\nCaveat: cross-validation estimates have uncertainty and can be optimistic if preprocessing, feature selection, or hyperparameter choices leak across folds.",
+        "text_representation": "summary_note",
+        "title": "Bias in Error Estimation When Using Cross-Validation for Model Selection"
+      },
+      {
+        "chunk_id": "sklearn_model_selection:0001",
+        "chunk_word_count": 98,
+        "evidence_status": "ingested_text",
+        "local_path": "data/rag_sources/text/sklearn_model_selection.md",
+        "methodology_tags": [
+          "model_selection",
+          "cross_validation",
+          "metrics"
+        ],
+        "objective_tags": [
+          "prediction",
+          "tabular_ml"
+        ],
+        "provenance_type": "official_doc_derived_excerpt",
+        "reliability_tier": "official",
+        "retrieval_ready": false,
+        "score": 27.197375,
+        "software_ecosystem": "python",
+        "source_id": "sklearn_model_selection",
+        "source_word_count": 408,
+        "text": "Capture type: doc-derived local corpus entry from scikit-learn model selection and cross-validation guidance.\n\nThe scikit-learn model selection documentation frames cross-validation as the solution to a familiar methodological problem: learning parameters and evaluating them on the same data leads to overfitting and inflated performance claims. The user guide first motivates a held-out test set, then explains that hyperparameter tuning can itself overfit the test set if the same data is repeatedly consulted during model choice. Cross-validation is presented as the way to estimate generalization performance and compare settings while reserving the final test set for a last, untouched evaluation.",
+        "text_representation": "derived_excerpt",
+        "title": "scikit-learn Model Selection and Evaluation"
+      },
+      {
+        "chunk_id": "sklearn_cross_validation_docs:0001",
+        "chunk_word_count": 634,
+        "evidence_status": "ingested_text",
+        "local_path": "data/rag_sources/text/sklearn_cross_validation_docs.md",
+        "methodology_tags": [
+          "cross_validation",
+          "model_selection",
+          "leakage_prevention",
+          "software_documentation"
+        ],
+        "objective_tags": [
+          "prediction",
+          "tabular_ml"
+        ],
+        "provenance_type": "official_full_text",
+        "reliability_tier": "official",
+        "retrieval_ready": true,
+        "score": 26.093925,
+        "software_ecosystem": "python",
+        "source_id": "sklearn_cross_validation_docs",
+        "source_word_count": 6639,
+        "text": "Learning the parameters of a prediction function and testing it on the same data is a methodological mistake: a model that would just repeat the labels of the samples that it has just seen would have a perfect score but would fail to predict anything useful on yet-unseen data. This situation is called overfitting . To avoid it, it is common practice when performing a (supervised) machine learning experiment to hold out part of the available data as a test set X_test, y_test . Note that the word \u201cexperiment\u201d is not intended to denote academic use only, because even in commercial settings machine learning usually starts out experimentally. Here is a flowchart of typical cross validation workflow in model training. The best parameters can be determined by techniques. In scikit-learn a random split into training and test sets can be quickly computed with the train_test_split helper function. Let\u2019s load the iris data set to fit a linear support vector machine on it: >>> import numpy as np >>> from sklearn.model_selection import train_test_split >>> from sklearn import datasets >>> from sklearn import svm >>> X , y = datasets . load_iris ( return_X_y = True ) >>> X . shape , y . shape ((150, 4), (150,)) We can now quickly sample a training set while holding out 40% of the data for testing (evaluating) our classifier: >>> X_train , X_test , y_train , y_test = train_test_split ( ... X , y , test_size = 0.4 , random_state = 0 ) >>> X_train . shape , y_train . shape ((90, 4), (90,)) >>> X_test . shape , y_test . shape ((60, 4), (60,)) >>> clf = svm . SVC ( kernel = 'linear' , C = 1 ) . fit ( X_train , y_train ) >>> clf . score ( X_test , y_test ) 0.96 When evaluating different settings (\u201chyperparameters\u201d) for estimators, such as the C setting that must be manually set for an SVM, there is still a risk of overfitting on the test set because the parameters can be tweaked until the estimator performs optimally. This way, knowledge about the test set can \u201cleak\u201d into the model and evaluation metrics no longer report on generalization performance. To solve this problem, yet another part of the dataset can be held out as a so-called \u201cvalidation set\u201d: training proceeds on the training set, after which evaluation is done on the validation set, and when the experiment seems to be successful, final evaluation can be done on the test set. However, by partitioning the available data into three sets, we drastically reduce the number of samples which can be used for learning the model, and the results can depend on a particular random choice for the pair of (train, validation) sets. A solution to this problem is a procedure called cross-validation (CV for short). A test set should still be held out for final evaluation, but the validation set is no longer needed when doing CV. In the basic approach, called k -fold CV, the training set is split into k smaller sets (other approaches are described below, but generally follow the same principles). The following procedure is followed for each of the k \u201cfolds\u201d: A model is trained using \\(k-1\\) of the folds as training data; the resulting model is validated on the remaining part of the data (i.e., it is used as a test set to compute a performance measure such as accuracy). The performance measure reported by k -fold cross-validation is then the average of the values computed in the loop. This approach can be computationally expensive, but does not waste too much data (as is the case when fixing an arbitrary validation set), which is a major advantage in problems such as inverse inference where the number of samples is very small.",
+        "text_representation": "full_text",
+        "title": "scikit-learn Cross-Validation Documentation"
+      },
+      {
+        "chunk_id": "sklearn_cross_validation_docs:0012",
+        "chunk_word_count": 401,
+        "evidence_status": "ingested_text",
+        "local_path": "data/rag_sources/text/sklearn_cross_validation_docs.md",
+        "methodology_tags": [
+          "cross_validation",
+          "model_selection",
+          "leakage_prevention",
+          "software_documentation"
+        ],
+        "objective_tags": [
+          "prediction",
+          "tabular_ml"
+        ],
+        "provenance_type": "official_full_text",
+        "reliability_tier": "official",
+        "retrieval_ready": true,
+        "score": 24.43716,
+        "software_ecosystem": "python",
+        "source_id": "sklearn_cross_validation_docs",
+        "source_word_count": 6639,
+        "text": "StratifiedKFold \\(n\\) times with different randomization in each repetition. ## 3.1.2.1.3. Leave One Out (LOO) #\n\nLeaveOneOut (or LOO) is a simple cross-validation. Each learning set is created by taking all the samples except one, the test set being the sample left out. Thus, for \\(n\\) samples, we have \\(n\\) different training sets and \\(n\\) different test sets. This cross-validation procedure does not waste much data as only one sample is removed from the training set: >>> from sklearn.model_selection import LeaveOneOut >>> X = [ 1 , 2 , 3 , 4 ] >>> loo = LeaveOneOut () >>> for train , test in loo . split ( X ): ... print ( \" %s %s \" % ( train , test )) [1 2 3] [0] [0 2 3] [1] [0 1 3] [2] [0 1 2] [3] Potential users of LOO for model selection should weigh a few known caveats. When compared with \\(k\\) -fold cross validation, one builds \\(n\\) models from \\(n\\) samples instead of \\(k\\) models, where \\(n > k\\) . Moreover, each is trained on \\(n - 1\\) samples rather than \\((k-1) n / k\\) . In both ways, assuming \\(k\\) is not too large and \\(k < n\\) , LOO is more computationally expensive than \\(k\\) -fold cross validation. In terms of accuracy, LOO often results in high variance as an estimator for the test error. Intuitively, since \\(n - 1\\) of the \\(n\\) samples are used to build each model, models constructed from folds are virtually identical to each other and to the model built from the entire training set. However, if the learning curve is steep for the training size in question, then 5 or 10-fold cross validation can overestimate the generalization error. As a general rule, most authors and empirical evidence suggest that 5 or 10-fold cross validation should be preferred to LOO. References # http://www.faqs.org/faqs/ai-faq/neural-nets/part3/section-12.html ; T. Hastie, R. Tibshirani, J. Friedman, The Elements of Statistical Learning , Springer 2009 L. Breiman, P. Spector Submodel selection and evaluation in regression: The X-random case , International Statistical Review 1992; R. Kohavi, A Study of Cross-Validation and Bootstrap for Accuracy Estimation and Model Selection , Intl. Jnt. Conf. AI R. Bharat Rao, G. Fung, R. Rosales, On the Dangers of Cross-Validation. An Experimental Evaluation , SIAM 2008; G. James, D. Witten, T. Hastie, R. Tibshirani, An Introduction to Statistical Learning , Springer 2013.",
+        "text_representation": "full_text",
+        "title": "scikit-learn Cross-Validation Documentation"
+      },
+      {
+        "chunk_id": "statsmodels_statespace_docs:0032",
+        "chunk_word_count": 577,
+        "evidence_status": "official_docs_pending_ingestion",
+        "local_path": "",
+        "methodology_tags": [
+          "time_series",
+          "state_space_models",
+          "forecasting",
+          "software_documentation"
+        ],
+        "objective_tags": [
+          "time_series",
+          "prediction"
+        ],
+        "provenance_type": "official_full_text",
+        "reliability_tier": "official",
+        "retrieval_ready": true,
+        "score": 22.161807,
+        "software_ecosystem": "python",
+        "source_id": "statsmodels_statespace_docs",
+        "source_word_count": 5072,
+        "text": "and out-of-sample forecasting are all still available. ## Low-level state space representation and Kalman filtering \u00b6\n\nWhile creation of custom models will almost always be done by extending MLEModel and MLEResults , it can be useful to understand the superstructure behind those classes. Maximum likelihood estimation requires evaluating the likelihood function of the model, and for models in state space form the likelihood function is evaluated as a byproduct of running the Kalman filter. There are two classes used by MLEModel that facilitate specification of the state space model and Kalman filtering: Representation and KalmanFilter . The Representation class is the piece where the state space model representation is defined. In simple terms, it holds the state space matrices ( design , obs_intercept , etc.; see the introduction to state space models, above) and allows their manipulation. FrozenRepresentation is the most basic results-type class, in that it takes a \u201csnapshot\u201d of the state space representation at any given time. See the class documentation for the full list of available attributes. representation.Representation (k_endog, k_states) State space representation of a time series process representation.FrozenRepresentation (model) Frozen Statespace Model The KalmanFilter class is a subclass of Representation that provides filtering capabilities. Once the state space representation matrices have been constructed, the filter method can be called, producing a FilterResults instance; FilterResults is a subclass of FrozenRepresentation . The FilterResults class not only holds a frozen representation of the state space model (the design, transition, etc. matrices, as well as model dimensions, etc.) but it also holds the filtering output, including the filtered state and loglikelihood (see the class documentation for the full list of available results). It also provides a predict method, which allows in-sample prediction or out-of-sample forecasting. A similar method, predict , provides additional prediction or forecasting results, including confidence intervals. kalman_filter.KalmanFilter (k_endog, k_states) State space representation of a time series process, with Kalman filter kalman_filter.FilterResults (model) Results from applying the Kalman filter to a state space model. kalman_filter.PredictionResults (results, ...) Results of in-sample and out-of-sample prediction for state space models generally The KalmanSmoother class is a subclass of KalmanFilter that provides smoothing capabilities. Once the state space representation matrices have been constructed, the filter method can be called, producing a SmootherResults instance; SmootherResults is a subclass of FilterResults . The SmootherResults class holds all the output from FilterResults , but also includes smoothing output, including the smoothed state and loglikelihood (see the class documentation for the full list of available results). Whereas \u201cfiltered\u201d output at time t refers to estimates conditional on observations up through time t , \u201csmoothed\u201d output refers to estimates conditional on the entire set of observations in the dataset. kalman_smoother.KalmanSmoother (k_endog, k_states) State space representation of a time series process, with Kalman filter and smoother. kalman_smoother.SmootherResults (model) Results from applying the Kalman smoother and/or filter to a state space model. The SimulationSmoother class is a subclass of KalmanSmoother that further provides simulation and simulation smoothing capabilities. The simulation_smoother method can be called, producing a SimulationSmoothResults instance. The SimulationSmoothResults class has a simulate method, that allows performing simulation smoothing to draw from the joint posterior of the state vector. This is useful for Bayesian estimation of state space models via Gibbs sampling. simulation_smoother.SimulationSmoother (...) State space representation of a time series process, with Kalman filter and smoother, and with simulation smoother. simulation_smoother.SimulationSmoothResults (...) Results from applying the Kalman smoother and/or filter to a state space model. cfa_simulation_smoother.CFASimulationSmoother (model) \"Cholesky Factor Algorithm\" (CFA) simulation smoother",
+        "text_representation": "full_text",
+        "title": "statsmodels State Space Models Documentation"
+      },
+      {
+        "chunk_id": "time_series_cv_bergmeir:0000",
+        "chunk_word_count": 49,
+        "evidence_status": "metadata_only",
+        "local_path": "",
+        "methodology_tags": [
+          "time_series",
+          "cross_validation",
+          "leakage"
+        ],
+        "objective_tags": [],
+        "provenance_type": "policy_blocked",
+        "reliability_tier": "peer_reviewed",
+        "retrieval_ready": false,
+        "score": 21.830103,
+        "software_ecosystem": "general",
+        "source_id": "time_series_cv_bergmeir",
+        "source_word_count": 49,
+        "text": "A Note on the Validity of Cross-Validation for Evaluating Autoregressive Time Series Prediction. Authors or organization: Bergmeir, Hyndman and Koo. Year: 2018. Source type: paper. Reliability tier: peer_reviewed. Methodology tags: time_series, cross_validation, leakage. Software ecosystem: general. Ingestion status: metadata_only. Notes: Additional verified source for time-series validation caveats.. URL: https://doi.org/10.1016/j.csda.2017.11.003.",
+        "text_representation": "metadata_only",
+        "title": "A Note on the Validity of Cross-Validation for Evaluating Autoregressive Time Series Prediction"
+      },
+      {
+        "chunk_id": "islr:0000",
+        "chunk_word_count": 20,
+        "evidence_status": "open_access_pending_ingestion",
+        "local_path": "",
+        "methodology_tags": [
+          "statistical_learning",
+          "regression",
+          "classification"
+        ],
+        "objective_tags": [],
+        "provenance_type": "open_access_full_text",
+        "reliability_tier": "seminal",
+        "retrieval_ready": false,
+        "score": 21.225382,
+        "software_ecosystem": "general",
+        "source_id": "islr",
+        "source_word_count": 304,
+        "text": "0 Skip to Content An Introduction to Statistical Learning An Introduction to Statistical Learning\n\n## An Introduction to Statistical Learning",
+        "text_representation": "full_text",
+        "title": "An Introduction to Statistical Learning"
+      },
+      {
+        "chunk_id": "prediction_intervals_hyndman:0001",
+        "chunk_word_count": 599,
+        "evidence_status": "open_access_pending_ingestion",
+        "local_path": "",
+        "methodology_tags": [
+          "time_series",
+          "uncertainty",
+          "validation"
+        ],
+        "objective_tags": [],
+        "provenance_type": "open_access_full_text",
+        "reliability_tier": "peer_reviewed",
+        "retrieval_ready": true,
+        "score": 20.258195,
+        "software_ecosystem": "general",
+        "source_id": "prediction_intervals_hyndman",
+        "source_word_count": 919,
+        "text": "Principles and Practice (3rd ed) Rob J Hyndman and George Athanasopoulos Monash University, Australia ## Preface\n\nBuy a print version Welcome to our online textbook on forecasting. This textbook is intended to provide a comprehensive introduction to forecasting methods and to present enough information about each method for readers to be able to use them sensibly. We don\u2019t attempt to give a thorough discussion of the theoretical details behind each method, although the references at the end of each chapter will fill in many of those details. The book is written for three audiences: (1) people finding themselves doing forecasting in business when they may not have had any formal training in the area; (2) undergraduate students studying business; (3) MBA students doing a forecasting elective. We use it ourselves for masters students and third-year undergraduate students at Monash University, Australia. For most sections, we only assume that readers are familiar with introductory statistics, and with high-school algebra. There are a couple of sections that also require knowledge of matrices, but these are flagged. At the end of each chapter we provide a list of \u201cfurther reading\u201d. In general, these lists comprise suggested textbooks that provide a more advanced or detailed treatment of the subject. Where there is no suitable textbook, we suggest journal articles that provide more information. We use R throughout the book and we intend students to learn how to forecast with R. R is free and available on almost every operating system. It is a wonderful tool for all statistical analysis, not just for forecasting. See the Using R appendix for instructions on installing and using R. All R examples in the book assume you have loaded the fpp3 package first: library (fpp3) #> \u2500\u2500 Attaching packages \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 fpp3 1.0.3 \u2500\u2500 #> \u2714 tibble 3.3.1 \u2714 tsibble 1.2.0 #> \u2714 dplyr 1.2.1 \u2714 tsibbledata 0.4.1 #> \u2714 tidyr 1.3.2 \u2714 ggtime 0.2.0 #> \u2714 lubridate 1.9.5 \u2714 feasts 0.5.0 #> \u2714 ggplot2 4.0.3 \u2714 fable 0.5.0 #> \u2500\u2500 Conflicts \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 fpp3_conflicts \u2500\u2500 #> \u2716 lubridate::date() masks base::date() #> \u2716 dplyr::filter() masks stats::filter() #> \u2716 tsibble::intersect() masks base::intersect() #> \u2716 tsibble::interval() masks lubridate::interval() #> \u2716 dplyr::lag() masks stats::lag() #> \u2716 tsibble::setdiff() masks base::setdiff() #> \u2716 tsibble::union() masks base::union() This will load the relevant data sets, and attach several packages as listed above. These include several tidyverse packages, and packages to handle time series and forecasting in a \u201ctidy\u201d framework. The above output also shows the package versions we have used in compiling this edition of the book. Some examples in the book will not work with earlier versions of the packages. Finally, the output lists some conflicts showing which function will be preferenced when a function of the same name is in multiple packages. The book is different from other forecasting textbooks in several ways. It is free and online, making it accessible to a wide audience. It uses R, which is free, open-source, and extremely powerful software. The online version is continuously updated. You don\u2019t have to wait until the next edition for errors to be removed or new methods to be discussed. We will update the book frequently. There are dozens of real data examples taken from our own consulting practice. We have worked with hundreds of businesses and organisations helping them with forecasting issues, and this experience has contributed directly to many of the examples given here, as well as guiding our general philosophy of forecasting. We emphasise graphical methods more than most forecasters. We use graphs to explore the data, analyse the validity of the models fitted and present the forecasting results.",
+        "text_representation": "full_text",
+        "title": "Forecasting: Principles and Practice"
+      },
+      {
+        "chunk_id": "statsmodels_statespace_docs:0015",
+        "chunk_word_count": 217,
+        "evidence_status": "official_docs_pending_ingestion",
+        "local_path": "",
+        "methodology_tags": [
+          "time_series",
+          "state_space_models",
+          "forecasting",
+          "software_documentation"
+        ],
+        "objective_tags": [
+          "time_series",
+          "prediction"
+        ],
+        "provenance_type": "official_full_text",
+        "reliability_tier": "official",
+        "retrieval_ready": true,
+        "score": 20.225249,
+        "software_ecosystem": "python",
+        "source_id": "statsmodels_statespace_docs",
+        "source_word_count": 5072,
+        "text": "mod_hw = sm . tsa . statespace . ExponentialSmoothing ( endog , trend = True , seasonal = 4 ) res_hw = mod_hw . fit ()\n\nDifferences between Statsmodels\u2019 exponential smoothing model classes There are several differences between this model class, available at sm.tsa.statespace.ExponentialSmoothing , and the model class available at sm.tsa.ExponentialSmoothing . This model class only supports linear exponential smoothing models, while sm.tsa.ExponentialSmoothing also supports multiplicative models. This model class puts the exponential smoothing models into state space form and then applies the Kalman filter to estimate the states, while sm.tsa.ExponentialSmoothing is based on exponential smoothing recursions. In some cases, this can mean that estimating parameters with this model class will be somewhat slower than with sm.tsa.ExponentialSmoothing . This model class can produce confidence intervals for forecasts, based on an assumption of Gaussian errors, while sm.tsa.ExponentialSmoothing does not support confidence intervals. This model class supports concentrating initial values out of the objective function, which can improve performance when there are many initial states to estimate (for example when the seasonal periodicity is large). This model class supports many advanced features available to state space models, such as diagnostics and fixed parameters. Note : this class is based on a \u201cmultiple sources of error\u201d (MSOE) state space formulation and not a \u201csingle source of error\u201d (SSOE) formulation.",
+        "text_representation": "full_text",
+        "title": "statsmodels State Space Models Documentation"
+      }
+    ]
+  },
+  "objective": [
+    "prediction"
+  ],
+  "problem_type": "regression",
+  "recommendation": {
+    "advisor_metadata": {
+      "advisor_model_requested": "deepseek-r1:32b",
+      "advisor_model_used": null,
+      "advisor_provider_requested": "deterministic",
+      "advisor_provider_used": null,
+      "intent_extraction_available": false,
+      "intent_extraction_error": null,
+      "intent_extraction_latency_seconds": 2e-05,
+      "intent_extraction_method": "heuristic_fallback",
+      "intent_extraction_schema_warnings": [],
+      "recommendation_decision_available": false,
+      "recommendation_decision_error": null,
+      "recommendation_decision_latency_seconds": 5.8e-05,
+      "recommendation_decision_method": "heuristic_fallback",
+      "recommendation_decision_schema_warnings": []
+    },
+    "alternatives_considered": [
+      {
+        "evidence_source_ids": [
+          "sklearn_hist_gradient_boosting_docs",
+          "gbdt_vs_dl_tabular"
+        ],
+        "method_or_family": "HistGradientBoostingRegressor",
+        "reason": "Useful nonlinear tabular baseline when validation beats regularized linear models.",
+        "status": "secondary_candidate"
+      },
+      {
+        "evidence_source_ids": [
+          "sklearn_random_forest_regressor_docs",
+          "sklearn_ensemble_user_guide"
+        ],
+        "method_or_family": "RandomForestRegressor",
+        "reason": "Retain as a benchmark, but block unqualified use if overfitting diagnostics are poor.",
+        "status": "secondary_candidate"
+      },
+      {
+        "evidence_source_ids": [
+          "statsmodels_ols_docs",
+          "statsmodels_regression_diagnostics"
+        ],
+        "method_or_family": "OLS coefficient interpretation",
+        "reason": "OLS can be a prediction baseline, but coefficient interpretation requires diagnostic support.",
+        "status": "blocked_for_inference"
+      }
+    ],
+    "clarification_questions": [],
+    "evidence_source_ids": [
+      "sklearn_linear_model_user_guide",
+      "sklearn_ridge_docs",
+      "sklearn_ridgecv_docs",
+      "sklearn_elasticnetcv_docs",
+      "r_glmnet_docs",
+      "sklearn_pipeline_docs",
+      "sklearn_cross_validation_docs",
+      "sklearn_model_selection",
+      "sklearn_ensemble_user_guide",
+      "sklearn_hist_gradient_boosting_docs",
+      "sklearn_random_forest_regressor_docs",
+      "gbdt_vs_dl_tabular",
+      "nested_cv_varma_simon",
+      "statsmodels_statespace_docs",
+      "time_series_cv_bergmeir",
+      "islr",
+      "prediction_intervals_hyndman",
+      "sklearn_regression_metrics_docs",
+      "tidymodels_docs",
+      "r_sandwich_docs"
+    ],
+    "evidence_status": "mixed",
+    "forbidden_claims": [
+      "Do not interpret predictive performance as causal evidence.",
+      "Do not use test data for preprocessing, tuning, or model selection.",
+      "Do not interpret individual OLS coefficients as stable under severe multicollinearity.",
+      "Do not make classical OLS p-value claims without robust covariance."
+    ],
+    "interpreted_objective": [
+      "prediction"
+    ],
+    "limitations": [
+      "Regularized linear models stabilize prediction under correlated predictors, but coefficients are not causal effects.",
+      "Tree and GBDT candidates should be retained only when validation shows a material gain over simpler baselines.",
+      "Heteroscedasticity affects classical inference; prediction metrics remain usable, but standard errors require robust covariance."
+    ],
+    "missing_information": [],
+    "primary_methods": [
+      "RidgeCV",
+      "ElasticNetCV"
+    ],
+    "primary_model_family": "regularized_linear_models",
+    "problem_type": "regression",
+    "python_workflow": {
+      "caveats": [
+        "Keep preprocessing inside the cross-validation pipeline.",
+        "Do not tune or calibrate on the final test set."
+      ],
+      "ecosystem": "python",
+      "evidence_source_ids": [
+        "sklearn_pipeline_docs",
+        "sklearn_ridgecv_docs",
+        "sklearn_elasticnetcv_docs",
+        "sklearn_model_selection",
+        "sklearn_regression_metrics_docs"
+      ],
+      "packages": [
+        "scikit-learn",
+        "statsmodels"
+      ],
+      "workflow_steps": [
+        "Build a ColumnTransformer for numeric/categorical preprocessing.",
+        "Fit RidgeCV and ElasticNetCV inside a Pipeline with cross-validation.",
+        "Compare against HistGradientBoostingRegressor and RandomForestRegressor on an untouched test split.",
+        "If intervals are requested, calibrate split conformal residual intervals on data disjoint from training."
+      ]
+    },
+    "r_workflow": {
+      "caveats": [
+        "Use robust inference tooling only for inference claims, not as a substitute for predictive validation."
+      ],
+      "ecosystem": "r",
+      "evidence_source_ids": [
+        "r_glmnet_docs",
+        "tidymodels_docs",
+        "r_sandwich_docs"
+      ],
+      "packages": [
+        "glmnet",
+        "tidymodels",
+        "yardstick",
+        "rsample",
+        "broom"
+      ],
+      "workflow_steps": [
+        "Create split-aware resamples with rsample.",
+        "Use glmnet or tidymodels workflows for ridge/elastic net tuning.",
+        "Report RMSE/R2 and interval coverage where applicable."
+      ]
+    },
+    "rationale": [
+      "The deterministic executor selected `hist_gradient_boosting` from the bounded candidate set using held-out metrics.",
+      "The best nonlinear candidate should be compared against the interpretable baseline `ridge`; the observed RMSE improvement is about 23.5% when both metrics are available.",
+      "The user's conservative risk posture favors avoiding unsupported or overconfident model claims.",
+      "Use a split-aware scikit-learn or tidymodels pipeline before comparing model families.",
+      "RidgeCV and ElasticNetCV are conservative MVP defaults for tabular regression because penalty selection is cross-validated.",
+      "Severe multicollinearity was detected (max VIF=1316.35), so unqualified OLS coefficient interpretation is blocked.",
+      "The runtime leaderboard favored a gradient boosting candidate, so keep it as a challenger while preserving the regularized baseline."
+    ],
+    "recommendation_decision": {
+      "advisor_model_requested": "deepseek-r1:32b",
+      "advisor_model_used": null,
+      "advisor_provider_requested": "deterministic",
+      "advisor_provider_used": null,
+      "advisor_recommended_model": "regularized_linear_models",
+      "advisor_recommended_workflow": "python_regularized_linear_models_with_conformal_intervals",
+      "compact_style_label": "conservative",
+      "confidence": 0.95,
+      "decision_method": "heuristic_fallback",
+      "diagnostic_constraints": [
+        "High collinearity limits stable individual coefficient interpretation.",
+        "Heteroscedasticity requires robust inference caveats for linear-model claims."
+      ],
+      "executor_leaderboard_summary": [
+        {
+          "average_interval_width": 1893.964104442868,
+          "empirical_coverage": 0.891156462585034,
+          "model": "hist_gradient_boosting",
+          "selected": true,
+          "test_r2": 0.8982266685726846,
+          "test_rmse": 638.8263294045778
+        },
+        {
+          "average_interval_width": 2133.4750000000004,
+          "empirical_coverage": 0.9251700680272109,
+          "model": "random_forest",
+          "selected": false,
+          "test_r2": 0.8779573256511771,
+          "test_rmse": 699.5546857270731
+        },
+        {
+          "average_interval_width": 2378.529137362324,
+          "empirical_coverage": 0.891156462585034,
+          "model": "ridge",
+          "selected": false,
+          "test_r2": 0.8259117858069063,
+          "test_rmse": 835.5077777878613
+        },
+        {
+          "average_interval_width": 2403.666915732658,
+          "empirical_coverage": 0.8979591836734694,
+          "model": "ols",
+          "selected": false,
+          "test_r2": 0.8257129148085958,
+          "test_rmse": 835.9848659143587
+        },
+        {
+          "average_interval_width": 2332.2770015870033,
+          "empirical_coverage": 0.8775510204081632,
+          "model": "lasso",
+          "selected": false,
+          "test_r2": 0.8250826864823673,
+          "test_rmse": 837.4949775616304
+        }
+      ],
+      "executor_ranking_metric": "test_rmse",
+      "executor_selected_model": "hist_gradient_boosting",
+      "executor_selection_basis": "hist_gradient_boosting achieved the strongest held-out ranking after comparing RMSE, conformal calibration, interval width, and latency.",
+      "interpretable_baseline": "ridge",
+      "nonlinear_benchmark": "hist_gradient_boosting",
+      "performance_candidate": "hist_gradient_boosting",
+      "rag_evidence_used_for_recommendation": [
+        "sklearn_linear_model_user_guide",
+        "sklearn_ridge_docs",
+        "sklearn_ridgecv_docs",
+        "sklearn_elasticnetcv_docs",
+        "r_glmnet_docs",
+        "sklearn_pipeline_docs",
+        "sklearn_cross_validation_docs",
+        "sklearn_model_selection",
+        "sklearn_ensemble_user_guide",
+        "sklearn_hist_gradient_boosting_docs",
+        "sklearn_random_forest_regressor_docs",
+        "gbdt_vs_dl_tabular",
+        "nested_cv_varma_simon",
+        "statsmodels_statespace_docs",
+        "time_series_cv_bergmeir",
+        "islr",
+        "prediction_intervals_hyndman",
+        "sklearn_regression_metrics_docs",
+        "tidymodels_docs",
+        "r_sandwich_docs"
+      ],
+      "schema_warnings": [],
+      "software_workflow": {
+        "caveats": [
+          "Keep preprocessing inside the cross-validation pipeline.",
+          "Do not tune or calibrate on the final test set."
+        ],
+        "ecosystem": "python",
+        "evidence_source_ids": [
+          "sklearn_pipeline_docs",
+          "sklearn_ridgecv_docs",
+          "sklearn_elasticnetcv_docs",
+          "sklearn_model_selection",
+          "sklearn_regression_metrics_docs"
+        ],
+        "packages": [
+          "scikit-learn",
+          "statsmodels"
+        ],
+        "workflow_steps": [
+          "Build a ColumnTransformer for numeric/categorical preprocessing.",
+          "Fit RidgeCV and ElasticNetCV inside a Pipeline with cross-validation.",
+          "Compare against HistGradientBoostingRegressor and RandomForestRegressor on an untouched test split.",
+          "If intervals are requested, calibrate split conformal residual intervals on data disjoint from training."
+        ]
+      },
+      "trade_offs": [
+        "The deterministic executor selected `hist_gradient_boosting` from the bounded candidate set using held-out metrics.",
+        "The best nonlinear candidate should be compared against the interpretable baseline `ridge`; the observed RMSE improvement is about 23.5% when both metrics are available.",
+        "The user's conservative risk posture favors avoiding unsupported or overconfident model claims.",
+        "The advisor recommendation differs from the executor winner because user-facing defensibility can differ from pure predictive rank.",
+        "High collinearity limits stable individual coefficient interpretation.",
+        "Heteroscedasticity requires robust inference caveats for linear-model claims."
+      ],
+      "user_intent_profile": {
+        "advisor_model_requested": "deepseek-r1:32b",
+        "advisor_model_used": null,
+        "advisor_provider_requested": "deterministic",
+        "advisor_provider_used": null,
+        "ambiguities": [],
+        "audience": "unclear",
+        "clarification_needed": false,
+        "clarification_reason": null,
+        "compact_style_label": "conservative",
+        "confidence": 0.65,
+        "constraints_preferences": [
+          "Keep claims conservative and explicitly state limitations."
+        ],
+        "evidence_needed": [
+          "executor_metrics",
+          "model_documentation"
+        ],
+        "extraction_method": "heuristic_fallback",
+        "free_text_intent_summary": "The user appears to want a conservative recommendation, with final model choice deferred until executor metrics, diagnostics, intervals, and evidence are available.",
+        "inferred_recommendation_style": "conservative",
+        "interpretability_priority": "medium",
+        "negative_preferences": [],
+        "original_request": "Give me a conservative statistical workflow for this dataset. Avoid overclaiming and focus on a defensible model recommendation.",
+        "performance_priority": "medium",
+        "requested_outputs": [
+          "model_recommendation",
+          "software_workflow"
+        ],
+        "risk_tolerance": "low",
+        "robustness_priority": "high",
+        "schema_warnings": [],
+        "simplicity_priority": "medium",
+        "software_preference": "no_preference",
+        "task_goal": "statistical workflow recommendation",
+        "uncertainty_priority": "medium"
+      },
+      "why_recommendation_may_differ_from_executor": "The executor winner is the best empirical candidate among tested models, but the advisor recommendation reflects the user's interpretability, robustness, software, and communication preferences plus Validator guardrails."
+    },
+    "recommendation_id": "mr_67b6dfdec48c",
+    "recommendation_strength": "high",
+    "required_diagnostics": [
+      "train_test_split",
+      "cross_validation",
+      "split_aware_preprocessing",
+      "leakage_scan",
+      "baseline_metrics"
+    ],
+    "retrieval_backend": {
+      "available": true,
+      "backend": "chroma",
+      "collection": "autostats_sources",
+      "embedding_device": "cpu",
+      "embedding_family": "sentence_transformer",
+      "embedding_model_name": "all-MiniLM-L6-v2",
+      "embedding_normalization": true,
+      "fallback_reason": null,
+      "fallback_used": false,
+      "indexed_chunks": 2374,
+      "persist_dir": "/Users/nacho/Documents/Career/Master/TFM3/vectorstore/chroma",
+      "requested_backend": "chroma",
+      "retrieval_backend_requested": "chroma",
+      "retrieval_backend_used": "chroma",
+      "retrieval_fallback_reason": null,
+      "retrieval_fallback_used": false,
+      "retrieved_chunks": 10,
+      "top_k": 10,
+      "used_backend": "chroma"
+    },
+    "software_preference": "balanced",
+    "user_intent_profile": {
+      "advisor_model_requested": "deepseek-r1:32b",
+      "advisor_model_used": null,
+      "advisor_provider_requested": "deterministic",
+      "advisor_provider_used": null,
+      "ambiguities": [],
+      "audience": "unclear",
+      "clarification_needed": false,
+      "clarification_reason": null,
+      "compact_style_label": "conservative",
+      "confidence": 0.65,
+      "constraints_preferences": [
+        "Keep claims conservative and explicitly state limitations."
+      ],
+      "evidence_needed": [
+        "executor_metrics",
+        "model_documentation"
+      ],
+      "extraction_method": "heuristic_fallback",
+      "free_text_intent_summary": "The user appears to want a conservative recommendation, with final model choice deferred until executor metrics, diagnostics, intervals, and evidence are available.",
+      "inferred_recommendation_style": "conservative",
+      "interpretability_priority": "medium",
+      "negative_preferences": [],
+      "original_request": "Give me a conservative statistical workflow for this dataset. Avoid overclaiming and focus on a defensible model recommendation.",
+      "performance_priority": "medium",
+      "requested_outputs": [
+        "model_recommendation",
+        "software_workflow"
+      ],
+      "risk_tolerance": "low",
+      "robustness_priority": "high",
+      "schema_warnings": [],
+      "simplicity_priority": "medium",
+      "software_preference": "no_preference",
+      "task_goal": "statistical workflow recommendation",
+      "uncertainty_priority": "medium"
+    },
+    "validator_status": "approved"
+  },
+  "recommendation_decision": {
+    "advisor_model_requested": "deepseek-r1:32b",
+    "advisor_model_used": null,
+    "advisor_provider_requested": "deterministic",
+    "advisor_provider_used": null,
+    "advisor_recommended_model": "regularized_linear_models",
+    "advisor_recommended_workflow": "python_regularized_linear_models_with_conformal_intervals",
+    "compact_style_label": "conservative",
+    "confidence": 0.95,
+    "decision_method": "heuristic_fallback",
+    "diagnostic_constraints": [
+      "High collinearity limits stable individual coefficient interpretation.",
+      "Heteroscedasticity requires robust inference caveats for linear-model claims."
+    ],
+    "executor_leaderboard_summary": [
+      {
+        "average_interval_width": 1893.964104442868,
+        "empirical_coverage": 0.891156462585034,
+        "model": "hist_gradient_boosting",
+        "selected": true,
+        "test_r2": 0.8982266685726846,
+        "test_rmse": 638.8263294045778
+      },
+      {
+        "average_interval_width": 2133.4750000000004,
+        "empirical_coverage": 0.9251700680272109,
+        "model": "random_forest",
+        "selected": false,
+        "test_r2": 0.8779573256511771,
+        "test_rmse": 699.5546857270731
+      },
+      {
+        "average_interval_width": 2378.529137362324,
+        "empirical_coverage": 0.891156462585034,
+        "model": "ridge",
+        "selected": false,
+        "test_r2": 0.8259117858069063,
+        "test_rmse": 835.5077777878613
+      },
+      {
+        "average_interval_width": 2403.666915732658,
+        "empirical_coverage": 0.8979591836734694,
+        "model": "ols",
+        "selected": false,
+        "test_r2": 0.8257129148085958,
+        "test_rmse": 835.9848659143587
+      },
+      {
+        "average_interval_width": 2332.2770015870033,
+        "empirical_coverage": 0.8775510204081632,
+        "model": "lasso",
+        "selected": false,
+        "test_r2": 0.8250826864823673,
+        "test_rmse": 837.4949775616304
+      }
+    ],
+    "executor_ranking_metric": "test_rmse",
+    "executor_selected_model": "hist_gradient_boosting",
+    "executor_selection_basis": "hist_gradient_boosting achieved the strongest held-out ranking after comparing RMSE, conformal calibration, interval width, and latency.",
+    "interpretable_baseline": "ridge",
+    "nonlinear_benchmark": "hist_gradient_boosting",
+    "performance_candidate": "hist_gradient_boosting",
+    "rag_evidence_used_for_recommendation": [
+      "sklearn_linear_model_user_guide",
+      "sklearn_ridge_docs",
+      "sklearn_ridgecv_docs",
+      "sklearn_elasticnetcv_docs",
+      "r_glmnet_docs",
+      "sklearn_pipeline_docs",
+      "sklearn_cross_validation_docs",
+      "sklearn_model_selection",
+      "sklearn_ensemble_user_guide",
+      "sklearn_hist_gradient_boosting_docs",
+      "sklearn_random_forest_regressor_docs",
+      "gbdt_vs_dl_tabular",
+      "nested_cv_varma_simon",
+      "statsmodels_statespace_docs",
+      "time_series_cv_bergmeir",
+      "islr",
+      "prediction_intervals_hyndman",
+      "sklearn_regression_metrics_docs",
+      "tidymodels_docs",
+      "r_sandwich_docs"
+    ],
+    "schema_warnings": [],
+    "software_workflow": {
+      "caveats": [
+        "Keep preprocessing inside the cross-validation pipeline.",
+        "Do not tune or calibrate on the final test set."
+      ],
+      "ecosystem": "python",
+      "evidence_source_ids": [
+        "sklearn_pipeline_docs",
+        "sklearn_ridgecv_docs",
+        "sklearn_elasticnetcv_docs",
+        "sklearn_model_selection",
+        "sklearn_regression_metrics_docs"
+      ],
+      "packages": [
+        "scikit-learn",
+        "statsmodels"
+      ],
+      "workflow_steps": [
+        "Build a ColumnTransformer for numeric/categorical preprocessing.",
+        "Fit RidgeCV and ElasticNetCV inside a Pipeline with cross-validation.",
+        "Compare against HistGradientBoostingRegressor and RandomForestRegressor on an untouched test split.",
+        "If intervals are requested, calibrate split conformal residual intervals on data disjoint from training."
+      ]
+    },
+    "trade_offs": [
+      "The deterministic executor selected `hist_gradient_boosting` from the bounded candidate set using held-out metrics.",
+      "The best nonlinear candidate should be compared against the interpretable baseline `ridge`; the observed RMSE improvement is about 23.5% when both metrics are available.",
+      "The user's conservative risk posture favors avoiding unsupported or overconfident model claims.",
+      "The advisor recommendation differs from the executor winner because user-facing defensibility can differ from pure predictive rank.",
+      "High collinearity limits stable individual coefficient interpretation.",
+      "Heteroscedasticity requires robust inference caveats for linear-model claims."
+    ],
+    "user_intent_profile": {
+      "advisor_model_requested": "deepseek-r1:32b",
+      "advisor_model_used": null,
+      "advisor_provider_requested": "deterministic",
+      "advisor_provider_used": null,
+      "ambiguities": [],
+      "audience": "unclear",
+      "clarification_needed": false,
+      "clarification_reason": null,
+      "compact_style_label": "conservative",
+      "confidence": 0.65,
+      "constraints_preferences": [
+        "Keep claims conservative and explicitly state limitations."
+      ],
+      "evidence_needed": [
+        "executor_metrics",
+        "model_documentation"
+      ],
+      "extraction_method": "heuristic_fallback",
+      "free_text_intent_summary": "The user appears to want a conservative recommendation, with final model choice deferred until executor metrics, diagnostics, intervals, and evidence are available.",
+      "inferred_recommendation_style": "conservative",
+      "interpretability_priority": "medium",
+      "negative_preferences": [],
+      "original_request": "Give me a conservative statistical workflow for this dataset. Avoid overclaiming and focus on a defensible model recommendation.",
+      "performance_priority": "medium",
+      "requested_outputs": [
+        "model_recommendation",
+        "software_workflow"
+      ],
+      "risk_tolerance": "low",
+      "robustness_priority": "high",
+      "schema_warnings": [],
+      "simplicity_priority": "medium",
+      "software_preference": "no_preference",
+      "task_goal": "statistical workflow recommendation",
+      "uncertainty_priority": "medium"
+    },
+    "why_recommendation_may_differ_from_executor": "The executor winner is the best empirical candidate among tested models, but the advisor recommendation reflects the user's interpretability, robustness, software, and communication preferences plus Validator guardrails."
+  },
+  "retrieval_backend": {
+    "available": true,
+    "backend": "chroma",
+    "collection": "autostats_sources",
+    "embedding_device": "cpu",
+    "embedding_family": "sentence_transformer",
+    "embedding_model_name": "all-MiniLM-L6-v2",
+    "embedding_normalization": true,
+    "fallback_reason": null,
+    "fallback_used": false,
+    "indexed_chunks": 2374,
+    "persist_dir": "/Users/nacho/Documents/Career/Master/TFM3/vectorstore/chroma",
+    "requested_backend": "chroma",
+    "retrieval_backend_requested": "chroma",
+    "retrieval_backend_used": "chroma",
+    "retrieval_fallback_reason": null,
+    "retrieval_fallback_used": false,
+    "retrieved_chunks": 10,
+    "top_k": 10,
+    "used_backend": "chroma"
+  },
+  "schema_version": 1,
+  "user_intent_profile": {
+    "advisor_model_requested": "deepseek-r1:32b",
+    "advisor_model_used": null,
+    "advisor_provider_requested": "deterministic",
+    "advisor_provider_used": null,
+    "ambiguities": [],
+    "audience": "unclear",
+    "clarification_needed": false,
+    "clarification_reason": null,
+    "compact_style_label": "conservative",
+    "confidence": 0.65,
+    "constraints_preferences": [
+      "Keep claims conservative and explicitly state limitations."
+    ],
+    "evidence_needed": [
+      "executor_metrics",
+      "model_documentation"
+    ],
+    "extraction_method": "heuristic_fallback",
+    "free_text_intent_summary": "The user appears to want a conservative recommendation, with final model choice deferred until executor metrics, diagnostics, intervals, and evidence are available.",
+    "inferred_recommendation_style": "conservative",
+    "interpretability_priority": "medium",
+    "negative_preferences": [],
+    "original_request": "Give me a conservative statistical workflow for this dataset. Avoid overclaiming and focus on a defensible model recommendation.",
+    "performance_priority": "medium",
+    "requested_outputs": [
+      "model_recommendation",
+      "software_workflow"
+    ],
+    "risk_tolerance": "low",
+    "robustness_priority": "high",
+    "schema_warnings": [],
+    "simplicity_priority": "medium",
+    "software_preference": "no_preference",
+    "task_goal": "statistical workflow recommendation",
+    "uncertainty_priority": "medium"
+  },
+  "validator_report": {
+    "approved": true,
+    "blocked_recommendations": [
+      {
+        "evidence": "max VIF=1316.35; condition number=29.63.",
+        "model": "ols_baseline_coefficient_interpretation",
+        "reason": "Severe multicollinearity makes individual OLS coefficient interpretation unstable.",
+        "required_fix": "Report instability and prefer regularization, dimension reduction, or redundant-variable removal."
+      },
+      {
+        "evidence": "Breusch-Pagan p-value=1.242e-09.",
+        "model": "classical_ols_inference",
+        "reason": "Heteroscedasticity invalidates classical OLS standard errors.",
+        "required_fix": "Use robust covariance such as HC3 and avoid classical p-value claims."
+      },
+      {
+        "evidence": "32 observations exceed the Cook's-distance screening threshold.",
+        "model": "unqualified_ols_summary",
+        "reason": "Influential observations are present.",
+        "required_fix": "Report influence diagnostics and run sensitivity analysis before strong parametric claims."
+      },
+      {
+        "evidence": "Random forest generalization gap=61.10%.",
+        "model": "random_forest",
+        "reason": "Model is too flexible for an unqualified MVP recommendation.",
+        "required_fix": "Tune model complexity, compare guarded tree/GBDT variants, and validate improvement with resampling."
+      }
+    ],
+    "blocking_issues": [],
+    "final_recommendation": "regularized_linear_models",
+    "model_advisor_validator_report": {
+      "approved": true,
+      "blocked_recommendations": [],
+      "blocking_issues": [],
+      "evidence_profiles": {},
+      "final_recommendation": "regularized_linear_models",
+      "non_blocking_warnings": [
+        "Recommendation uses mixed provenance; report which sources are text-grounded versus metadata-only."
+      ],
+      "rag_support_check": "passed",
+      "validator_status": "approved"
+    },
+    "non_blocking_warnings": [
+      "Prediction metrics can still be compared, but classical OLS inference is not defensible.",
+      "Recommendation uses mixed provenance; report which sources are text-grounded versus metadata-only."
+    ],
+    "rag_support_check": "passed",
+    "runtime_validator_report": {
+      "approved": true,
+      "blocked_recommendations": [
+        {
+          "evidence": "max VIF=1316.35; condition number=29.63.",
+          "model": "ols_baseline_coefficient_interpretation",
+          "reason": "Severe multicollinearity makes individual OLS coefficient interpretation unstable.",
+          "required_fix": "Report instability and prefer regularization, dimension reduction, or redundant-variable removal."
+        },
+        {
+          "evidence": "Breusch-Pagan p-value=1.242e-09.",
+          "model": "classical_ols_inference",
+          "reason": "Heteroscedasticity invalidates classical OLS standard errors.",
+          "required_fix": "Use robust covariance such as HC3 and avoid classical p-value claims."
+        },
+        {
+          "evidence": "32 observations exceed the Cook's-distance screening threshold.",
+          "model": "unqualified_ols_summary",
+          "reason": "Influential observations are present.",
+          "required_fix": "Report influence diagnostics and run sensitivity analysis before strong parametric claims."
+        },
+        {
+          "evidence": "Random forest generalization gap=61.10%.",
+          "model": "random_forest",
+          "reason": "Model is too flexible for an unqualified MVP recommendation.",
+          "required_fix": "Tune model complexity, compare guarded tree/GBDT variants, and validate improvement with resampling."
+        }
+      ],
+      "blocking_issues": [],
+      "final_recommendation": "hist_gradient_boosting",
+      "non_blocking_warnings": [
+        "Prediction metrics can still be compared, but classical OLS inference is not defensible."
+      ],
+      "rag_support_check": "passed"
+    },
+    "validator_status": "approved"
+  },
+  "workflow_id": "wf_7938062dff09",
+  "workflow_ready": true
+}

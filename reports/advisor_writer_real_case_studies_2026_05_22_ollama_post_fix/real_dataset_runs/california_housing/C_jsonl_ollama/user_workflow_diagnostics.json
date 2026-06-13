@@ -1,0 +1,483 @@
+{
+  "dataset": {
+    "column_count": 9,
+    "dataset_path": "/Users/nacho/Documents/Career/Master/TFM3/data/real/california_housing.csv",
+    "objectives": [
+      "prediction",
+      "conformal_prediction",
+      "tabular_ml"
+    ],
+    "problem_type": "regression",
+    "row_count": 20640,
+    "target": "med_house_value_100k",
+    "target_coverage": 0.9
+  },
+  "dataset_path": "/Users/nacho/Documents/Career/Master/TFM3/data/real/california_housing.csv",
+  "diagnostics": {
+    "breusch_pagan_pvalue": 5.664216865393702e-187,
+    "breusch_pagan_statistic": 890.7217653858276,
+    "calibration_size": 4128,
+    "categorical_feature_count": 0,
+    "condition_number": 6.563376695671664,
+    "cooks_threshold": 0.00032299741602067185,
+    "diagnostic_feature_space": "numeric_only",
+    "feature_columns": [
+      "median_income",
+      "median_house_age",
+      "average_rooms",
+      "average_bedrooms",
+      "population",
+      "average_occupancy",
+      "latitude",
+      "longitude"
+    ],
+    "features": [
+      "numeric__median_income",
+      "numeric__median_house_age",
+      "numeric__average_rooms",
+      "numeric__average_bedrooms",
+      "numeric__population",
+      "numeric__average_occupancy",
+      "numeric__latitude",
+      "numeric__longitude"
+    ],
+    "hc3_required": true,
+    "heteroscedasticity_detected": true,
+    "high_cardinality_categorical_columns": [],
+    "high_influence_count": 555,
+    "high_leverage_count": 463,
+    "high_missingness_columns": [],
+    "largest_classical_pvalue": 0.4024454700826887,
+    "largest_hc3_pvalue": 0.32494788184481804,
+    "leakage_features_detected": [],
+    "leverage_threshold": 0.0014534883720930232,
+    "max_abs_pairwise_correlation": 0.9241081892304508,
+    "max_abs_pairwise_correlation_pair": [
+      "latitude",
+      "longitude"
+    ],
+    "max_cooks_distance": 0.8229655265520602,
+    "max_leverage": 0.6969639641545202,
+    "max_vif": 637.339715074696,
+    "n_observations": 12384,
+    "numeric_feature_count": 8,
+    "ols_adj_r_squared": 0.6070728406540601,
+    "ols_r_squared": 0.6073266900665423,
+    "potential_id_columns": [],
+    "potential_time_columns": [],
+    "random_seed": 42,
+    "rows_dropped_missing_target": 0,
+    "target": "med_house_value_100k",
+    "test_size": 4128,
+    "train_size": 12384,
+    "vif": [
+      {
+        "feature": "longitude",
+        "vif": 637.339715074696
+      },
+      {
+        "feature": "latitude",
+        "vif": 557.8135997716917
+      },
+      {
+        "feature": "average_bedrooms",
+        "vif": 47.24009053006718
+      },
+      {
+        "feature": "average_rooms",
+        "vif": 45.67315264591563
+      },
+      {
+        "feature": "median_income",
+        "vif": 11.689880584958154
+      },
+      {
+        "feature": "median_house_age",
+        "vif": 7.098326963375961
+      },
+      {
+        "feature": "population",
+        "vif": 2.8081913700101246
+      },
+      {
+        "feature": "average_occupancy",
+        "vif": 1.0667145316774405
+      }
+    ]
+  },
+  "leaderboard": [
+    {
+      "average_interval_width": 1.4326026520917883,
+      "empirical_coverage": 0.8960755813953488,
+      "latency_seconds": 0.9137231669992616,
+      "model": "hist_gradient_boosting",
+      "r2": 0.8269944661060098,
+      "rmse": 0.47613864041899073,
+      "selected": true
+    },
+    {
+      "average_interval_width": 1.5567751250000015,
+      "empirical_coverage": 0.8970445736434108,
+      "latency_seconds": 5.403858749999927,
+      "model": "random_forest",
+      "r2": 0.8011960725405378,
+      "rmse": 0.5104061632194813,
+      "selected": false
+    },
+    {
+      "average_interval_width": 2.1568222744355277,
+      "empirical_coverage": 0.9004360465116279,
+      "latency_seconds": 0.011187625001184642,
+      "model": "lasso",
+      "r2": 0.5767281885585719,
+      "rmse": 0.744754444061354,
+      "selected": false
+    },
+    {
+      "average_interval_width": 2.157172936747799,
+      "empirical_coverage": 0.9006782945736435,
+      "latency_seconds": 0.04731645799984108,
+      "model": "ridge",
+      "r2": 0.5764572609841316,
+      "rmse": 0.7449927569279692,
+      "selected": false
+    },
+    {
+      "average_interval_width": 2.1549654544940364,
+      "empirical_coverage": 0.9006782945736435,
+      "latency_seconds": 0.010274749998643529,
+      "model": "ols",
+      "r2": 0.5763487405394436,
+      "rmse": 0.7450881921223673,
+      "selected": false
+    }
+  ],
+  "models": {
+    "hist_gradient_boosting": {
+      "average_interval_width": 1.4326026520917883,
+      "calibration_size": 4128,
+      "conformal_q_hat": 0.7163013260458944,
+      "cv_rmse_mean": 0.48398757077653054,
+      "cv_rmse_std": 0.005029152464997835,
+      "empirical_coverage": 0.8960755813953488,
+      "generalization_gap": 0.16655007450577913,
+      "latency_seconds": 0.9137231669992616,
+      "learning_rate": 0.05,
+      "max_depth": 5,
+      "max_iter": 300,
+      "median_interval_width": 1.4326026520917887,
+      "min_samples_leaf": 15,
+      "model_family": "gbdt",
+      "target_coverage": 0.9,
+      "test_mae": 0.3238565308807193,
+      "test_r2": 0.8269944661060098,
+      "test_rmse": 0.47613864041899073,
+      "test_size": 4128,
+      "train_mae": 0.27266120966568136,
+      "train_r2": 0.8819827947257017,
+      "train_rmse": 0.39683771438212745
+    },
+    "lasso": {
+      "alpha": 0.00035938136638046257,
+      "average_interval_width": 2.1568222744355277,
+      "calibration_size": 4128,
+      "conformal_q_hat": 1.0784111372177638,
+      "cv_rmse_mean": 0.7249579175258389,
+      "cv_rmse_std": 0.011864798761819522,
+      "empirical_coverage": 0.9004360465116279,
+      "generalization_gap": 0.028045607496300327,
+      "latency_seconds": 0.011187625001184642,
+      "median_interval_width": 2.1568222744355277,
+      "model_family": "linear_regularized",
+      "target_coverage": 0.9,
+      "test_mae": 0.5347346113210116,
+      "test_r2": 0.5767281885585719,
+      "test_rmse": 0.744754444061354,
+      "test_size": 4128,
+      "train_mae": 0.531251162337719,
+      "train_r2": 0.6073212252878099,
+      "train_rmse": 0.723867353242084
+    },
+    "ols": {
+      "average_interval_width": 2.1549654544940364,
+      "calibration_size": 4128,
+      "conformal_q_hat": 1.0774827272470184,
+      "cv_rmse_mean": 0.7250235451507974,
+      "cv_rmse_std": 0.011693716175116897,
+      "empirical_coverage": 0.9006782945736435,
+      "generalization_gap": 0.028487736125392148,
+      "hc3_required": true,
+      "inference_covariance": "HC3",
+      "latency_seconds": 0.010274749998643529,
+      "median_interval_width": 2.154965454494037,
+      "model_family": "linear_baseline",
+      "target_coverage": 0.9,
+      "test_mae": 0.5347554670594735,
+      "test_r2": 0.5763487405394436,
+      "test_rmse": 0.7450881921223673,
+      "test_size": 4128,
+      "train_mae": 0.5312278473057803,
+      "train_r2": 0.6073266900665423,
+      "train_rmse": 0.7238623163150398
+    },
+    "random_forest": {
+      "average_interval_width": 1.5567751250000015,
+      "calibration_size": 4128,
+      "conformal_q_hat": 0.7783875625000005,
+      "cv_rmse_mean": 0.5263655077172835,
+      "cv_rmse_std": 0.003847139852884396,
+      "empirical_coverage": 0.8970445736434108,
+      "generalization_gap": 0.6245054637929806,
+      "latency_seconds": 5.403858749999927,
+      "max_depth": null,
+      "median_interval_width": 1.556775125000001,
+      "min_samples_leaf": 1,
+      "model_family": "tree_ensemble",
+      "n_estimators": 160,
+      "target_coverage": 0.9,
+      "test_mae": 0.33375171075581417,
+      "test_r2": 0.8011960725405378,
+      "test_rmse": 0.5104061632194813,
+      "test_size": 4128,
+      "train_mae": 0.12528597181342915,
+      "train_r2": 0.9724730235937425,
+      "train_rmse": 0.19165472553530336
+    },
+    "ridge": {
+      "alpha": 3.1622776601683795,
+      "average_interval_width": 2.157172936747799,
+      "calibration_size": 4128,
+      "conformal_q_hat": 1.0785864683738997,
+      "cv_rmse_mean": 0.7250467544873943,
+      "cv_rmse_std": 0.011721683752617342,
+      "empirical_coverage": 0.9006782945736435,
+      "generalization_gap": 0.02836175850826302,
+      "latency_seconds": 0.04731645799984108,
+      "median_interval_width": 2.1571729367477994,
+      "model_family": "linear_regularized",
+      "target_coverage": 0.9,
+      "test_mae": 0.5347295583270245,
+      "test_r2": 0.5764572609841316,
+      "test_rmse": 0.7449927569279692,
+      "test_size": 4128,
+      "train_mae": 0.5312104993136225,
+      "train_r2": 0.607325457628285,
+      "train_rmse": 0.723863452265573
+    }
+  },
+  "recommendation": "hist_gradient_boosting",
+  "recommendation_reason": "hist_gradient_boosting materially improved held-out RMSE over the best linear baseline (lasso) without an excessive generalization gap.",
+  "retrieval_backend": {
+    "fallback_reason": null,
+    "fallback_used": false,
+    "indexed_chunks": 2374,
+    "requested_backend": "jsonl",
+    "retrieval_backend_requested": "jsonl",
+    "retrieval_backend_used": "jsonl_lexical",
+    "retrieval_fallback_reason": null,
+    "retrieval_fallback_used": false,
+    "retrieved_chunks": 10,
+    "top_k": 10,
+    "used_backend": "jsonl_lexical"
+  },
+  "schema_profile": {
+    "categorical_features": [],
+    "column_count": 9,
+    "columns": [
+      {
+        "dtype": "float64",
+        "example_values": [
+          "8.3252",
+          "8.3014",
+          "7.2574"
+        ],
+        "inferred_role": "numeric",
+        "missing_fraction": 0.0,
+        "name": "median_income",
+        "unique_count": 12928
+      },
+      {
+        "dtype": "float64",
+        "example_values": [
+          "41.0",
+          "21.0",
+          "52.0"
+        ],
+        "inferred_role": "numeric",
+        "missing_fraction": 0.0,
+        "name": "median_house_age",
+        "unique_count": 52
+      },
+      {
+        "dtype": "float64",
+        "example_values": [
+          "6.984126984126984",
+          "6.238137082601054",
+          "8.288135593220339"
+        ],
+        "inferred_role": "numeric",
+        "missing_fraction": 0.0,
+        "name": "average_rooms",
+        "unique_count": 19392
+      },
+      {
+        "dtype": "float64",
+        "example_values": [
+          "1.0238095238095235",
+          "0.9718804920913884",
+          "1.073446327683616"
+        ],
+        "inferred_role": "numeric",
+        "missing_fraction": 0.0,
+        "name": "average_bedrooms",
+        "unique_count": 14233
+      },
+      {
+        "dtype": "float64",
+        "example_values": [
+          "322.0",
+          "2401.0",
+          "496.0"
+        ],
+        "inferred_role": "numeric",
+        "missing_fraction": 0.0,
+        "name": "population",
+        "unique_count": 3888
+      },
+      {
+        "dtype": "float64",
+        "example_values": [
+          "2.5555555555555554",
+          "2.109841827768014",
+          "2.8022598870056497"
+        ],
+        "inferred_role": "numeric",
+        "missing_fraction": 0.0,
+        "name": "average_occupancy",
+        "unique_count": 18841
+      },
+      {
+        "dtype": "float64",
+        "example_values": [
+          "37.88",
+          "37.86",
+          "37.85"
+        ],
+        "inferred_role": "numeric",
+        "missing_fraction": 0.0,
+        "name": "latitude",
+        "unique_count": 862
+      },
+      {
+        "dtype": "float64",
+        "example_values": [
+          "-122.23",
+          "-122.22",
+          "-122.24"
+        ],
+        "inferred_role": "numeric",
+        "missing_fraction": 0.0,
+        "name": "longitude",
+        "unique_count": 844
+      },
+      {
+        "dtype": "float64",
+        "example_values": [
+          "4.526",
+          "3.585",
+          "3.521"
+        ],
+        "inferred_role": "numeric",
+        "missing_fraction": 0.0,
+        "name": "med_house_value_100k",
+        "unique_count": 3842
+      }
+    ],
+    "high_cardinality_categorical_columns": [],
+    "high_missingness_columns": [],
+    "numeric_features": [
+      "median_income",
+      "median_house_age",
+      "average_rooms",
+      "average_bedrooms",
+      "population",
+      "average_occupancy",
+      "latitude",
+      "longitude"
+    ],
+    "potential_id_columns": [],
+    "potential_time_columns": [],
+    "row_count": 20640,
+    "target_summary": {
+      "dtype": "float64",
+      "is_numeric": true,
+      "missing_fraction": 0.0,
+      "present": true,
+      "target": "med_house_value_100k",
+      "unique_count": 3842
+    }
+  },
+  "software_recommendations": [
+    {
+      "caveats": [
+        "Do not interpret individual coefficients causally or mechanistically without identification and stability checks.",
+        "Ridge may be recommended for stability even when predictive improvement over OLS is marginal."
+      ],
+      "evidence_source_ids": [
+        "sklearn_ridge_docs",
+        "ridge_hoerl_kennard",
+        "elastic_net_zou_hastie",
+        "r_glmnet_docs"
+      ],
+      "implementation_notes": [
+        "Fit preprocessing inside the cross-validation pipeline.",
+        "Report selected alpha and validation metrics."
+      ],
+      "method_family": "regularized_linear_model",
+      "objective": "prediction",
+      "primary_python_tools": [
+        "scikit-learn Pipeline",
+        "StandardScaler",
+        "RidgeCV",
+        "ElasticNetCV"
+      ],
+      "primary_r_tools": [
+        "glmnet",
+        "tidymodels workflows"
+      ],
+      "recommended_default": "Python: scikit-learn Pipeline + StandardScaler + RidgeCV for the MVP demo."
+    },
+    {
+      "caveats": [
+        "Robust covariance does not fix omitted-variable bias, misspecification, multicollinearity, or influential observations."
+      ],
+      "evidence_source_ids": [
+        "statsmodels_regression_diagnostics",
+        "white_hc_covariance",
+        "r_sandwich_docs",
+        "r_lmtest_docs"
+      ],
+      "implementation_notes": [
+        "Run residual and influence diagnostics before inference.",
+        "Report robust standard errors when heteroscedasticity is detected."
+      ],
+      "method_family": "robust_linear_inference",
+      "objective": "prediction",
+      "primary_python_tools": [
+        "statsmodels OLS",
+        "cov_type='HC3'",
+        "OLSInfluence"
+      ],
+      "primary_r_tools": [
+        "lm",
+        "sandwich",
+        "lmtest",
+        "fixest"
+      ],
+      "recommended_default": "Python: statsmodels OLS with HC3 robust covariance when classical inference is needed."
+    }
+  ],
+  "target": "med_house_value_100k",
+  "workflow_path": "generalized_regression_dataset",
+  "workflow_ready": true
+}

@@ -1,0 +1,60 @@
+{
+  "approved": true,
+  "blocked_recommendations": [
+    {
+      "evidence": "max VIF=30.77; condition number=99.62.",
+      "model": "ols_baseline_coefficient_interpretation",
+      "reason": "Severe multicollinearity makes individual OLS coefficient interpretation unstable.",
+      "required_fix": "Report instability and prefer regularization, dimension reduction, or redundant-variable removal."
+    },
+    {
+      "evidence": "17 observations exceed the Cook's-distance screening threshold.",
+      "model": "unqualified_ols_summary",
+      "reason": "Influential observations are present.",
+      "required_fix": "Report influence diagnostics and run sensitivity analysis before strong parametric claims."
+    }
+  ],
+  "blocking_issues": [],
+  "final_recommendation": "regularized_linear_models",
+  "model_advisor_validator_report": {
+    "approved": true,
+    "blocked_recommendations": [],
+    "blocking_issues": [],
+    "evidence_profiles": {},
+    "final_recommendation": "regularized_linear_models",
+    "non_blocking_warnings": [
+      "Recommendation uses mixed provenance; report which sources are text-grounded versus metadata-only."
+    ],
+    "rag_support_check": "passed",
+    "validator_status": "approved"
+  },
+  "non_blocking_warnings": [
+    "High-cardinality categorical predictors were detected; keep preprocessing split-aware and review whether grouped, target-derived, or rare-level encodings are needed.",
+    "Recommendation uses mixed provenance; report which sources are text-grounded versus metadata-only."
+  ],
+  "rag_support_check": "passed",
+  "runtime_validator_report": {
+    "approved": true,
+    "blocked_recommendations": [
+      {
+        "evidence": "max VIF=30.77; condition number=99.62.",
+        "model": "ols_baseline_coefficient_interpretation",
+        "reason": "Severe multicollinearity makes individual OLS coefficient interpretation unstable.",
+        "required_fix": "Report instability and prefer regularization, dimension reduction, or redundant-variable removal."
+      },
+      {
+        "evidence": "17 observations exceed the Cook's-distance screening threshold.",
+        "model": "unqualified_ols_summary",
+        "reason": "Influential observations are present.",
+        "required_fix": "Report influence diagnostics and run sensitivity analysis before strong parametric claims."
+      }
+    ],
+    "blocking_issues": [],
+    "final_recommendation": "ridge",
+    "non_blocking_warnings": [
+      "High-cardinality categorical predictors were detected; keep preprocessing split-aware and review whether grouped, target-derived, or rare-level encodings are needed."
+    ],
+    "rag_support_check": "passed"
+  },
+  "validator_status": "approved"
+}

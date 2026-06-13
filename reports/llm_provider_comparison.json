@@ -1,0 +1,61 @@
+{
+  "providers": [
+    {
+      "available": true,
+      "fallback_model": null,
+      "fallback_reason": null,
+      "fallback_used": false,
+      "latency_seconds": 4.038490958002512,
+      "notes": "Local provider: best privacy and low marginal cost, but depends on local model availability and hardware latency.",
+      "output_length": 296,
+      "provider": "ollama",
+      "requested_model": "gemma3:12b",
+      "unsupported_claims_detected": [],
+      "used_model": "gemma3:12b",
+      "validator_result": {
+        "approved": true,
+        "retrieved_source_ids": [],
+        "unsupported_claims_detected": [],
+        "validator_approved": true
+      }
+    },
+    {
+      "available": true,
+      "fallback_model": null,
+      "fallback_reason": null,
+      "fallback_used": false,
+      "latency_seconds": 3.7582274169981247,
+      "notes": "Hosted provider: useful for critical review and report drafting; requires API key and sends prompts to an external service.",
+      "output_length": 443,
+      "provider": "anthropic",
+      "requested_model": "claude-sonnet-4-6",
+      "unsupported_claims_detected": [],
+      "used_model": "claude-sonnet-4-6",
+      "validator_result": {
+        "approved": true,
+        "retrieved_source_ids": [],
+        "unsupported_claims_detected": [],
+        "validator_approved": true
+      }
+    },
+    {
+      "available": true,
+      "fallback_model": "gemini-2.5-pro",
+      "fallback_reason": "Gemini timeout for gemini-3.1-pro-preview: The read operation timed out",
+      "fallback_used": true,
+      "latency_seconds": 105.16364800000156,
+      "notes": "Hosted provider: useful for long-context synthesis; supports fallback model configuration for transient failures.",
+      "output_length": 197,
+      "provider": "gemini",
+      "requested_model": "gemini-3.1-pro-preview",
+      "unsupported_claims_detected": [],
+      "used_model": "gemini-2.5-pro",
+      "validator_result": {
+        "approved": true,
+        "retrieved_source_ids": [],
+        "unsupported_claims_detected": [],
+        "validator_approved": true
+      }
+    }
+  ]
+}

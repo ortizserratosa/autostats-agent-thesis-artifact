@@ -1,0 +1,38 @@
+{
+  "advisor_model_requested": "deepseek-r1:32b",
+  "advisor_model_used": "deepseek-r1:32b",
+  "advisor_provider_requested": "ollama",
+  "advisor_provider_used": "ollama",
+  "ambiguities": [
+    "The user did not specify whether they prefer open-source or proprietary software.",
+    "The user did not provide details about the data distribution or size, which could influence model selection."
+  ],
+  "audience": "technical",
+  "clarification_needed": true,
+  "clarification_reason": "To better tailor recommendations, additional information about the dataset and computational constraints would be helpful.",
+  "compact_style_label": "Accuracy-focused with uncertainty",
+  "confidence": 0.65,
+  "constraints_preferences": [],
+  "evidence_needed": [
+    "Details about the dataset (size, features, target variable)",
+    "Any computational constraints"
+  ],
+  "extraction_method": "llm_json_recovered",
+  "free_text_intent_summary": "The user prioritizes model accuracy above interpretability, seeking a model capable of generating reliable prediction intervals at the 90% confidence level. The focus is on predictive performance and uncertainty quantification.",
+  "inferred_recommendation_style": "Focus on models with strong predictive performance and uncertainty quantification capabilities.",
+  "interpretability_priority": "medium",
+  "negative_preferences": [],
+  "original_request": "I want the most accurate model for predicting the target with 90 percent prediction intervals. Interpretability is secondary.",
+  "performance_priority": "high",
+  "requested_outputs": [
+    "Predictions with uncertainty intervals",
+    "Model performance metrics"
+  ],
+  "risk_tolerance": "medium",
+  "robustness_priority": "medium",
+  "schema_warnings": [],
+  "simplicity_priority": "low",
+  "software_preference": "no_preference",
+  "task_goal": "Predicting the target variable with high accuracy and providing uncertainty estimates (90% prediction intervals).",
+  "uncertainty_priority": "high"
+}

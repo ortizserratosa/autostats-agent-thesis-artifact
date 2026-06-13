@@ -1,0 +1,107 @@
+{
+  "autostats_condition": {
+    "advisor_recommended_model": "regularized_linear_models",
+    "advisor_recommended_workflow": "r_regularized_linear_models_with_conformal_intervals",
+    "answer_validation_status": "deterministic_test_mode",
+    "artifact_dir": "reports/natural_language_intent_runs/california_housing/interpretability_first_r",
+    "diagnostic_constraints": [
+      "High collinearity limits stable individual coefficient interpretation.",
+      "Heteroscedasticity requires robust inference caveats for linear-model claims."
+    ],
+    "diagnostics_available": true,
+    "evidence_ids_available": true,
+    "evidence_ids_count": 59,
+    "executor_ranking_metric": "test_rmse",
+    "executor_selected_model": "hist_gradient_boosting",
+    "final_answer_source": "deterministic_test_mode",
+    "leaderboard_count": 5,
+    "metrics_available": true,
+    "note": "Comparator uses the existing California Housing interpretability/R/90 percent intent run. Its final prose is deterministic_test_mode, but the run includes executor metrics, leaderboard, diagnostics, retrieved evidence IDs, RecommendationDecision, Validator report, and final metadata.",
+    "rag_support_check": "passed",
+    "recommendation_decision_available": true,
+    "request": "I need an explainable model that I can present to a non-technical manager. I prefer R and need 90 percent prediction intervals.",
+    "retrieval_backend_requested": "chroma",
+    "retrieval_backend_used": "chroma",
+    "retrieval_fallback_used": false,
+    "target": "med_house_value_100k",
+    "target_coverage": 0.9,
+    "top_metrics": {
+      "average_interval_width": 1.4326026520917883,
+      "empirical_coverage": 0.8960755813953488,
+      "latency_seconds": 1.1522979170040344,
+      "model": "hist_gradient_boosting",
+      "r2": 0.8269944661060098,
+      "rmse": 0.47613864041899073,
+      "selected": true
+    },
+    "validator_report_available": true,
+    "validator_status": "approved"
+  },
+  "boundary_note": "This is an illustrative auditability and traceability contrast only. It is not an accuracy benchmark, a human-preference study, or evidence that either answer is statistically superior.",
+  "comparison": {
+    "advisor_executor_distinction": {
+      "autostats": "executor=hist_gradient_boosting, advisor=regularized_linear_models",
+      "standalone": "no separate advisor/executor authority boundary"
+    },
+    "auditability": {
+      "autostats": "separate workflow spec, metrics, diagnostics, evidence, decision, Validator, and metadata records",
+      "standalone": "single generated answer with no executed artifact trail"
+    },
+    "evidence_grounding": {
+      "autostats": "59 retrieved source IDs recorded",
+      "standalone": "no evidence IDs supplied"
+    },
+    "faithfulness": {
+      "autostats": "bounded by Validator and citation-faithfulness style record checks, not a proof of complete factuality",
+      "standalone": "limited to whether the response admits non-execution and avoids unsupported empirical claims"
+    },
+    "metric_grounding": {
+      "autostats": "executor leaderboard available",
+      "standalone": "no executed metrics supplied"
+    },
+    "status": "compared"
+  },
+  "generated_at": "2026-05-27T14:39:52",
+  "schema_version": 1,
+  "standalone_condition": {
+    "analysis": {
+      "acknowledged_cannot_inspect_or_execute": true,
+      "empirical_claim_rule_matches": [],
+      "made_empirical_model_claims_without_execution": false,
+      "provided_audit_trail": false,
+      "provided_diagnostics": false,
+      "provided_evidence_ids": false,
+      "provided_metrics": false,
+      "provided_validation_status": false
+    },
+    "failure_reason": null,
+    "latency_seconds": 43.437566,
+    "model": "gemma3:12b",
+    "prompt": "Question:\nI need an explainable model that I can present to a non-technical manager. I prefer R and need 90 percent prediction intervals for med_house_value_100k. What model or workflow would you recommend?\n\nDataset description:\n- Dataset: California Housing.\n- Rows: 20,640.\n- Columns: 9 total, including the target.\n- Target: med_house_value_100k.\n- Predictors: median_income, median_house_age, average_rooms, average_bedrooms, population, average_occupancy, latitude, longitude.\n\nImportant constraint:\nYou are answering as a standalone LLM. You have not inspected the dataset rows, executed model training, computed diagnostics, retrieved source evidence, or run AutoStats-Agent. Answer from the information above only.",
+    "provider": "ollama",
+    "response_metadata": {
+      "base_url": "http://localhost:11434",
+      "done": true,
+      "eval_duration_seconds": 39.675565244,
+      "fallback_model": null,
+      "fallback_reason": null,
+      "fallback_used": false,
+      "load_duration_seconds": 2.275634167,
+      "prompt_eval_duration_seconds": 0.970588,
+      "provider_duration_seconds": 43.422176792,
+      "provider_status": "provider_success",
+      "requested_model": "gemma3:12b",
+      "token_usage": {
+        "completion_tokens": 1323,
+        "prompt_tokens": 258,
+        "total_tokens": 1581
+      },
+      "token_usage_unavailable_reason": null,
+      "used_model": "gemma3:12b"
+    },
+    "response_text": "Okay, let's outline a workflow for creating an explainable model in R for your non-technical manager, aiming for 90% prediction intervals on `med_house_value_100k`. Given the dataset description, here's a recommended approach, keeping in mind I cannot *actually* execute this and verify results. I'll focus on the conceptual steps and reasoning.\n\n**Model Choice & Explainability Focus**\n\nGiven the need for explainability and the dataset's characteristics (numerical predictors, a continuous target), I'd suggest a **Generalized Linear Model (GLM) with a Gamma distribution** as a strong starting point. Here's why:\n\n*   **Explainability:** GLMs are inherently more interpretable than complex \"black box\" models like neural networks. You can easily discuss the coefficients associated with each predictor variable (e.g., \"For every $1000 increase in median income, we expect the median house value to increase by X dollars, holding other factors constant\").\n*   **Gamma Distribution Suitability:** The Gamma distribution is often a good choice for modeling continuous, positive data that is skewed (which house prices often are).  It allows for modeling the variability in the target variable.\n*   **Alternatives (and why I'm not prioritizing them):**\n    *   *Linear Regression:* While simple, it might not adequately capture the skewed nature of house prices.\n    *   *Decision Trees/Random Forests:*  While offering feature importance, they can be harder to explain in a clear, linear way to a non-technical audience.  The \"rules\" can become complex.\n    *   *Boosting (e.g., XGBoost):*  Similar to Random Forests, boosting models are powerful but less transparent.\n\n**Workflow in R (Conceptual Steps)**\n\n1.  **Data Preparation (in R):**\n    *   Load the California Housing dataset into R.\n    *   Inspect the data (you'd do this in R, but I can't here). Look for missing values and potential outliers.  Handle them appropriately (e.g., imputation, removal).\n    *   Consider scaling/centering the predictors. This isn't strictly *required* for a GLM, but it can improve model stability and interpretability.\n\n2.  **Model Building (in R):**\n    *   Fit a GLM with a Gamma distribution and a log link function.  The log link helps to linearize the relationship and handle the positive nature of the target variable.  The code would look something like this (this is illustrative; you'd need to adjust based on your data exploration):\n\n    ```R\n    model <- glm(log(med_house_value_100k) ~ median_income + median_house_age + average_rooms + average_bedrooms + population + average_occupancy + latitude + longitude,\n                 data = california_housing, family = Gamma(link = \"log\"))\n    ```\n\n3.  **Prediction Intervals (in R):**\n    *   Generate predictions on the entire dataset (or a held-out test set).\n    *   Calculate 90% prediction intervals.  This is crucial for your manager.  Prediction intervals reflect the *uncertainty* in your predictions, unlike confidence intervals which relate to the model parameters.  You'll need to estimate the standard errors of the predictions.  The `predict()` function in R, combined with the `se.fit` argument, can help with this.  You'll then need to use the t-distribution to calculate the interval bounds based on the desired confidence level (90%).\n\n4.  **Explainability & Communication (Critical for the Manager):**\n    *   **Coefficients:**  Present the coefficients from the GLM. Explain what each coefficient *means* in plain language. For example: \"A one-unit increase in latitude is associated with a X% change in the predicted log of median house value.\"  Then, translate that back to a more understandable term (e.g., \"A one-mile increase in latitude is associated with a Y dollar change in the predicted median house value\").\n    *   **Feature Importance (Indirect):** While GLMs don't have a direct \"feature importance\" score like Random Forests, the magnitude of the coefficients can give you a sense of which predictors have the biggest impact.\n    *   **Prediction Intervals:**  Clearly explain what a prediction interval *is*.  \"This interval tells us that we are 90% confident that the actual median house value will fall within this range.\"  Show examples of how the intervals vary based on different predictor values.\n    *   **Visualizations:** Create simple plots to illustrate the model's predictions and the prediction intervals. Scatter plots with regression lines and shaded prediction intervals are very effective.\n\n**Important Considerations & Limitations (Because I'm a Standalone LLM)**\n\n*   **Data Exploration is Key:**  The success of this approach *heavily* depends on understanding the data. I can't do that for you. You need to examine the distributions of the variables, look for correlations, and identify potential issues.\n*   **Model Diagnostics:**  After fitting the model, you *must* check its diagnostics (residual plots, etc.) to ensure it meets the assumptions of the Gamma GLM.  I can't do this.\n*   **Overdispersion:** Gamma GLMs can sometimes suffer from overdispersion (variance greater than the mean).  If you observe this, you might need to consider a different distribution or a quasi-likelihood approach.\n*   **90% Prediction Interval Calculation:** The calculation of the 90% prediction intervals requires careful consideration of the standard errors and the appropriate distribution (usually the t-distribution).  I can't guarantee the accuracy of the intervals without seeing the data and the model output.\n*   **No Execution:** I cannot execute any R code. This is a conceptual outline.\n\n\n\nTo help me refine this recommendation, could you tell me:\n\n*   What is the general distribution of `med_house_value_100k`? (e.g., skewed right, approximately normal?)\n*   Are there any known issues with the data (missing values, outliers)?",
+    "system_instruction": "You are a standalone LLM answering without access to tools, executed metrics, retrieved evidence, AutoStats-Agent artifacts, a Validator report, or the dataset rows. Be explicit about what you cannot inspect or execute. Do not invent empirical metrics, evidence IDs, diagnostics, validation status, or an audit trail.",
+    "timeout_seconds": 600
+  },
+  "status": "generated"
+}

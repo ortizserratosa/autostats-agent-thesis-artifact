@@ -1,0 +1,72 @@
+{
+  "approved": true,
+  "blocked_recommendations": [
+    {
+      "evidence": "Breusch-Pagan p-value=0.04156.",
+      "model": "classical_ols_inference",
+      "reason": "Heteroscedasticity invalidates classical OLS standard errors.",
+      "required_fix": "Use robust covariance such as HC3 and avoid classical p-value claims."
+    },
+    {
+      "evidence": "13 observations exceed the Cook's-distance screening threshold.",
+      "model": "unqualified_ols_summary",
+      "reason": "Influential observations are present.",
+      "required_fix": "Report influence diagnostics and run sensitivity analysis before strong parametric claims."
+    },
+    {
+      "evidence": "Random forest generalization gap=65.02%.",
+      "model": "random_forest",
+      "reason": "Model is too flexible for an unqualified MVP recommendation.",
+      "required_fix": "Tune model complexity, compare guarded tree/GBDT variants, and validate improvement with resampling."
+    }
+  ],
+  "blocking_issues": [],
+  "final_recommendation": "regularized_linear_models",
+  "model_advisor_validator_report": {
+    "approved": true,
+    "blocked_recommendations": [],
+    "blocking_issues": [],
+    "evidence_profiles": {},
+    "final_recommendation": "regularized_linear_models",
+    "non_blocking_warnings": [
+      "Recommendation uses mixed provenance; report which sources are text-grounded versus metadata-only."
+    ],
+    "rag_support_check": "passed",
+    "validator_status": "approved"
+  },
+  "non_blocking_warnings": [
+    "Prediction metrics can still be compared, but classical OLS inference is not defensible.",
+    "Recommendation uses mixed provenance; report which sources are text-grounded versus metadata-only."
+  ],
+  "rag_support_check": "passed",
+  "runtime_validator_report": {
+    "approved": true,
+    "blocked_recommendations": [
+      {
+        "evidence": "Breusch-Pagan p-value=0.04156.",
+        "model": "classical_ols_inference",
+        "reason": "Heteroscedasticity invalidates classical OLS standard errors.",
+        "required_fix": "Use robust covariance such as HC3 and avoid classical p-value claims."
+      },
+      {
+        "evidence": "13 observations exceed the Cook's-distance screening threshold.",
+        "model": "unqualified_ols_summary",
+        "reason": "Influential observations are present.",
+        "required_fix": "Report influence diagnostics and run sensitivity analysis before strong parametric claims."
+      },
+      {
+        "evidence": "Random forest generalization gap=65.02%.",
+        "model": "random_forest",
+        "reason": "Model is too flexible for an unqualified MVP recommendation.",
+        "required_fix": "Tune model complexity, compare guarded tree/GBDT variants, and validate improvement with resampling."
+      }
+    ],
+    "blocking_issues": [],
+    "final_recommendation": "hist_gradient_boosting",
+    "non_blocking_warnings": [
+      "Prediction metrics can still be compared, but classical OLS inference is not defensible."
+    ],
+    "rag_support_check": "passed"
+  },
+  "validator_status": "approved"
+}

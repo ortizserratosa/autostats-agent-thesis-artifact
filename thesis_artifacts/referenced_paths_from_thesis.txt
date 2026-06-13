@@ -1,0 +1,10 @@
+reports/citation_faithfulness_report.md
+reports/end_to_end_workflow_matrix.md
+reports/local_advisor_model_comparison.md
+reports/llm_default_intent_checks_2026_06_30/natural_language_intent_checks.md
+reports/llm_default_local_advisor_comparison_2026_06_30/local_advisor_model_comparison.md
+reports/natural_language_intent_checks.md
+reports/operational_validation_ollama_timeout_postfix.md
+reports/real_dataset_case_studies.md
+reports/standalone_llm_baseline_check.md
+scripts/evaluate_citation_faithfulness.py

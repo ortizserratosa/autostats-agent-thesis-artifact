@@ -1,0 +1,413 @@
+{
+  "dataset": {
+    "column_count": 7,
+    "dataset_path": "/Users/nacho/Documents/Career/Master/TFM3/data/demo/clean_energy_regression.csv",
+    "objectives": [
+      "prediction",
+      "conformal_prediction"
+    ],
+    "problem_type": "regression",
+    "row_count": 180,
+    "target": "monthly_energy_kwh",
+    "target_coverage": 0.9
+  },
+  "dataset_path": "/Users/nacho/Documents/Career/Master/TFM3/data/demo/clean_energy_regression.csv",
+  "diagnostics": {
+    "breusch_pagan_pvalue": 0.9218330489802774,
+    "breusch_pagan_statistic": 2.5687335115547687,
+    "calibration_size": 36,
+    "categorical_feature_count": 1,
+    "condition_number": 5.339248618028732,
+    "cooks_threshold": 0.037037037037037035,
+    "diagnostic_feature_space": "numeric_only",
+    "feature_columns": [
+      "floor_area_m2",
+      "occupants",
+      "outdoor_temp_c",
+      "insulation_score",
+      "appliance_index",
+      "heating_type"
+    ],
+    "features": [
+      "numeric__floor_area_m2",
+      "numeric__occupants",
+      "numeric__outdoor_temp_c",
+      "numeric__insulation_score",
+      "numeric__appliance_index",
+      "categorical__heating_type_gas",
+      "categorical__heating_type_heat_pump"
+    ],
+    "hc3_required": false,
+    "heteroscedasticity_detected": false,
+    "high_cardinality_categorical_columns": [],
+    "high_influence_count": 6,
+    "high_leverage_count": 2,
+    "high_missingness_columns": [],
+    "largest_classical_pvalue": 6.144350891327355e-06,
+    "largest_hc3_pvalue": 9.310330680123987e-05,
+    "leakage_features_detected": [],
+    "leverage_threshold": 0.14814814814814814,
+    "max_abs_pairwise_correlation": 0.09495639980723591,
+    "max_abs_pairwise_correlation_pair": [
+      "occupants",
+      "appliance_index"
+    ],
+    "max_cooks_distance": 0.06906773914939772,
+    "max_leverage": 0.16224052866314684,
+    "max_vif": 24.52221526617193,
+    "n_observations": 108,
+    "numeric_feature_count": 5,
+    "ols_adj_r_squared": 0.9266262621398738,
+    "ols_r_squared": 0.9314264132148353,
+    "potential_id_columns": [],
+    "potential_time_columns": [],
+    "random_seed": 42,
+    "rows_dropped_missing_target": 0,
+    "target": "monthly_energy_kwh",
+    "test_size": 36,
+    "train_size": 108,
+    "vif": [
+      {
+        "feature": "appliance_index",
+        "vif": 24.52221526617193
+      },
+      {
+        "feature": "floor_area_m2",
+        "vif": 20.504067944081875
+      },
+      {
+        "feature": "insulation_score",
+        "vif": 13.478616147147138
+      },
+      {
+        "feature": "occupants",
+        "vif": 6.141536019318427
+      },
+      {
+        "feature": "outdoor_temp_c",
+        "vif": 5.983746813466627
+      }
+    ]
+  },
+  "leaderboard": [
+    {
+      "average_interval_width": 99.11259196730761,
+      "empirical_coverage": 0.9722222222222222,
+      "latency_seconds": 0.0053672909998567775,
+      "model": "ols",
+      "r2": 0.9486622168464972,
+      "rmse": 22.954580321447853,
+      "selected": false
+    },
+    {
+      "average_interval_width": 98.70244681974545,
+      "empirical_coverage": 0.9722222222222222,
+      "latency_seconds": 0.004997333999199327,
+      "model": "lasso",
+      "r2": 0.9484375975902702,
+      "rmse": 23.004742335797687,
+      "selected": false
+    },
+    {
+      "average_interval_width": 98.36848433673741,
+      "empirical_coverage": 0.9722222222222222,
+      "latency_seconds": 0.02596133299812209,
+      "model": "ridge",
+      "r2": 0.9482443344379211,
+      "rmse": 23.047814521874702,
+      "selected": true
+    },
+    {
+      "average_interval_width": 154.3908031909732,
+      "empirical_coverage": 0.9166666666666666,
+      "latency_seconds": 0.22996899999998277,
+      "model": "hist_gradient_boosting",
+      "r2": 0.8106210177174972,
+      "rmse": 44.08762363068626,
+      "selected": false
+    },
+    {
+      "average_interval_width": 117.89987499999997,
+      "empirical_coverage": 0.6944444444444444,
+      "latency_seconds": 0.0516992909979308,
+      "model": "random_forest",
+      "r2": 0.6918827379486553,
+      "rmse": 56.23527410959136,
+      "selected": false
+    }
+  ],
+  "models": {
+    "hist_gradient_boosting": {
+      "average_interval_width": 154.3908031909732,
+      "calibration_size": 36,
+      "conformal_q_hat": 77.1954015954866,
+      "cv_rmse_mean": 46.197159764885136,
+      "cv_rmse_std": 4.345583634205299,
+      "empirical_coverage": 0.9166666666666666,
+      "generalization_gap": 0.7224176780438436,
+      "latency_seconds": 0.22996899999998277,
+      "learning_rate": 0.05,
+      "max_depth": 3,
+      "max_iter": 240,
+      "median_interval_width": 154.3908031909732,
+      "min_samples_leaf": 10,
+      "model_family": "gbdt",
+      "target_coverage": 0.9,
+      "test_mae": 35.01194171877426,
+      "test_r2": 0.8106210177174972,
+      "test_rmse": 44.08762363068626,
+      "test_size": 36,
+      "train_mae": 9.472419155294551,
+      "train_r2": 0.9798102086647742,
+      "train_rmse": 12.237944936935003
+    },
+    "lasso": {
+      "alpha": 0.05994842503189409,
+      "average_interval_width": 98.70244681974545,
+      "calibration_size": 36,
+      "conformal_q_hat": 49.351223409872716,
+      "cv_rmse_mean": 23.963202336193667,
+      "cv_rmse_std": 3.2606441057976854,
+      "empirical_coverage": 0.9722222222222222,
+      "generalization_gap": 0.0194709464883257,
+      "latency_seconds": 0.004997333999199327,
+      "median_interval_width": 98.70244681974543,
+      "model_family": "linear_regularized",
+      "target_coverage": 0.9,
+      "test_mae": 18.208129071586548,
+      "test_r2": 0.9484375975902702,
+      "test_rmse": 23.004742335797687,
+      "test_size": 36,
+      "train_mae": 17.94972490857608,
+      "train_r2": 0.9314084652267774,
+      "train_rmse": 22.55681822879965
+    },
+    "ols": {
+      "average_interval_width": 99.11259196730761,
+      "calibration_size": 36,
+      "conformal_q_hat": 49.5562959836538,
+      "cv_rmse_mean": 23.948110425789583,
+      "cv_rmse_std": 3.2841274323993765,
+      "empirical_coverage": 0.9722222222222222,
+      "generalization_gap": 0.01745679696270694,
+      "hc3_required": false,
+      "inference_covariance": "classical",
+      "latency_seconds": 0.0053672909998567775,
+      "median_interval_width": 99.1125919673076,
+      "model_family": "linear_baseline",
+      "target_coverage": 0.9,
+      "test_mae": 18.14979763607928,
+      "test_r2": 0.9486622168464972,
+      "test_rmse": 22.954580321447853,
+      "test_size": 36,
+      "train_mae": 17.94202423403837,
+      "train_r2": 0.9314264132148353,
+      "train_rmse": 22.55386687341219
+    },
+    "random_forest": {
+      "average_interval_width": 117.89987499999997,
+      "calibration_size": 36,
+      "conformal_q_hat": 58.949937499999976,
+      "cv_rmse_mean": 49.97643409703738,
+      "cv_rmse_std": 4.732911405608438,
+      "empirical_coverage": 0.6944444444444444,
+      "generalization_gap": 0.6736807380653619,
+      "latency_seconds": 0.0516992909979308,
+      "max_depth": null,
+      "median_interval_width": 117.89987499999995,
+      "min_samples_leaf": 1,
+      "model_family": "tree_ensemble",
+      "n_estimators": 160,
+      "target_coverage": 0.9,
+      "test_mae": 46.07322048611103,
+      "test_r2": 0.6918827379486553,
+      "test_rmse": 56.23527410959136,
+      "test_size": 36,
+      "train_mae": 14.162074074074043,
+      "train_r2": 0.9546039679818549,
+      "train_rmse": 18.350653142133915
+    },
+    "ridge": {
+      "alpha": 0.31622776601683794,
+      "average_interval_width": 98.36848433673741,
+      "calibration_size": 36,
+      "conformal_q_hat": 49.18424216836871,
+      "cv_rmse_mean": 23.94070604866161,
+      "cv_rmse_std": 3.245617273023699,
+      "empirical_coverage": 0.9722222222222222,
+      "generalization_gap": 0.020812116489991758,
+      "latency_seconds": 0.02596133299812209,
+      "median_interval_width": 98.36848433673742,
+      "model_family": "linear_regularized",
+      "target_coverage": 0.9,
+      "test_mae": 18.253983924014626,
+      "test_r2": 0.9482443344379211,
+      "test_rmse": 23.047814521874702,
+      "test_size": 36,
+      "train_mae": 17.962659080511767,
+      "train_r2": 0.931339588309884,
+      "train_rmse": 22.568140721205722
+    }
+  },
+  "recommendation": "ridge",
+  "recommendation_reason": "Severe multicollinearity favors Ridge; its held-out error is within 5 percent of the best candidate while offering a more stable linear baseline.",
+  "retrieval_backend": {
+    "fallback_reason": null,
+    "fallback_used": false,
+    "indexed_chunks": 2374,
+    "requested_backend": "jsonl",
+    "retrieval_backend_requested": "jsonl",
+    "retrieval_backend_used": "jsonl_lexical",
+    "retrieval_fallback_reason": null,
+    "retrieval_fallback_used": false,
+    "retrieved_chunks": 10,
+    "top_k": 10,
+    "used_backend": "jsonl_lexical"
+  },
+  "schema_profile": {
+    "categorical_features": [
+      "heating_type"
+    ],
+    "column_count": 7,
+    "columns": [
+      {
+        "dtype": "float64",
+        "example_values": [
+          "106.26",
+          "140.63",
+          "129.95"
+        ],
+        "inferred_role": "numeric",
+        "missing_fraction": 0.0,
+        "name": "floor_area_m2",
+        "unique_count": 178
+      },
+      {
+        "dtype": "int64",
+        "example_values": [
+          "5",
+          "4",
+          "3"
+        ],
+        "inferred_role": "numeric",
+        "missing_fraction": 0.0,
+        "name": "occupants",
+        "unique_count": 5
+      },
+      {
+        "dtype": "float64",
+        "example_values": [
+          "14.42",
+          "17.91",
+          "12.5"
+        ],
+        "inferred_role": "numeric",
+        "missing_fraction": 0.0,
+        "name": "outdoor_temp_c",
+        "unique_count": 169
+      },
+      {
+        "dtype": "float64",
+        "example_values": [
+          "0.493",
+          "0.684",
+          "0.664"
+        ],
+        "inferred_role": "numeric",
+        "missing_fraction": 0.0,
+        "name": "insulation_score",
+        "unique_count": 148
+      },
+      {
+        "dtype": "float64",
+        "example_values": [
+          "105.33",
+          "106.38",
+          "125.7"
+        ],
+        "inferred_role": "numeric",
+        "missing_fraction": 0.0,
+        "name": "appliance_index",
+        "unique_count": 179
+      },
+      {
+        "dtype": "str",
+        "example_values": [
+          "heat_pump",
+          "heat_pump",
+          "heat_pump"
+        ],
+        "inferred_role": "categorical",
+        "missing_fraction": 0.0,
+        "name": "heating_type",
+        "unique_count": 3
+      },
+      {
+        "dtype": "float64",
+        "example_values": [
+          "404.84",
+          "421.1",
+          "431.25"
+        ],
+        "inferred_role": "numeric",
+        "missing_fraction": 0.0,
+        "name": "monthly_energy_kwh",
+        "unique_count": 178
+      }
+    ],
+    "high_cardinality_categorical_columns": [],
+    "high_missingness_columns": [],
+    "numeric_features": [
+      "floor_area_m2",
+      "occupants",
+      "outdoor_temp_c",
+      "insulation_score",
+      "appliance_index"
+    ],
+    "potential_id_columns": [],
+    "potential_time_columns": [],
+    "row_count": 180,
+    "target_summary": {
+      "dtype": "float64",
+      "is_numeric": true,
+      "missing_fraction": 0.0,
+      "present": true,
+      "target": "monthly_energy_kwh",
+      "unique_count": 178
+    }
+  },
+  "software_recommendations": [
+    {
+      "caveats": [
+        "Do not interpret individual coefficients causally or mechanistically without identification and stability checks.",
+        "Ridge may be recommended for stability even when predictive improvement over OLS is marginal."
+      ],
+      "evidence_source_ids": [
+        "sklearn_ridge_docs",
+        "ridge_hoerl_kennard",
+        "elastic_net_zou_hastie",
+        "r_glmnet_docs"
+      ],
+      "implementation_notes": [
+        "Fit preprocessing inside the cross-validation pipeline.",
+        "Report selected alpha and validation metrics."
+      ],
+      "method_family": "regularized_linear_model",
+      "objective": "prediction",
+      "primary_python_tools": [
+        "scikit-learn Pipeline",
+        "StandardScaler",
+        "RidgeCV",
+        "ElasticNetCV"
+      ],
+      "primary_r_tools": [
+        "glmnet",
+        "tidymodels workflows"
+      ],
+      "recommended_default": "Python: scikit-learn Pipeline + StandardScaler + RidgeCV for the MVP demo."
+    }
+  ],
+  "target": "monthly_energy_kwh",
+  "workflow_path": "generalized_regression_dataset",
+  "workflow_ready": true
+}

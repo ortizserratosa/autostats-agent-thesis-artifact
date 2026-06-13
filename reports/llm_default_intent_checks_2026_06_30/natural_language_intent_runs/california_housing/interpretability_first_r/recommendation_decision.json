@@ -1,0 +1,165 @@
+{
+  "advisor_model_requested": "deepseek-r1:32b",
+  "advisor_model_used": "deepseek-r1:32b",
+  "advisor_provider_requested": "ollama",
+  "advisor_provider_used": "ollama",
+  "advisor_recommended_model": "regularized_linear_models",
+  "advisor_recommended_workflow": "r_regularized_linear_models_with_conformal_intervals",
+  "compact_style_label": "interpretable-R-model-with-uncertainty",
+  "confidence": 0.85,
+  "decision_method": "llm_json_recovered",
+  "diagnostic_constraints": [
+    "High collinearity limits stable individual coefficient interpretation.",
+    "Heteroscedasticity requires robust inference caveats for linear-model claims."
+  ],
+  "executor_leaderboard_summary": [
+    {
+      "average_interval_width": 1.4326026520917883,
+      "empirical_coverage": 0.8960755813953488,
+      "model": "hist_gradient_boosting",
+      "selected": true,
+      "test_r2": 0.8269944661060098,
+      "test_rmse": 0.47613864041899073
+    },
+    {
+      "average_interval_width": 1.5567751250000015,
+      "empirical_coverage": 0.8970445736434108,
+      "model": "random_forest",
+      "selected": false,
+      "test_r2": 0.8011960725405378,
+      "test_rmse": 0.5104061632194813
+    },
+    {
+      "average_interval_width": 2.1568222744355277,
+      "empirical_coverage": 0.9004360465116279,
+      "model": "lasso",
+      "selected": false,
+      "test_r2": 0.5767281885585719,
+      "test_rmse": 0.744754444061354
+    },
+    {
+      "average_interval_width": 2.157172936747799,
+      "empirical_coverage": 0.9006782945736435,
+      "model": "ridge",
+      "selected": false,
+      "test_r2": 0.5764572609841316,
+      "test_rmse": 0.7449927569279692
+    },
+    {
+      "average_interval_width": 2.1549654544940364,
+      "empirical_coverage": 0.9006782945736435,
+      "model": "ols",
+      "selected": false,
+      "test_r2": 0.5763487405394436,
+      "test_rmse": 0.7450881921223673
+    }
+  ],
+  "executor_ranking_metric": "test_rmse",
+  "executor_selected_model": "hist_gradient_boosting",
+  "executor_selection_basis": "hist_gradient_boosting materially improved held-out RMSE over the best linear baseline (lasso) without an excessive generalization gap.",
+  "interpretable_baseline": "lasso",
+  "nonlinear_benchmark": "hist_gradient_boosting",
+  "performance_candidate": "hist_gradient_boosting",
+  "rag_evidence_used_for_recommendation": [
+    "sklearn_linear_model_user_guide",
+    "sklearn_ridge_docs",
+    "sklearn_ridgecv_docs",
+    "sklearn_elasticnetcv_docs",
+    "r_glmnet_docs",
+    "sklearn_pipeline_docs",
+    "sklearn_cross_validation_docs",
+    "sklearn_model_selection",
+    "sklearn_ensemble_user_guide",
+    "sklearn_hist_gradient_boosting_docs",
+    "sklearn_random_forest_regressor_docs",
+    "gbdt_vs_dl_tabular",
+    "mapie_docs",
+    "mapie_regression_docs",
+    "angelopoulos_bates_conformal",
+    "r_conformal_inference_docs",
+    "awesome_conformal",
+    "lei_distribution_free_regression",
+    "conformal_reliable_ml",
+    "shafer_vovk_conformal_tutorial",
+    "distribution_free_inference",
+    "conformal_time_series",
+    "tidymodels_docs"
+  ],
+  "schema_warnings": [],
+  "software_workflow": {
+    "caveats": [
+      "Use robust inference tooling only for inference claims, not as a substitute for predictive validation."
+    ],
+    "ecosystem": "r",
+    "evidence_source_ids": [
+      "r_glmnet_docs",
+      "tidymodels_docs",
+      "r_conformal_inference_docs"
+    ],
+    "packages": [
+      "glmnet",
+      "tidymodels",
+      "yardstick",
+      "rsample",
+      "conformalInference"
+    ],
+    "workflow_steps": [
+      "Create split-aware resamples with rsample.",
+      "Use glmnet or tidymodels workflows for ridge/elastic net tuning.",
+      "Report RMSE/R2 and interval coverage where applicable."
+    ]
+  },
+  "trade_offs": [
+    "The deterministic executor selected `hist_gradient_boosting` from the bounded candidate set using held-out metrics.",
+    "The best nonlinear candidate should be compared against the interpretable baseline `lasso`; the observed RMSE improvement is about 36.1% when both metrics are available.",
+    "The user's interpretability and audience needs increase the value of a reportable regularized baseline.",
+    "Prediction intervals must be reported as split-conformal marginal intervals with empirical coverage and width."
+  ],
+  "user_intent_profile": {
+    "advisor_model_requested": "deepseek-r1:32b",
+    "advisor_model_used": "deepseek-r1:32b",
+    "advisor_provider_requested": "ollama",
+    "advisor_provider_used": "ollama",
+    "ambiguities": [
+      "specific performance metrics",
+      "data size constraints",
+      "time sensitivity"
+    ],
+    "audience": "nontechnical",
+    "clarification_needed": true,
+    "clarification_reason": "Need more details on data characteristics and specific performance requirements to better tailor recommendations.",
+    "compact_style_label": "interpretable-R-model-with-uncertainty",
+    "confidence": 0.65,
+    "constraints_preferences": [
+      "preference for R",
+      "need for uncertainty quantification"
+    ],
+    "evidence_needed": [
+      "details on data characteristics (size, features)",
+      "specific performance requirements",
+      "constraints on model complexity or runtime"
+    ],
+    "extraction_method": "llm_json_recovered",
+    "free_text_intent_summary": "The user seeks an explainable model for presenting results to a non-technical manager, prefers using R, and requires 90% prediction intervals to quantify uncertainty in predictions.",
+    "inferred_recommendation_style": "simple, interpretable models with uncertainty quantification capabilities",
+    "interpretability_priority": "high",
+    "negative_preferences": [
+      "complex models",
+      "non-R tools"
+    ],
+    "original_request": "I need an explainable model that I can present to a non-technical manager. I prefer R and need 90 percent prediction intervals.",
+    "performance_priority": "medium",
+    "requested_outputs": [
+      "90% prediction intervals",
+      "interpretable model"
+    ],
+    "risk_tolerance": "unclear",
+    "robustness_priority": "unclear",
+    "schema_warnings": [],
+    "simplicity_priority": "medium",
+    "software_preference": "r",
+    "task_goal": "Develop an interpretable predictive model for presentation to a non-technical audience with specified uncertainty quantification.",
+    "uncertainty_priority": "high"
+  },
+  "why_recommendation_may_differ_from_executor": "The executor winner is the best empirical candidate among tested models, but the advisor recommendation reflects the user's interpretability, robustness, software, and communication preferences plus Validator guardrails."
+}

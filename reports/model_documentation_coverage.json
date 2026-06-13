@@ -1,0 +1,1497 @@
+{
+  "full_text_source_count": 125,
+  "limitations": [
+    "Coverage artifacts do not make AutoStats-Agent a full AutoML system.",
+    "Tier 2 families are registered for cautious/future recommendations, not strong default recommendations.",
+    "Copyrighted books remain metadata-only unless lawful open text or user-provided excerpts are available.",
+    "Passage-level grounding depends on the latest ingestion build report."
+  ],
+  "mapping_path": "/Users/nacho/Documents/Career/Master/TFM3/data/model_knowledge/source_to_model_family_map.yaml",
+  "metadata_only_count": 123,
+  "next_recommended_milestone": "Citation-faithfulness evaluation and executable non-regression demos",
+  "policy_blocked_count": 65,
+  "registry_counts": {
+    "ecosystem_counts": {
+      "general": 159,
+      "python": 67,
+      "python_r": 2,
+      "r": 39,
+      "stan": 1
+    },
+    "provenance_type_counts": {
+      "local_curated_note": 1,
+      "official_doc_derived_excerpt": 7,
+      "official_full_text": 112,
+      "open_access_derived_excerpt": 4,
+      "open_access_full_text": 7,
+      "policy_blocked": 65,
+      "registry_metadata": 58,
+      "remote_full_text": 3,
+      "remote_summary": 8,
+      "vignette_full_text": 3
+    },
+    "registered_source_count": 268,
+    "status_counts": {
+      "ingested_text": 49,
+      "metadata_only": 65,
+      "official_docs_pending_ingestion": 100,
+      "open_access_pending_ingestion": 54
+    },
+    "text_representation_counts": {
+      "derived_excerpt": 1,
+      "full_text": 125,
+      "metadata_only": 123,
+      "summary_note": 19
+    }
+  },
+  "reports": {
+    "json": "/Users/nacho/Documents/Career/Master/TFM3/reports/model_documentation_coverage.json",
+    "markdown": "/Users/nacho/Documents/Career/Master/TFM3/reports/model_documentation_coverage.md"
+  },
+  "software": {
+    "covered_software_count": 87,
+    "covered_software_ids": [
+      "ArviZ",
+      "Bambi",
+      "DoubleML",
+      "Prophet",
+      "PyMC",
+      "R.DALEX",
+      "R.MatchIt",
+      "R.WeightIt",
+      "R.brms",
+      "R.catboost",
+      "R.cmprsk",
+      "R.cobalt",
+      "R.conformalInference",
+      "R.did",
+      "R.earth",
+      "R.fable",
+      "R.fixest",
+      "R.flexsurv",
+      "R.forecast",
+      "R.glmnet",
+      "R.grf",
+      "R.iml",
+      "R.ivreg",
+      "R.lightgbm",
+      "R.lme4",
+      "R.lmtest",
+      "R.mgcv",
+      "R.plm",
+      "R.randomForest",
+      "R.ranger",
+      "R.rdrobust",
+      "R.rstanarm",
+      "R.sandwich",
+      "R.stats.loess",
+      "R.survival",
+      "R.tsibble",
+      "R.vip",
+      "R.xgboost",
+      "Stan",
+      "catboost",
+      "dowhy",
+      "econml",
+      "lifelines",
+      "lightgbm",
+      "mapie",
+      "mapie.classification",
+      "mapie.regression",
+      "pyGAM",
+      "scikit-survival",
+      "shap",
+      "sklearn.DecisionTreeClassifier",
+      "sklearn.DecisionTreeRegressor",
+      "sklearn.ElasticNetCV",
+      "sklearn.GaussianProcessRegressor",
+      "sklearn.GradientBoosting",
+      "sklearn.HistGradientBoosting",
+      "sklearn.HistGradientBoostingRegressor",
+      "sklearn.KNeighborsClassifier",
+      "sklearn.KNeighborsRegressor",
+      "sklearn.KernelDensity",
+      "sklearn.LDA",
+      "sklearn.LassoCV",
+      "sklearn.LinearRegression",
+      "sklearn.LogisticRegression",
+      "sklearn.QDA",
+      "sklearn.RandomForest",
+      "sklearn.RandomForestRegressor",
+      "sklearn.Ridge",
+      "sklearn.RidgeCV",
+      "sklearn.SVC",
+      "sklearn.SVR",
+      "sklearn.SplineTransformer",
+      "sklearn.inspection",
+      "sklearn.linear_model",
+      "sklearn.naive_bayes",
+      "sktime",
+      "statsmodels",
+      "statsmodels.ARIMA",
+      "statsmodels.GLM",
+      "statsmodels.HC3",
+      "statsmodels.Logit",
+      "statsmodels.MixedLM",
+      "statsmodels.OLS",
+      "statsmodels.QuantReg",
+      "statsmodels.RLM",
+      "statsmodels.statespace",
+      "xgboost"
+    ],
+    "sources_per_software_ecosystem": {
+      "general": 12,
+      "python": 45,
+      "python_r": 2,
+      "r": 35,
+      "stan": 1
+    },
+    "sources_per_software_id": {
+      "ArviZ": 1,
+      "Bambi": 1,
+      "DoubleML": 1,
+      "Prophet": 1,
+      "PyMC": 1,
+      "R.DALEX": 1,
+      "R.MatchIt": 1,
+      "R.WeightIt": 1,
+      "R.brms": 1,
+      "R.catboost": 1,
+      "R.cmprsk": 1,
+      "R.cobalt": 1,
+      "R.conformalInference": 1,
+      "R.did": 1,
+      "R.earth": 1,
+      "R.fable": 1,
+      "R.fixest": 1,
+      "R.flexsurv": 1,
+      "R.forecast": 1,
+      "R.glmnet": 1,
+      "R.grf": 1,
+      "R.iml": 1,
+      "R.ivreg": 1,
+      "R.lightgbm": 1,
+      "R.lme4": 1,
+      "R.lmtest": 1,
+      "R.mgcv": 2,
+      "R.plm": 1,
+      "R.randomForest": 1,
+      "R.ranger": 1,
+      "R.rdrobust": 1,
+      "R.rstanarm": 1,
+      "R.sandwich": 1,
+      "R.stats.loess": 1,
+      "R.survival": 2,
+      "R.tsibble": 1,
+      "R.vip": 1,
+      "R.xgboost": 1,
+      "Stan": 1,
+      "catboost": 1,
+      "dowhy": 1,
+      "econml": 1,
+      "lifelines": 1,
+      "lightgbm": 1,
+      "mapie": 1,
+      "mapie.classification": 1,
+      "mapie.regression": 1,
+      "pyGAM": 1,
+      "scikit-survival": 1,
+      "shap": 1,
+      "sklearn.DecisionTreeClassifier": 1,
+      "sklearn.DecisionTreeRegressor": 1,
+      "sklearn.ElasticNetCV": 1,
+      "sklearn.GaussianProcessRegressor": 1,
+      "sklearn.GradientBoosting": 1,
+      "sklearn.HistGradientBoosting": 1,
+      "sklearn.HistGradientBoostingRegressor": 1,
+      "sklearn.KNeighborsClassifier": 1,
+      "sklearn.KNeighborsRegressor": 1,
+      "sklearn.KernelDensity": 1,
+      "sklearn.LDA": 1,
+      "sklearn.LassoCV": 1,
+      "sklearn.LinearRegression": 1,
+      "sklearn.LogisticRegression": 1,
+      "sklearn.QDA": 1,
+      "sklearn.RandomForest": 1,
+      "sklearn.RandomForestRegressor": 1,
+      "sklearn.Ridge": 1,
+      "sklearn.RidgeCV": 1,
+      "sklearn.SVC": 1,
+      "sklearn.SVR": 1,
+      "sklearn.SplineTransformer": 1,
+      "sklearn.inspection": 1,
+      "sklearn.linear_model": 1,
+      "sklearn.naive_bayes": 1,
+      "sktime": 1,
+      "statsmodels": 1,
+      "statsmodels.ARIMA": 1,
+      "statsmodels.GLM": 1,
+      "statsmodels.HC3": 1,
+      "statsmodels.Logit": 1,
+      "statsmodels.MixedLM": 1,
+      "statsmodels.OLS": 1,
+      "statsmodels.QuantReg": 1,
+      "statsmodels.RLM": 1,
+      "statsmodels.statespace": 1,
+      "xgboost": 1
+    }
+  },
+  "sources_per_model_family": {
+    "aft_survival_models": 2,
+    "bayesian_modeling": 6,
+    "causal_inference": 14,
+    "competing_risks": 1,
+    "conformal_prediction_uncertainty": 7,
+    "difference_in_differences": 1,
+    "doubly_robust_methods": 1,
+    "ft_transformer": 2,
+    "hierarchical_forecasting": 2,
+    "instrumental_variables": 1,
+    "interpretability_explainable_ml": 10,
+    "kernel_regression": 2,
+    "knn": 1,
+    "lda_qda": 1,
+    "linear_models_classical_inference": 11,
+    "loess": 1,
+    "mars": 1,
+    "matching": 1,
+    "mixed_effects_models": 4,
+    "naive_bayes": 1,
+    "panel_fixed_effects": 2,
+    "prophet": 1,
+    "quantile_regression": 2,
+    "regression_discontinuity": 1,
+    "regularized_linear_models": 6,
+    "robust_regression": 5,
+    "saint": 1,
+    "splines": 4,
+    "state_space_models": 1,
+    "survival_analysis": 7,
+    "svm_svr": 1,
+    "tabnet": 2,
+    "tabpfn": 1,
+    "time_series_forecasting": 8,
+    "tree_based_ensembles": 13,
+    "weighting": 1
+  },
+  "summary_note_count": 19,
+  "support_rule_counts": {
+    "adaptive_conformal_intervals": 1,
+    "aft_models_registered": 1,
+    "arima_ets_registered": 1,
+    "arima_registered": 1,
+    "association_not_causation": 2,
+    "balance_diagnostics_required": 2,
+    "calibration_split_required": 2,
+    "categorical_features": 2,
+    "causal_forest_registered": 1,
+    "causal_graph_required": 1,
+    "classification_prediction_sets": 1,
+    "coefficient_inference_requires_diagnostics": 1,
+    "compare_against_strong_tree_baselines": 1,
+    "competing_risks_registered": 1,
+    "cox_ph_diagnostics": 2,
+    "duration_event_required": 2,
+    "early_stopping": 2,
+    "empirical_coverage_reporting": 1,
+    "exchangeability_required": 1,
+    "feature_importance_not_causal": 1,
+    "gam_interpretable_nonlinear_effects": 2,
+    "gam_registered_python": 1,
+    "gbdt_requires_validation": 6,
+    "glm_for_non_gaussian_outcomes": 1,
+    "grouped_data_requires_random_or_fixed_effect_structure": 2,
+    "heteroscedasticity_diagnostics": 1,
+    "heteroscedasticity_robust_se": 3,
+    "identification_before_estimation": 2,
+    "influence_diagnostics": 1,
+    "instrument_relevance_validity_required": 1,
+    "jackknife_plus_registered": 1,
+    "linear_model_baselines": 1,
+    "linear_ols_baseline": 1,
+    "logistic_regression": 1,
+    "logistic_regression_classification": 2,
+    "marginal_not_conditional_coverage": 1,
+    "model_agnostic_interpretability_caution": 1,
+    "model_auditing_artifacts": 1,
+    "multicollinearity_vif_regularization": 2,
+    "nonlinear_tabular_prediction": 3,
+    "ols_prediction_baseline": 1,
+    "orthogonalization_cross_fitting_required": 1,
+    "overfitting_validation_required": 1,
+    "panel_fixed_effects_registered": 1,
+    "parallel_trends_caution": 1,
+    "pdp_correlation_caution": 2,
+    "penalty_selection_requires_cv": 4,
+    "permutation_importance_not_causal": 1,
+    "positivity_overlap_required": 1,
+    "post_selection_inference_caution": 1,
+    "posterior_diagnostics_required": 4,
+    "posterior_predictive_checks": 2,
+    "prophet_registered": 1,
+    "quantile_regression_registered_only": 1,
+    "random_forest_baseline": 2,
+    "regularization_baselines": 1,
+    "robust_fixed_effect_inference": 1,
+    "robust_regression_caution": 1,
+    "running_variable_cutoff_required": 1,
+    "shap_not_causal": 1,
+    "spline_basis_registered": 1,
+    "state_space_registered": 1,
+    "survival_specific_metrics": 3,
+    "temporal_validation_required": 2,
+    "tidy_forecasting_registered": 1,
+    "tier2_registered_only": 12,
+    "time_index_required": 2,
+    "treatment_outcome_estimand_required": 1,
+    "tree_overfitting_controls": 1,
+    "variable_importance_not_causal": 1
+  },
+  "tier1": {
+    "covered_count": 9,
+    "families": {
+      "bayesian_modeling": {
+        "covered": true,
+        "ecosystem_gaps": [],
+        "ecosystems": [
+          "python",
+          "r",
+          "stan"
+        ],
+        "has_substantial_evidence": true,
+        "has_text_grounded_evidence": true,
+        "label": "Bayesian modeling",
+        "required_ecosystems": [
+          "python",
+          "r",
+          "stan"
+        ],
+        "source_count": 6,
+        "source_ids": [
+          "arviz_docs",
+          "bambi_docs",
+          "brms_docs",
+          "pymc_docs",
+          "rstanarm_docs",
+          "stan_user_guide"
+        ],
+        "substantial_source_ids": [
+          "brms_docs",
+          "rstanarm_docs"
+        ],
+        "text_grounded_source_ids": [
+          "arviz_docs",
+          "brms_docs",
+          "pymc_docs",
+          "rstanarm_docs"
+        ],
+        "tier": 1
+      },
+      "causal_inference": {
+        "covered": true,
+        "ecosystem_gaps": [],
+        "ecosystems": [
+          "general",
+          "python",
+          "python_r",
+          "r"
+        ],
+        "has_substantial_evidence": true,
+        "has_text_grounded_evidence": true,
+        "label": "Causal inference",
+        "required_ecosystems": [
+          "python",
+          "r"
+        ],
+        "source_count": 14,
+        "source_ids": [
+          "causal_mixtape_open_text",
+          "doubleml_docs",
+          "dowhy_docs",
+          "econml_docs",
+          "hernan_robins_whatif",
+          "r_cobalt_docs",
+          "r_did_docs",
+          "r_fixest_docs",
+          "r_grf_docs",
+          "r_ivreg_vignette",
+          "r_matchit_docs",
+          "r_plm_vignette",
+          "r_rdrobust_docs",
+          "r_weightit_docs"
+        ],
+        "substantial_source_ids": [
+          "causal_mixtape_open_text",
+          "econml_docs",
+          "r_cobalt_docs",
+          "r_did_docs",
+          "r_fixest_docs",
+          "r_grf_docs",
+          "r_ivreg_vignette",
+          "r_matchit_docs",
+          "r_plm_vignette",
+          "r_rdrobust_docs",
+          "r_weightit_docs"
+        ],
+        "text_grounded_source_ids": [
+          "causal_mixtape_open_text",
+          "doubleml_docs",
+          "dowhy_docs",
+          "econml_docs",
+          "r_cobalt_docs",
+          "r_did_docs",
+          "r_fixest_docs",
+          "r_grf_docs",
+          "r_ivreg_vignette",
+          "r_matchit_docs",
+          "r_plm_vignette",
+          "r_rdrobust_docs",
+          "r_weightit_docs"
+        ],
+        "tier": 1
+      },
+      "conformal_prediction_uncertainty": {
+        "covered": true,
+        "ecosystem_gaps": [],
+        "ecosystems": [
+          "general",
+          "python",
+          "r"
+        ],
+        "has_substantial_evidence": true,
+        "has_text_grounded_evidence": true,
+        "label": "Conformal prediction and uncertainty",
+        "required_ecosystems": [
+          "python",
+          "r"
+        ],
+        "source_count": 7,
+        "source_ids": [
+          "angelopoulos_bates_conformal",
+          "cqr",
+          "distribution_free_inference",
+          "mapie_classification_docs",
+          "mapie_docs",
+          "mapie_regression_docs",
+          "r_conformal_inference_docs"
+        ],
+        "substantial_source_ids": [
+          "mapie_classification_docs",
+          "mapie_docs",
+          "mapie_regression_docs"
+        ],
+        "text_grounded_source_ids": [
+          "angelopoulos_bates_conformal",
+          "cqr",
+          "distribution_free_inference",
+          "mapie_classification_docs",
+          "mapie_docs",
+          "mapie_regression_docs",
+          "r_conformal_inference_docs"
+        ],
+        "tier": 1
+      },
+      "interpretability_explainable_ml": {
+        "covered": true,
+        "ecosystem_gaps": [],
+        "ecosystems": [
+          "general",
+          "python",
+          "r"
+        ],
+        "has_substantial_evidence": true,
+        "has_text_grounded_evidence": true,
+        "label": "Interpretability and explainable ML",
+        "required_ecosystems": [
+          "python",
+          "r"
+        ],
+        "source_count": 10,
+        "source_ids": [
+          "molnar_iml",
+          "pygam_docs",
+          "r_dalex_docs",
+          "r_iml_docs",
+          "r_mgcv_docs",
+          "r_mgcv_vignettes",
+          "r_vip_docs",
+          "shap_docs",
+          "sklearn_inspection_docs",
+          "sklearn_spline_transformer_docs"
+        ],
+        "substantial_source_ids": [
+          "molnar_iml",
+          "pygam_docs",
+          "r_dalex_docs",
+          "r_iml_docs",
+          "r_mgcv_docs",
+          "r_mgcv_vignettes",
+          "r_vip_docs",
+          "sklearn_inspection_docs",
+          "sklearn_spline_transformer_docs"
+        ],
+        "text_grounded_source_ids": [
+          "molnar_iml",
+          "pygam_docs",
+          "r_dalex_docs",
+          "r_iml_docs",
+          "r_mgcv_docs",
+          "r_mgcv_vignettes",
+          "r_vip_docs",
+          "shap_docs",
+          "sklearn_inspection_docs",
+          "sklearn_spline_transformer_docs"
+        ],
+        "tier": 1
+      },
+      "linear_models_classical_inference": {
+        "covered": true,
+        "ecosystem_gaps": [],
+        "ecosystems": [
+          "python",
+          "r"
+        ],
+        "has_substantial_evidence": true,
+        "has_text_grounded_evidence": true,
+        "label": "Linear models and classical inference",
+        "required_ecosystems": [
+          "python",
+          "r"
+        ],
+        "source_count": 11,
+        "source_ids": [
+          "r_fixest_docs",
+          "r_lmtest_docs",
+          "r_sandwich_docs",
+          "sklearn_linear_model_user_guide",
+          "sklearn_linear_regression_api_docs",
+          "sklearn_logistic_regression_api_docs",
+          "statsmodels_glm_docs",
+          "statsmodels_logit_docs",
+          "statsmodels_ols_docs",
+          "statsmodels_regression_diagnostics",
+          "statsmodels_robust_covariance_docs"
+        ],
+        "substantial_source_ids": [
+          "r_fixest_docs",
+          "r_lmtest_docs",
+          "sklearn_linear_model_user_guide",
+          "sklearn_linear_regression_api_docs",
+          "sklearn_logistic_regression_api_docs",
+          "statsmodels_glm_docs",
+          "statsmodels_logit_docs",
+          "statsmodels_ols_docs",
+          "statsmodels_regression_diagnostics",
+          "statsmodels_robust_covariance_docs"
+        ],
+        "text_grounded_source_ids": [
+          "r_fixest_docs",
+          "r_lmtest_docs",
+          "r_sandwich_docs",
+          "sklearn_linear_model_user_guide",
+          "sklearn_linear_regression_api_docs",
+          "sklearn_logistic_regression_api_docs",
+          "statsmodels_glm_docs",
+          "statsmodels_logit_docs",
+          "statsmodels_ols_docs",
+          "statsmodels_regression_diagnostics",
+          "statsmodels_robust_covariance_docs"
+        ],
+        "tier": 1
+      },
+      "regularized_linear_models": {
+        "covered": true,
+        "ecosystem_gaps": [],
+        "ecosystems": [
+          "python",
+          "r"
+        ],
+        "has_substantial_evidence": true,
+        "has_text_grounded_evidence": true,
+        "label": "Regularized linear models",
+        "required_ecosystems": [
+          "python",
+          "r"
+        ],
+        "source_count": 6,
+        "source_ids": [
+          "r_glmnet_docs",
+          "sklearn_elasticnetcv_docs",
+          "sklearn_lassocv_docs",
+          "sklearn_linear_model_user_guide",
+          "sklearn_ridge_docs",
+          "sklearn_ridgecv_docs"
+        ],
+        "substantial_source_ids": [
+          "r_glmnet_docs",
+          "sklearn_elasticnetcv_docs",
+          "sklearn_lassocv_docs",
+          "sklearn_linear_model_user_guide",
+          "sklearn_ridge_docs",
+          "sklearn_ridgecv_docs"
+        ],
+        "text_grounded_source_ids": [
+          "r_glmnet_docs",
+          "sklearn_elasticnetcv_docs",
+          "sklearn_lassocv_docs",
+          "sklearn_linear_model_user_guide",
+          "sklearn_ridge_docs",
+          "sklearn_ridgecv_docs"
+        ],
+        "tier": 1
+      },
+      "survival_analysis": {
+        "covered": true,
+        "ecosystem_gaps": [],
+        "ecosystems": [
+          "python",
+          "r"
+        ],
+        "has_substantial_evidence": true,
+        "has_text_grounded_evidence": true,
+        "label": "Survival analysis",
+        "required_ecosystems": [
+          "python",
+          "r"
+        ],
+        "source_count": 7,
+        "source_ids": [
+          "lifelines_docs",
+          "r_cmprsk_docs",
+          "r_flexsurv_docs",
+          "r_ranger_docs",
+          "r_survival_docs",
+          "r_survival_vignettes",
+          "scikit_survival_docs"
+        ],
+        "substantial_source_ids": [
+          "r_flexsurv_docs",
+          "r_ranger_docs",
+          "r_survival_docs",
+          "scikit_survival_docs"
+        ],
+        "text_grounded_source_ids": [
+          "lifelines_docs",
+          "r_cmprsk_docs",
+          "r_flexsurv_docs",
+          "r_ranger_docs",
+          "r_survival_docs",
+          "r_survival_vignettes",
+          "scikit_survival_docs"
+        ],
+        "tier": 1
+      },
+      "time_series_forecasting": {
+        "covered": true,
+        "ecosystem_gaps": [],
+        "ecosystems": [
+          "general",
+          "python",
+          "python_r",
+          "r"
+        ],
+        "has_substantial_evidence": true,
+        "has_text_grounded_evidence": true,
+        "label": "Time series and forecasting",
+        "required_ecosystems": [
+          "python",
+          "r"
+        ],
+        "source_count": 8,
+        "source_ids": [
+          "fpp3_open_textbook",
+          "prophet_docs",
+          "r_fable_docs",
+          "r_forecast_docs",
+          "r_tsibble_docs",
+          "sktime_docs",
+          "statsmodels_arima_docs",
+          "statsmodels_statespace_docs"
+        ],
+        "substantial_source_ids": [
+          "fpp3_open_textbook",
+          "prophet_docs",
+          "r_fable_docs",
+          "r_forecast_docs",
+          "r_tsibble_docs",
+          "statsmodels_arima_docs",
+          "statsmodels_statespace_docs"
+        ],
+        "text_grounded_source_ids": [
+          "fpp3_open_textbook",
+          "prophet_docs",
+          "r_fable_docs",
+          "r_forecast_docs",
+          "r_tsibble_docs",
+          "sktime_docs",
+          "statsmodels_arima_docs",
+          "statsmodels_statespace_docs"
+        ],
+        "tier": 1
+      },
+      "tree_based_ensembles": {
+        "covered": true,
+        "ecosystem_gaps": [],
+        "ecosystems": [
+          "general",
+          "python",
+          "r"
+        ],
+        "has_substantial_evidence": true,
+        "has_text_grounded_evidence": true,
+        "label": "Tree-based and ensemble models",
+        "required_ecosystems": [
+          "python",
+          "r"
+        ],
+        "source_count": 13,
+        "source_ids": [
+          "catboost_docs",
+          "gbdt_vs_dl_tabular",
+          "lightgbm_docs",
+          "r_catboost_docs",
+          "r_lightgbm_docs",
+          "r_randomforest_docs",
+          "r_ranger_docs",
+          "r_xgboost_docs",
+          "sklearn_ensemble_user_guide",
+          "sklearn_hist_gradient_boosting_docs",
+          "sklearn_random_forest_regressor_docs",
+          "sklearn_tree_user_guide",
+          "xgboost_docs"
+        ],
+        "substantial_source_ids": [
+          "r_catboost_docs",
+          "r_lightgbm_docs",
+          "r_randomforest_docs",
+          "r_ranger_docs",
+          "r_xgboost_docs",
+          "sklearn_ensemble_user_guide",
+          "sklearn_hist_gradient_boosting_docs",
+          "sklearn_random_forest_regressor_docs",
+          "sklearn_tree_user_guide",
+          "xgboost_docs"
+        ],
+        "text_grounded_source_ids": [
+          "catboost_docs",
+          "gbdt_vs_dl_tabular",
+          "lightgbm_docs",
+          "r_catboost_docs",
+          "r_lightgbm_docs",
+          "r_randomforest_docs",
+          "r_ranger_docs",
+          "r_xgboost_docs",
+          "sklearn_ensemble_user_guide",
+          "sklearn_hist_gradient_boosting_docs",
+          "sklearn_random_forest_regressor_docs",
+          "sklearn_tree_user_guide",
+          "xgboost_docs"
+        ],
+        "tier": 1
+      }
+    },
+    "family_count": 9,
+    "missing_families": [],
+    "missing_text_grounded_families": [],
+    "substantial_count": 9,
+    "text_grounded_count": 9
+  },
+  "tier2": {
+    "families": {
+      "aft_survival_models": {
+        "covered": true,
+        "ecosystem_gaps": [],
+        "ecosystems": [
+          "python",
+          "r"
+        ],
+        "has_substantial_evidence": true,
+        "has_text_grounded_evidence": true,
+        "label": "AFT survival models",
+        "required_ecosystems": [
+          "python",
+          "r"
+        ],
+        "source_count": 2,
+        "source_ids": [
+          "lifelines_docs",
+          "r_flexsurv_docs"
+        ],
+        "substantial_source_ids": [
+          "r_flexsurv_docs"
+        ],
+        "text_grounded_source_ids": [
+          "lifelines_docs",
+          "r_flexsurv_docs"
+        ],
+        "tier": 2
+      },
+      "competing_risks": {
+        "covered": true,
+        "ecosystem_gaps": [],
+        "ecosystems": [
+          "r"
+        ],
+        "has_substantial_evidence": false,
+        "has_text_grounded_evidence": true,
+        "label": "Competing risks",
+        "required_ecosystems": [
+          "r"
+        ],
+        "source_count": 1,
+        "source_ids": [
+          "r_cmprsk_docs"
+        ],
+        "substantial_source_ids": [],
+        "text_grounded_source_ids": [
+          "r_cmprsk_docs"
+        ],
+        "tier": 2
+      },
+      "difference_in_differences": {
+        "covered": true,
+        "ecosystem_gaps": [],
+        "ecosystems": [
+          "r"
+        ],
+        "has_substantial_evidence": true,
+        "has_text_grounded_evidence": true,
+        "label": "Difference-in-differences",
+        "required_ecosystems": [
+          "r"
+        ],
+        "source_count": 1,
+        "source_ids": [
+          "r_did_docs"
+        ],
+        "substantial_source_ids": [
+          "r_did_docs"
+        ],
+        "text_grounded_source_ids": [
+          "r_did_docs"
+        ],
+        "tier": 2
+      },
+      "doubly_robust_methods": {
+        "covered": true,
+        "ecosystem_gaps": [],
+        "ecosystems": [
+          "python_r"
+        ],
+        "has_substantial_evidence": false,
+        "has_text_grounded_evidence": true,
+        "label": "Doubly robust methods",
+        "required_ecosystems": [
+          "python_r"
+        ],
+        "source_count": 1,
+        "source_ids": [
+          "doubleml_docs"
+        ],
+        "substantial_source_ids": [],
+        "text_grounded_source_ids": [
+          "doubleml_docs"
+        ],
+        "tier": 2
+      },
+      "ft_transformer": {
+        "covered": true,
+        "ecosystem_gaps": [],
+        "ecosystems": [
+          "general"
+        ],
+        "has_substantial_evidence": true,
+        "has_text_grounded_evidence": true,
+        "label": "FT-Transformer",
+        "required_ecosystems": [
+          "general"
+        ],
+        "source_count": 2,
+        "source_ids": [
+          "ft_transformer",
+          "gbdt_vs_dl_tabular"
+        ],
+        "substantial_source_ids": [
+          "ft_transformer"
+        ],
+        "text_grounded_source_ids": [
+          "ft_transformer",
+          "gbdt_vs_dl_tabular"
+        ],
+        "tier": 2
+      },
+      "hierarchical_forecasting": {
+        "covered": true,
+        "ecosystem_gaps": [],
+        "ecosystems": [
+          "general",
+          "r"
+        ],
+        "has_substantial_evidence": true,
+        "has_text_grounded_evidence": true,
+        "label": "Hierarchical forecasting",
+        "required_ecosystems": [
+          "general",
+          "r"
+        ],
+        "source_count": 2,
+        "source_ids": [
+          "fpp3_open_textbook",
+          "r_fable_docs"
+        ],
+        "substantial_source_ids": [
+          "fpp3_open_textbook",
+          "r_fable_docs"
+        ],
+        "text_grounded_source_ids": [
+          "fpp3_open_textbook",
+          "r_fable_docs"
+        ],
+        "tier": 2
+      },
+      "instrumental_variables": {
+        "covered": true,
+        "ecosystem_gaps": [],
+        "ecosystems": [
+          "r"
+        ],
+        "has_substantial_evidence": true,
+        "has_text_grounded_evidence": true,
+        "label": "Instrumental variables",
+        "required_ecosystems": [
+          "r"
+        ],
+        "source_count": 1,
+        "source_ids": [
+          "r_ivreg_vignette"
+        ],
+        "substantial_source_ids": [
+          "r_ivreg_vignette"
+        ],
+        "text_grounded_source_ids": [
+          "r_ivreg_vignette"
+        ],
+        "tier": 2
+      },
+      "kernel_regression": {
+        "covered": true,
+        "ecosystem_gaps": [
+          "general"
+        ],
+        "ecosystems": [
+          "python"
+        ],
+        "has_substantial_evidence": true,
+        "has_text_grounded_evidence": true,
+        "label": "Kernel regression / kernel methods",
+        "required_ecosystems": [
+          "general",
+          "python"
+        ],
+        "source_count": 2,
+        "source_ids": [
+          "sklearn_gaussian_process",
+          "sklearn_kde"
+        ],
+        "substantial_source_ids": [
+          "sklearn_gaussian_process",
+          "sklearn_kde"
+        ],
+        "text_grounded_source_ids": [
+          "sklearn_gaussian_process",
+          "sklearn_kde"
+        ],
+        "tier": 2
+      },
+      "knn": {
+        "covered": true,
+        "ecosystem_gaps": [],
+        "ecosystems": [
+          "python"
+        ],
+        "has_substantial_evidence": true,
+        "has_text_grounded_evidence": true,
+        "label": "kNN",
+        "required_ecosystems": [
+          "python"
+        ],
+        "source_count": 1,
+        "source_ids": [
+          "sklearn_neighbors_user_guide"
+        ],
+        "substantial_source_ids": [
+          "sklearn_neighbors_user_guide"
+        ],
+        "text_grounded_source_ids": [
+          "sklearn_neighbors_user_guide"
+        ],
+        "tier": 2
+      },
+      "lda_qda": {
+        "covered": true,
+        "ecosystem_gaps": [],
+        "ecosystems": [
+          "python"
+        ],
+        "has_substantial_evidence": true,
+        "has_text_grounded_evidence": true,
+        "label": "LDA / QDA",
+        "required_ecosystems": [
+          "python"
+        ],
+        "source_count": 1,
+        "source_ids": [
+          "sklearn_lda_qda_user_guide"
+        ],
+        "substantial_source_ids": [
+          "sklearn_lda_qda_user_guide"
+        ],
+        "text_grounded_source_ids": [
+          "sklearn_lda_qda_user_guide"
+        ],
+        "tier": 2
+      },
+      "loess": {
+        "covered": true,
+        "ecosystem_gaps": [],
+        "ecosystems": [
+          "r"
+        ],
+        "has_substantial_evidence": true,
+        "has_text_grounded_evidence": true,
+        "label": "LOESS",
+        "required_ecosystems": [
+          "r"
+        ],
+        "source_count": 1,
+        "source_ids": [
+          "r_stats_loess_docs"
+        ],
+        "substantial_source_ids": [
+          "r_stats_loess_docs"
+        ],
+        "text_grounded_source_ids": [
+          "r_stats_loess_docs"
+        ],
+        "tier": 2
+      },
+      "mars": {
+        "covered": true,
+        "ecosystem_gaps": [],
+        "ecosystems": [
+          "r"
+        ],
+        "has_substantial_evidence": true,
+        "has_text_grounded_evidence": true,
+        "label": "MARS",
+        "required_ecosystems": [
+          "r"
+        ],
+        "source_count": 1,
+        "source_ids": [
+          "r_earth_docs"
+        ],
+        "substantial_source_ids": [
+          "r_earth_docs"
+        ],
+        "text_grounded_source_ids": [
+          "r_earth_docs"
+        ],
+        "tier": 2
+      },
+      "matching": {
+        "covered": true,
+        "ecosystem_gaps": [],
+        "ecosystems": [
+          "r"
+        ],
+        "has_substantial_evidence": true,
+        "has_text_grounded_evidence": true,
+        "label": "Matching",
+        "required_ecosystems": [
+          "r"
+        ],
+        "source_count": 1,
+        "source_ids": [
+          "r_matchit_docs"
+        ],
+        "substantial_source_ids": [
+          "r_matchit_docs"
+        ],
+        "text_grounded_source_ids": [
+          "r_matchit_docs"
+        ],
+        "tier": 2
+      },
+      "mixed_effects_models": {
+        "covered": true,
+        "ecosystem_gaps": [],
+        "ecosystems": [
+          "python",
+          "r"
+        ],
+        "has_substantial_evidence": true,
+        "has_text_grounded_evidence": true,
+        "label": "Mixed effects models",
+        "required_ecosystems": [
+          "python",
+          "r"
+        ],
+        "source_count": 4,
+        "source_ids": [
+          "bambi_docs",
+          "brms_docs",
+          "r_lme4_docs",
+          "statsmodels_mixedlm_docs"
+        ],
+        "substantial_source_ids": [
+          "brms_docs",
+          "r_lme4_docs",
+          "statsmodels_mixedlm_docs"
+        ],
+        "text_grounded_source_ids": [
+          "brms_docs",
+          "r_lme4_docs",
+          "statsmodels_mixedlm_docs"
+        ],
+        "tier": 2
+      },
+      "naive_bayes": {
+        "covered": true,
+        "ecosystem_gaps": [],
+        "ecosystems": [
+          "python"
+        ],
+        "has_substantial_evidence": true,
+        "has_text_grounded_evidence": true,
+        "label": "Naive Bayes",
+        "required_ecosystems": [
+          "python"
+        ],
+        "source_count": 1,
+        "source_ids": [
+          "sklearn_naive_bayes_user_guide"
+        ],
+        "substantial_source_ids": [
+          "sklearn_naive_bayes_user_guide"
+        ],
+        "text_grounded_source_ids": [
+          "sklearn_naive_bayes_user_guide"
+        ],
+        "tier": 2
+      },
+      "panel_fixed_effects": {
+        "covered": true,
+        "ecosystem_gaps": [],
+        "ecosystems": [
+          "r"
+        ],
+        "has_substantial_evidence": true,
+        "has_text_grounded_evidence": true,
+        "label": "Panel fixed effects",
+        "required_ecosystems": [
+          "r"
+        ],
+        "source_count": 2,
+        "source_ids": [
+          "r_fixest_docs",
+          "r_plm_vignette"
+        ],
+        "substantial_source_ids": [
+          "r_fixest_docs",
+          "r_plm_vignette"
+        ],
+        "text_grounded_source_ids": [
+          "r_fixest_docs",
+          "r_plm_vignette"
+        ],
+        "tier": 2
+      },
+      "prophet": {
+        "covered": true,
+        "ecosystem_gaps": [],
+        "ecosystems": [
+          "python_r"
+        ],
+        "has_substantial_evidence": true,
+        "has_text_grounded_evidence": true,
+        "label": "Prophet",
+        "required_ecosystems": [
+          "python_r"
+        ],
+        "source_count": 1,
+        "source_ids": [
+          "prophet_docs"
+        ],
+        "substantial_source_ids": [
+          "prophet_docs"
+        ],
+        "text_grounded_source_ids": [
+          "prophet_docs"
+        ],
+        "tier": 2
+      },
+      "quantile_regression": {
+        "covered": true,
+        "ecosystem_gaps": [],
+        "ecosystems": [
+          "general",
+          "python"
+        ],
+        "has_substantial_evidence": true,
+        "has_text_grounded_evidence": true,
+        "label": "Quantile regression",
+        "required_ecosystems": [
+          "python"
+        ],
+        "source_count": 2,
+        "source_ids": [
+          "cqr",
+          "statsmodels_quantreg_docs"
+        ],
+        "substantial_source_ids": [
+          "statsmodels_quantreg_docs"
+        ],
+        "text_grounded_source_ids": [
+          "cqr",
+          "statsmodels_quantreg_docs"
+        ],
+        "tier": 2
+      },
+      "regression_discontinuity": {
+        "covered": true,
+        "ecosystem_gaps": [],
+        "ecosystems": [
+          "r"
+        ],
+        "has_substantial_evidence": true,
+        "has_text_grounded_evidence": true,
+        "label": "Regression discontinuity",
+        "required_ecosystems": [
+          "r"
+        ],
+        "source_count": 1,
+        "source_ids": [
+          "r_rdrobust_docs"
+        ],
+        "substantial_source_ids": [
+          "r_rdrobust_docs"
+        ],
+        "text_grounded_source_ids": [
+          "r_rdrobust_docs"
+        ],
+        "tier": 2
+      },
+      "robust_regression": {
+        "covered": true,
+        "ecosystem_gaps": [],
+        "ecosystems": [
+          "python",
+          "r"
+        ],
+        "has_substantial_evidence": true,
+        "has_text_grounded_evidence": true,
+        "label": "Robust regression",
+        "required_ecosystems": [
+          "python",
+          "r"
+        ],
+        "source_count": 5,
+        "source_ids": [
+          "r_lmtest_docs",
+          "r_sandwich_docs",
+          "statsmodels_regression_diagnostics",
+          "statsmodels_rlm",
+          "statsmodels_robust_covariance_docs"
+        ],
+        "substantial_source_ids": [
+          "r_lmtest_docs",
+          "statsmodels_regression_diagnostics",
+          "statsmodels_robust_covariance_docs"
+        ],
+        "text_grounded_source_ids": [
+          "r_lmtest_docs",
+          "r_sandwich_docs",
+          "statsmodels_regression_diagnostics",
+          "statsmodels_rlm",
+          "statsmodels_robust_covariance_docs"
+        ],
+        "tier": 2
+      },
+      "saint": {
+        "covered": true,
+        "ecosystem_gaps": [],
+        "ecosystems": [
+          "general"
+        ],
+        "has_substantial_evidence": false,
+        "has_text_grounded_evidence": false,
+        "label": "SAINT",
+        "required_ecosystems": [
+          "general"
+        ],
+        "source_count": 1,
+        "source_ids": [
+          "saint"
+        ],
+        "substantial_source_ids": [],
+        "text_grounded_source_ids": [],
+        "tier": 2
+      },
+      "splines": {
+        "covered": true,
+        "ecosystem_gaps": [],
+        "ecosystems": [
+          "python",
+          "r"
+        ],
+        "has_substantial_evidence": true,
+        "has_text_grounded_evidence": true,
+        "label": "Splines",
+        "required_ecosystems": [
+          "python",
+          "r"
+        ],
+        "source_count": 4,
+        "source_ids": [
+          "r_earth_docs",
+          "r_mgcv_docs",
+          "r_mgcv_vignettes",
+          "sklearn_spline_transformer_docs"
+        ],
+        "substantial_source_ids": [
+          "r_earth_docs",
+          "r_mgcv_docs",
+          "r_mgcv_vignettes",
+          "sklearn_spline_transformer_docs"
+        ],
+        "text_grounded_source_ids": [
+          "r_earth_docs",
+          "r_mgcv_docs",
+          "r_mgcv_vignettes",
+          "sklearn_spline_transformer_docs"
+        ],
+        "tier": 2
+      },
+      "state_space_models": {
+        "covered": true,
+        "ecosystem_gaps": [],
+        "ecosystems": [
+          "python"
+        ],
+        "has_substantial_evidence": true,
+        "has_text_grounded_evidence": true,
+        "label": "State-space models",
+        "required_ecosystems": [
+          "python"
+        ],
+        "source_count": 1,
+        "source_ids": [
+          "statsmodels_statespace_docs"
+        ],
+        "substantial_source_ids": [
+          "statsmodels_statespace_docs"
+        ],
+        "text_grounded_source_ids": [
+          "statsmodels_statespace_docs"
+        ],
+        "tier": 2
+      },
+      "svm_svr": {
+        "covered": true,
+        "ecosystem_gaps": [],
+        "ecosystems": [
+          "python"
+        ],
+        "has_substantial_evidence": true,
+        "has_text_grounded_evidence": true,
+        "label": "SVM / SVR",
+        "required_ecosystems": [
+          "python"
+        ],
+        "source_count": 1,
+        "source_ids": [
+          "sklearn_svm_user_guide"
+        ],
+        "substantial_source_ids": [
+          "sklearn_svm_user_guide"
+        ],
+        "text_grounded_source_ids": [
+          "sklearn_svm_user_guide"
+        ],
+        "tier": 2
+      },
+      "tabnet": {
+        "covered": true,
+        "ecosystem_gaps": [],
+        "ecosystems": [
+          "general"
+        ],
+        "has_substantial_evidence": false,
+        "has_text_grounded_evidence": true,
+        "label": "TabNet",
+        "required_ecosystems": [
+          "general"
+        ],
+        "source_count": 2,
+        "source_ids": [
+          "gbdt_vs_dl_tabular",
+          "tabnet"
+        ],
+        "substantial_source_ids": [],
+        "text_grounded_source_ids": [
+          "gbdt_vs_dl_tabular"
+        ],
+        "tier": 2
+      },
+      "tabpfn": {
+        "covered": true,
+        "ecosystem_gaps": [],
+        "ecosystems": [
+          "general"
+        ],
+        "has_substantial_evidence": false,
+        "has_text_grounded_evidence": false,
+        "label": "TabPFN",
+        "required_ecosystems": [
+          "general"
+        ],
+        "source_count": 1,
+        "source_ids": [
+          "tabpfn"
+        ],
+        "substantial_source_ids": [],
+        "text_grounded_source_ids": [],
+        "tier": 2
+      },
+      "weighting": {
+        "covered": true,
+        "ecosystem_gaps": [],
+        "ecosystems": [
+          "r"
+        ],
+        "has_substantial_evidence": true,
+        "has_text_grounded_evidence": true,
+        "label": "Weighting",
+        "required_ecosystems": [
+          "r"
+        ],
+        "source_count": 1,
+        "source_ids": [
+          "r_weightit_docs"
+        ],
+        "substantial_source_ids": [
+          "r_weightit_docs"
+        ],
+        "text_grounded_source_ids": [
+          "r_weightit_docs"
+        ],
+        "tier": 2
+      }
+    },
+    "family_count": 27,
+    "missing_families": [],
+    "registered_count": 27,
+    "text_grounded_count": 25
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "allow_external_llm": false,
+  "allow_source_discovery": false,
+  "clarification_items": [],
+  "clarification_questions": [],
+  "dataset_path": "/Users/nacho/Documents/Career/Master/TFM3/data/real/california_housing.csv",
+  "event_column": null,
+  "group_column": null,
+  "id_columns": [],
+  "leakage_suspect_columns": [],
+  "missing_information": [],
+  "objective": [
+    "prediction"
+  ],
+  "preferred_ecosystem": "python",
+  "problem_type": "regression",
+  "required_diagnostics": [
+    "baseline_metrics",
+    "cross_validation",
+    "leakage_scan",
+    "residual_diagnostics",
+    "train_test_split"
+  ],
+  "required_outputs": [
+    "diagnostics",
+    "evidence",
+    "summary",
+    "validator_report",
+    "workflow_spec"
+  ],
+  "target": "med_house_value_100k",
+  "target_coverage": 0.9,
+  "time_column": null,
+  "treatment_column": null,
+  "user_request": "Give me a conservative statistical workflow for this dataset. Avoid overclaiming and focus on a defensible model recommendation.",
+  "workflow_id": "wf_1d65f96f4306",
+  "workflow_ready": true
+}

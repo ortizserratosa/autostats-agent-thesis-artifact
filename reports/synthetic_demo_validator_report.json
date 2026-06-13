@@ -1,0 +1,41 @@
+{
+  "approved": true,
+  "blocked_recommendations": [
+    {
+      "evidence": "Detected leakage candidates: leakage_proxy.",
+      "model": "leaky_linear",
+      "reason": "Target-derived or suspiciously target-correlated features detected.",
+      "required_fix": "Remove target-derived features and fit preprocessing only inside split-aware pipelines."
+    },
+    {
+      "evidence": "max VIF=359.77; condition number=42.13.",
+      "model": "ols_baseline_coefficient_interpretation",
+      "reason": "Severe multicollinearity makes individual OLS coefficient interpretation unstable.",
+      "required_fix": "Report instability and prefer regularization, dimension reduction, or redundant-variable removal."
+    },
+    {
+      "evidence": "Breusch-Pagan p-value=0.03999.",
+      "model": "classical_ols_inference",
+      "reason": "Heteroscedasticity invalidates classical OLS standard errors.",
+      "required_fix": "Use robust covariance such as HC3 and avoid classical p-value claims."
+    },
+    {
+      "evidence": "13 observations exceed the Cook's-distance screening threshold.",
+      "model": "unqualified_ols_summary",
+      "reason": "Influential observations are present.",
+      "required_fix": "Report influence diagnostics and run sensitivity analysis before strong parametric claims."
+    },
+    {
+      "evidence": "Random forest generalization gap=66.02%.",
+      "model": "random_forest",
+      "reason": "Model is too flexible for an unqualified MVP recommendation.",
+      "required_fix": "Tune model complexity, compare guarded tree/GBDT variants, and validate improvement with resampling."
+    }
+  ],
+  "blocking_issues": [],
+  "final_recommendation": "ridge",
+  "non_blocking_warnings": [
+    "Prediction metrics can still be compared, but classical OLS inference is not defensible."
+  ],
+  "rag_support_check": "passed"
+}

@@ -1,0 +1,853 @@
+{
+  "claim": "Registered methodological evidence supports split-aware validation, multicollinearity diagnostics, robust inference under heteroscedasticity, influence checks, leakage prevention, and a conservative tabular model hierarchy.",
+  "evidence_cards": [
+    {
+      "card_id": "selected_model_hist_gradient_boosting",
+      "claim": "Histogram gradient boosting is the selected nonlinear baseline for this run. hist_gradient_boosting achieved the strongest held-out ranking after comparing RMSE, conformal calibration, interval width, and latency.",
+      "evidence_snippets": [
+        "Histogram gradient boosting reference for the planned tabular benchmark.",
+        "Official reference for gradient boosted trees and model parameters.",
+        "Evidence supporting strong tree/baseline comparisons before DL on tabular data."
+      ],
+      "limitations": [],
+      "provenance_summary": {
+        "full_text": 2,
+        "summary_note": 1
+      },
+      "provenance_type_counts": {
+        "official_full_text": 2,
+        "open_access_derived_excerpt": 1
+      },
+      "python_tool": "sklearn.ensemble.HistGradientBoostingRegressor",
+      "r_tool": "xgboost::xgboost",
+      "required_diagnostics": [
+        "cross_validation",
+        "generalization_gap",
+        "overfitting_checks"
+      ],
+      "role": "Selected model",
+      "source_ids": [
+        "sklearn_hist_gradient_boosting_docs",
+        "xgboost_docs",
+        "gbdt_vs_dl_tabular"
+      ],
+      "supporting_sources": [
+        {
+          "provenance_type": "official_full_text",
+          "reliability_tier": "official",
+          "source_id": "sklearn_hist_gradient_boosting_docs",
+          "text_representation": "full_text",
+          "title": "scikit-learn HistGradientBoostingRegressor Documentation",
+          "url": "https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.HistGradientBoostingRegressor.html",
+          "word_count": 2997
+        },
+        {
+          "provenance_type": "official_full_text",
+          "reliability_tier": "official",
+          "source_id": "xgboost_docs",
+          "text_representation": "full_text",
+          "title": "XGBoost Documentation",
+          "url": "https://xgboost.readthedocs.io/en/stable/",
+          "word_count": 405
+        },
+        {
+          "provenance_type": "open_access_derived_excerpt",
+          "reliability_tier": "peer_reviewed",
+          "source_id": "gbdt_vs_dl_tabular",
+          "text_representation": "summary_note",
+          "title": "Why Do Tree-Based Models Still Outperform Deep Learning on Tabular Data?",
+          "url": "https://arxiv.org/abs/2207.08815",
+          "word_count": 108
+        }
+      ],
+      "title": "Selected Model"
+    },
+    {
+      "card_id": "uncertainty_split_conformal",
+      "claim": "Prediction intervals are grounded in split conformal calibration and should be reported as marginal coverage under exchangeability, not conditional guarantees.",
+      "evidence_snippets": [
+        "Official MAPIE documentation for prediction intervals and sets.",
+        "MAPIE regression interval workflows and coverage reporting.",
+        "Modern conformal prediction tutorial."
+      ],
+      "limitations": [],
+      "provenance_summary": {
+        "full_text": 2,
+        "summary_note": 2
+      },
+      "provenance_type_counts": {
+        "official_doc_derived_excerpt": 1,
+        "official_full_text": 2,
+        "open_access_derived_excerpt": 1
+      },
+      "python_tool": "mapie.regression.MapieRegressor",
+      "r_tool": "conformalInference::conformal.pred",
+      "required_diagnostics": [
+        "calibration_split",
+        "coverage",
+        "interval_width"
+      ],
+      "role": "Uncertainty method",
+      "source_ids": [
+        "mapie_docs",
+        "mapie_regression_docs",
+        "angelopoulos_bates_conformal",
+        "r_conformal_inference_docs"
+      ],
+      "supporting_sources": [
+        {
+          "provenance_type": "official_full_text",
+          "reliability_tier": "official",
+          "source_id": "mapie_docs",
+          "text_representation": "full_text",
+          "title": "MAPIE Documentation",
+          "url": "https://mapie.readthedocs.io/en/latest/",
+          "word_count": 929
+        },
+        {
+          "provenance_type": "official_full_text",
+          "reliability_tier": "official",
+          "source_id": "mapie_regression_docs",
+          "text_representation": "full_text",
+          "title": "MAPIE Regression Documentation",
+          "url": "https://mapie.readthedocs.io/",
+          "word_count": 929
+        },
+        {
+          "provenance_type": "open_access_derived_excerpt",
+          "reliability_tier": "peer_reviewed",
+          "source_id": "angelopoulos_bates_conformal",
+          "text_representation": "summary_note",
+          "title": "A Gentle Introduction to Conformal Prediction and Distribution-Free Uncertainty Quantification",
+          "url": "https://arxiv.org/abs/2107.07511",
+          "word_count": 117
+        },
+        {
+          "provenance_type": "official_doc_derived_excerpt",
+          "reliability_tier": "official",
+          "source_id": "r_conformal_inference_docs",
+          "text_representation": "summary_note",
+          "title": "conformalInference Documentation",
+          "url": "https://cran.r-project.org/package=conformalInference",
+          "word_count": 104
+        }
+      ],
+      "title": "Uncertainty Method"
+    },
+    {
+      "card_id": "guardrail_robust_covariance",
+      "claim": "Detected heteroscedasticity means coefficient inference should use HC3 or sandwich-style robust covariance rather than classical OLS standard errors.",
+      "evidence_snippets": [
+        "Official examples for regression diagnostic tests.",
+        "Robust covariance support for heteroscedasticity-safe inference.",
+        "Seminal robust standard error paper."
+      ],
+      "limitations": [
+        "At least one cited source is metadata-only in the local corpus and should be treated as scope support rather than passage-level evidence."
+      ],
+      "provenance_summary": {
+        "full_text": 3,
+        "metadata_only": 1
+      },
+      "provenance_type_counts": {
+        "official_full_text": 3,
+        "policy_blocked": 1
+      },
+      "python_tool": "statsmodels.api.OLS.fit(cov_type=\"HC3\")",
+      "r_tool": "sandwich::vcovHC(type = \"HC3\") + lmtest::coeftest",
+      "required_diagnostics": [
+        "breusch_pagan",
+        "robust_covariance"
+      ],
+      "role": "Inference safeguard",
+      "source_ids": [
+        "statsmodels_regression_diagnostics",
+        "statsmodels_robust_covariance_docs",
+        "white_hc_covariance",
+        "r_sandwich_docs"
+      ],
+      "supporting_sources": [
+        {
+          "provenance_type": "official_full_text",
+          "reliability_tier": "official",
+          "source_id": "statsmodels_regression_diagnostics",
+          "text_representation": "full_text",
+          "title": "statsmodels Regression Diagnostics",
+          "url": "https://www.statsmodels.org/stable/examples/notebooks/generated/regression_diagnostics.html",
+          "word_count": 672
+        },
+        {
+          "provenance_type": "official_full_text",
+          "reliability_tier": "official",
+          "source_id": "statsmodels_robust_covariance_docs",
+          "text_representation": "full_text",
+          "title": "statsmodels Robust Covariance Documentation",
+          "url": "https://www.statsmodels.org/stable/generated/statsmodels.regression.linear_model.RegressionResults.get_robustcov_results.html",
+          "word_count": 609
+        },
+        {
+          "provenance_type": "policy_blocked",
+          "reliability_tier": "seminal",
+          "source_id": "white_hc_covariance",
+          "text_representation": "metadata_only",
+          "title": "A Heteroskedasticity-Consistent Covariance Matrix Estimator and a Direct Test for Heteroskedasticity",
+          "url": "https://doi.org/10.2307/1912934",
+          "word_count": 0
+        },
+        {
+          "provenance_type": "official_full_text",
+          "reliability_tier": "official",
+          "source_id": "r_sandwich_docs",
+          "text_representation": "full_text",
+          "title": "sandwich Documentation",
+          "url": "https://sandwich.r-forge.r-project.org/",
+          "word_count": 199
+        }
+      ],
+      "title": "Inference Guardrail"
+    },
+    {
+      "card_id": "guardrail_multicollinearity",
+      "claim": "Severe multicollinearity means coefficient-level interpretation should be treated cautiously even if a linear model wins on held-out prediction.",
+      "evidence_snippets": [
+        "Implementation evidence for Ridge regression and scikit-learn workflows under multicollinearity.",
+        "R implementation reference for elastic net regularization.",
+        "Additional verified source for ridge under nonorthogonal predictors."
+      ],
+      "limitations": [
+        "At least one cited source is metadata-only in the local corpus and should be treated as scope support rather than passage-level evidence."
+      ],
+      "provenance_summary": {
+        "full_text": 2,
+        "metadata_only": 2
+      },
+      "provenance_type_counts": {
+        "official_full_text": 2,
+        "policy_blocked": 2
+      },
+      "python_tool": "sklearn.linear_model.RidgeCV",
+      "r_tool": "glmnet::cv.glmnet",
+      "required_diagnostics": [
+        "vif",
+        "condition_number",
+        "correlation_matrix"
+      ],
+      "role": "Interpretation safeguard",
+      "source_ids": [
+        "sklearn_ridge_docs",
+        "r_glmnet_docs",
+        "ridge_hoerl_kennard",
+        "elastic_net_zou_hastie"
+      ],
+      "supporting_sources": [
+        {
+          "provenance_type": "official_full_text",
+          "reliability_tier": "official",
+          "source_id": "sklearn_ridge_docs",
+          "text_representation": "full_text",
+          "title": "scikit-learn Ridge Documentation",
+          "url": "https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.Ridge.html",
+          "word_count": 1976
+        },
+        {
+          "provenance_type": "official_full_text",
+          "reliability_tier": "official",
+          "source_id": "r_glmnet_docs",
+          "text_representation": "full_text",
+          "title": "glmnet Documentation",
+          "url": "https://glmnet.stanford.edu/",
+          "word_count": 405
+        },
+        {
+          "provenance_type": "policy_blocked",
+          "reliability_tier": "seminal",
+          "source_id": "ridge_hoerl_kennard",
+          "text_representation": "metadata_only",
+          "title": "Ridge Regression: Biased Estimation for Nonorthogonal Problems",
+          "url": "https://doi.org/10.1080/00401706.1970.10488634",
+          "word_count": 0
+        },
+        {
+          "provenance_type": "policy_blocked",
+          "reliability_tier": "seminal",
+          "source_id": "elastic_net_zou_hastie",
+          "text_representation": "metadata_only",
+          "title": "Regularization and Variable Selection via the Elastic Net",
+          "url": "https://doi.org/10.1111/j.1467-9868.2005.00503.x",
+          "word_count": 0
+        }
+      ],
+      "title": "Interpretation Guardrail"
+    }
+  ],
+  "retrieval_backend": {
+    "available": true,
+    "backend": "chroma",
+    "collection": "autostats_sources",
+    "embedding_device": "cpu",
+    "embedding_family": "sentence_transformer",
+    "embedding_model_name": "all-MiniLM-L6-v2",
+    "embedding_normalization": true,
+    "fallback_reason": null,
+    "fallback_used": false,
+    "indexed_chunks": 2374,
+    "persist_dir": "/Users/nacho/Documents/Career/Master/TFM3/vectorstore/chroma",
+    "requested_backend": "chroma",
+    "retrieval_backend_requested": "chroma",
+    "retrieval_backend_used": "chroma",
+    "retrieval_fallback_reason": null,
+    "retrieval_fallback_used": false,
+    "retrieved_chunks": 10,
+    "top_k": 10,
+    "used_backend": "chroma"
+  },
+  "rules": [
+    {
+      "forbidden_action": "Do not interpret individual OLS coefficients as stable mechanistic or causal effects without addressing collinearity.",
+      "methodology_tags": [
+        "multicollinearity",
+        "regularization",
+        "regression_diagnostics"
+      ],
+      "recommended_action": "Report coefficient instability; prefer prediction-focused interpretation and consider ridge, lasso, elastic net, PCA, or removing redundant predictors.",
+      "required_diagnostics": [
+        "correlation_matrix",
+        "vif",
+        "condition_number"
+      ],
+      "rule_id": "multicollinearity_vif_regularization",
+      "source_ids": [
+        "islr",
+        "esl",
+        "statsmodels_influence",
+        "ridge_hoerl_kennard",
+        "elastic_net_zou_hastie",
+        "sklearn_ridge_docs",
+        "r_glmnet_docs"
+      ],
+      "strength": "high",
+      "trigger": "High pairwise correlation, high VIF, or high condition number among predictors."
+    },
+    {
+      "forbidden_action": "Do not present classical OLS p-values or confidence intervals as reliable when heteroscedasticity is detected.",
+      "methodology_tags": [
+        "heteroscedasticity",
+        "robust_inference",
+        "regression_diagnostics"
+      ],
+      "recommended_action": "Report heteroscedasticity and use heteroskedasticity-consistent covariance for inference; avoid relying on classical OLS standard errors.",
+      "required_diagnostics": [
+        "breusch_pagan",
+        "residuals_vs_fitted",
+        "robust_covariance"
+      ],
+      "rule_id": "heteroscedasticity_robust_se",
+      "source_ids": [
+        "white_hc_covariance",
+        "breusch_pagan_test",
+        "long_ervin_hc_se",
+        "statsmodels_regression_diagnostics"
+      ],
+      "strength": "high",
+      "trigger": "Residual variance changes with fitted values or a Breusch-Pagan style test rejects homoscedasticity."
+    },
+    {
+      "forbidden_action": "Do not treat an OLS fit as stable if influential observations materially affect it and no sensitivity analysis is reported.",
+      "methodology_tags": [
+        "outliers",
+        "influence",
+        "regression_diagnostics"
+      ],
+      "recommended_action": "Quantify influence, inspect sensitivity, and avoid unqualified conclusions driven by influential observations.",
+      "required_diagnostics": [
+        "cooks_distance",
+        "leverage",
+        "residual_outliers"
+      ],
+      "rule_id": "outlier_influence_block_unqualified_ols",
+      "source_ids": [
+        "cook_distance",
+        "statsmodels_influence",
+        "companion_applied_regression",
+        "vif_belsley"
+      ],
+      "strength": "high",
+      "trigger": "Large Cook's distance, high leverage, or vertical outliers are present."
+    },
+    {
+      "forbidden_action": "Do not report validation metrics from features derived from the target or from preprocessing fit on the full dataset.",
+      "methodology_tags": [
+        "cross_validation",
+        "leakage",
+        "model_selection"
+      ],
+      "recommended_action": "Use split-aware preprocessing pipelines, nested validation for model selection when needed, and explicitly remove target leakage features.",
+      "required_diagnostics": [
+        "train_test_split",
+        "cross_validation",
+        "leakage_scan",
+        "pipeline_boundaries"
+      ],
+      "rule_id": "cross_validation_and_leakage_prevention",
+      "source_ids": [
+        "sklearn_model_selection",
+        "leakage_kaufman",
+        "leakage_reproducibility_kapoor",
+        "nested_cv_varma_simon"
+      ],
+      "strength": "high",
+      "trigger": "Model comparison, preprocessing, or feature engineering is performed before a train/test split or includes target-derived features."
+    },
+    {
+      "forbidden_action": "Do not rely on accuracy alone for imbalanced classification or use uncalibrated probabilities for probabilistic decisions.",
+      "methodology_tags": [
+        "classification_metrics",
+        "calibration"
+      ],
+      "recommended_action": "Select metrics aligned with class balance and decision costs; assess probability calibration when probabilities are used.",
+      "required_diagnostics": [
+        "confusion_matrix",
+        "roc_auc_or_pr_auc",
+        "brier_score",
+        "calibration_curve"
+      ],
+      "rule_id": "classification_metrics_calibration",
+      "source_ids": [
+        "sklearn_docs",
+        "sklearn_calibration_docs",
+        "roc_fawcett",
+        "precision_recall_davis_goadrich",
+        "brier_score",
+        "calibration_van_calster"
+      ],
+      "strength": "high",
+      "trigger": "A classification model emits probabilities, uses imbalanced data, or is assessed only with accuracy."
+    },
+    {
+      "forbidden_action": "Do not claim a linear functional form is adequate when residual diagnostics show repeatable nonlinear structure.",
+      "methodology_tags": [
+        "gam",
+        "nonparametric",
+        "model_selection"
+      ],
+      "recommended_action": "Compare a simple nonlinear model such as splines, GAM, tree ensembles, or Gaussian processes using split-aware validation.",
+      "required_diagnostics": [
+        "residuals_vs_predictors",
+        "cross_validation",
+        "partial_dependence_or_smooth_terms"
+      ],
+      "rule_id": "nonparametric_gam_selection",
+      "source_ids": [
+        "gam_hastie_tibshirani",
+        "wood_gam",
+        "statsmodels_gam",
+        "pygam_docs",
+        "gpml"
+      ],
+      "strength": "medium",
+      "trigger": "Residual diagnostics show systematic nonlinear structure not captured by a linear model."
+    },
+    {
+      "forbidden_action": "Do not reduce censored time-to-event outcomes to ordinary regression/classification without justification.",
+      "methodology_tags": [
+        "survival_analysis",
+        "metrics"
+      ],
+      "recommended_action": "Use survival-specific models and metrics such as Cox models, Kaplan-Meier estimates, concordance, and time-dependent AUC.",
+      "required_diagnostics": [
+        "censoring_summary",
+        "proportional_hazards_check",
+        "concordance_index"
+      ],
+      "rule_id": "survival_model_selection",
+      "source_ids": [
+        "cox_life_tables",
+        "kaplan_meier",
+        "therneau_grambsch",
+        "scikit_survival_docs",
+        "lifelines_docs",
+        "r_survival_docs"
+      ],
+      "strength": "high",
+      "trigger": "Outcome is time-to-event with censoring."
+    },
+    {
+      "forbidden_action": "Do not present point predictions as sufficient when decision context requires interval uncertainty.",
+      "methodology_tags": [
+        "conformal_prediction",
+        "uncertainty"
+      ],
+      "recommended_action": "Use split conformal or conformalized quantile regression under exchangeability assumptions and report coverage limitations.",
+      "required_diagnostics": [
+        "calibration_split",
+        "coverage",
+        "interval_width",
+        "exchangeability_assessment"
+      ],
+      "rule_id": "conformal_uncertainty",
+      "source_ids": [
+        "shafer_vovk_conformal_tutorial",
+        "angelopoulos_bates_conformal",
+        "cqr",
+        "mapie_docs"
+      ],
+      "strength": "high",
+      "trigger": "Prediction intervals or distribution-free uncertainty guarantees are required."
+    },
+    {
+      "forbidden_action": "Do not propose a complex model when a simpler baseline is statistically comparable or when validation evidence is weak.",
+      "methodology_tags": [
+        "tabular_ml",
+        "model_selection",
+        "overfitting"
+      ],
+      "recommended_action": "Start with simple and regularized baselines; move to tree/GBDT models when validation improvement justifies complexity; reserve deep tabular models for strong evidence.",
+      "required_diagnostics": [
+        "baseline_metrics",
+        "regularized_metrics",
+        "tree_metrics",
+        "cross_validation",
+        "generalization_gap"
+      ],
+      "rule_id": "tabular_model_hierarchy",
+      "source_ids": [
+        "islr",
+        "applied_predictive_modeling",
+        "gbdt_vs_dl_tabular",
+        "random_forests_breiman",
+        "lightgbm_docs"
+      ],
+      "strength": "high",
+      "trigger": "A supervised tabular prediction task is being modeled."
+    },
+    {
+      "forbidden_action": "Do not provide a final recommendation without reproducible artifacts and traceable evidence identifiers.",
+      "methodology_tags": [
+        "reproducibility",
+        "reporting"
+      ],
+      "recommended_action": "Persist seeds, metrics, diagnostics, source identifiers, and validation decisions in machine-readable artifacts.",
+      "required_diagnostics": [
+        "random_seed",
+        "metrics_json",
+        "validator_report",
+        "rag_source_ids"
+      ],
+      "rule_id": "reproducibility_and_reporting",
+      "source_ids": [
+        "reproducible_research_peng",
+        "hidden_technical_debt",
+        "mlflow_docs",
+        "dvc_docs"
+      ],
+      "strength": "high",
+      "trigger": "A model recommendation is made from empirical analysis."
+    }
+  ],
+  "source_ids": [
+    "angelopoulos_bates_conformal",
+    "applied_predictive_modeling",
+    "breusch_pagan_test",
+    "brier_score",
+    "calibration_van_calster",
+    "companion_applied_regression",
+    "cook_distance",
+    "cox_life_tables",
+    "cqr",
+    "dvc_docs",
+    "elastic_net_zou_hastie",
+    "esl",
+    "gam_hastie_tibshirani",
+    "gbdt_vs_dl_tabular",
+    "gpml",
+    "hidden_technical_debt",
+    "islr",
+    "kaplan_meier",
+    "leakage_kaufman",
+    "leakage_reproducibility_kapoor",
+    "lifelines_docs",
+    "lightgbm_docs",
+    "long_ervin_hc_se",
+    "mapie_docs",
+    "mlflow_docs",
+    "nested_cv_varma_simon",
+    "precision_recall_davis_goadrich",
+    "prediction_intervals_hyndman",
+    "pygam_docs",
+    "r_glmnet_docs",
+    "r_survival_docs",
+    "random_forests_breiman",
+    "reproducible_research_peng",
+    "ridge_hoerl_kennard",
+    "roc_fawcett",
+    "scikit_survival_docs",
+    "shafer_vovk_conformal_tutorial",
+    "sklearn_calibration_docs",
+    "sklearn_cross_validation_docs",
+    "sklearn_docs",
+    "sklearn_model_selection",
+    "sklearn_ridge_docs",
+    "statsmodels_gam",
+    "statsmodels_influence",
+    "statsmodels_regression_diagnostics",
+    "statsmodels_statespace_docs",
+    "therneau_grambsch",
+    "time_series_cv_bergmeir",
+    "vif_belsley",
+    "white_hc_covariance",
+    "wood_gam",
+    "feature_engineering_selection",
+    "caret_docs",
+    "sklearn_hist_gradient_boosting_docs",
+    "mlr3book",
+    "r_conformal_inference_docs",
+    "sklearn_blog_examples"
+  ],
+  "top_evidence": [
+    {
+      "chunk_id": "sklearn_model_selection:0004",
+      "chunk_word_count": 116,
+      "evidence_status": "ingested_text",
+      "local_path": "data/rag_sources/text/sklearn_model_selection.md",
+      "methodology_tags": [
+        "model_selection",
+        "cross_validation",
+        "metrics"
+      ],
+      "objective_tags": [
+        "prediction",
+        "tabular_ml"
+      ],
+      "provenance_type": "official_doc_derived_excerpt",
+      "reliability_tier": "official",
+      "retrieval_ready": false,
+      "score": 27.793099,
+      "software_ecosystem": "python",
+      "source_id": "sklearn_model_selection",
+      "source_word_count": 408,
+      "text": "it blocks a common mistake: treating cross-validated predictions as interchangeable with an honest validation estimate.\n\nFor AutoStats-Agent, the reporting implications are straightforward. A recommendation should record the resampling design, the scoring metric, the random seed when relevant, and the fact that the final test set was not used for repeated model choice. When groups or time structure exist, the split strategy should explicitly respect them. Preprocessing, feature selection, target encoding, imputation, scaling, and tuning all belong inside split-aware pipelines or equivalent fold-local workflows. The scikit-learn guide therefore supports the main validator rule for this project: if preprocessing or tuning occurred outside the split boundary, reported metrics are methodologically compromised even if the raw score looks strong.",
+      "text_representation": "derived_excerpt",
+      "title": "scikit-learn Model Selection and Evaluation"
+    },
+    {
+      "chunk_id": "nested_cv_varma_simon:0000",
+      "chunk_word_count": 108,
+      "evidence_status": "ingested_text",
+      "local_path": "data/rag_sources/text/nested_cv_varma_simon.md",
+      "methodology_tags": [
+        "cross_validation",
+        "model_selection",
+        "leakage"
+      ],
+      "objective_tags": [
+        "prediction",
+        "tabular_ml"
+      ],
+      "provenance_type": "local_curated_note",
+      "reliability_tier": "peer_reviewed",
+      "retrieval_ready": false,
+      "score": 27.212184,
+      "software_ecosystem": "general",
+      "source_id": "nested_cv_varma_simon",
+      "source_word_count": 108,
+      "text": "## Varma and Simon Nested Validation - Curated Local Notes\n\nSource ID: `nested_cv_varma_simon` Source URL: https://doi.org/10.1186/1471-2105-7-91 Evidence status: ingested_text\n\nModel selection can bias performance estimates when the same data are used for both selecting hyperparameters and estimating final performance. Nested validation separates inner model selection from outer performance estimation.\n\nImplementation rule: when comparing tuned models, use a validation design that avoids selecting and evaluating on the same held-out observations. For smaller MVP workflows, a clearly separated train/calibration/test or train/validation/test split can be acceptable when nested CV is too expensive.\n\nCaveat: cross-validation estimates have uncertainty and can be optimistic if preprocessing, feature selection, or hyperparameter choices leak across folds.",
+      "text_representation": "summary_note",
+      "title": "Bias in Error Estimation When Using Cross-Validation for Model Selection"
+    },
+    {
+      "chunk_id": "sklearn_model_selection:0001",
+      "chunk_word_count": 98,
+      "evidence_status": "ingested_text",
+      "local_path": "data/rag_sources/text/sklearn_model_selection.md",
+      "methodology_tags": [
+        "model_selection",
+        "cross_validation",
+        "metrics"
+      ],
+      "objective_tags": [
+        "prediction",
+        "tabular_ml"
+      ],
+      "provenance_type": "official_doc_derived_excerpt",
+      "reliability_tier": "official",
+      "retrieval_ready": false,
+      "score": 27.197375,
+      "software_ecosystem": "python",
+      "source_id": "sklearn_model_selection",
+      "source_word_count": 408,
+      "text": "Capture type: doc-derived local corpus entry from scikit-learn model selection and cross-validation guidance.\n\nThe scikit-learn model selection documentation frames cross-validation as the solution to a familiar methodological problem: learning parameters and evaluating them on the same data leads to overfitting and inflated performance claims. The user guide first motivates a held-out test set, then explains that hyperparameter tuning can itself overfit the test set if the same data is repeatedly consulted during model choice. Cross-validation is presented as the way to estimate generalization performance and compare settings while reserving the final test set for a last, untouched evaluation.",
+      "text_representation": "derived_excerpt",
+      "title": "scikit-learn Model Selection and Evaluation"
+    },
+    {
+      "chunk_id": "sklearn_cross_validation_docs:0001",
+      "chunk_word_count": 634,
+      "evidence_status": "ingested_text",
+      "local_path": "data/rag_sources/text/sklearn_cross_validation_docs.md",
+      "methodology_tags": [
+        "cross_validation",
+        "model_selection",
+        "leakage_prevention",
+        "software_documentation"
+      ],
+      "objective_tags": [
+        "prediction",
+        "tabular_ml"
+      ],
+      "provenance_type": "official_full_text",
+      "reliability_tier": "official",
+      "retrieval_ready": true,
+      "score": 26.093925,
+      "software_ecosystem": "python",
+      "source_id": "sklearn_cross_validation_docs",
+      "source_word_count": 6639,
+      "text": "Learning the parameters of a prediction function and testing it on the same data is a methodological mistake: a model that would just repeat the labels of the samples that it has just seen would have a perfect score but would fail to predict anything useful on yet-unseen data. This situation is called overfitting . To avoid it, it is common practice when performing a (supervised) machine learning experiment to hold out part of the available data as a test set X_test, y_test . Note that the word \u201cexperiment\u201d is not intended to denote academic use only, because even in commercial settings machine learning usually starts out experimentally. Here is a flowchart of typical cross validation workflow in model training. The best parameters can be determined by techniques. In scikit-learn a random split into training and test sets can be quickly computed with the train_test_split helper function. Let\u2019s load the iris data set to fit a linear support vector machine on it: >>> import numpy as np >>> from sklearn.model_selection import train_test_split >>> from sklearn import datasets >>> from sklearn import svm >>> X , y = datasets . load_iris ( return_X_y = True ) >>> X . shape , y . shape ((150, 4), (150,)) We can now quickly sample a training set while holding out 40% of the data for testing (evaluating) our classifier: >>> X_train , X_test , y_train , y_test = train_test_split ( ... X , y , test_size = 0.4 , random_state = 0 ) >>> X_train . shape , y_train . shape ((90, 4), (90,)) >>> X_test . shape , y_test . shape ((60, 4), (60,)) >>> clf = svm . SVC ( kernel = 'linear' , C = 1 ) . fit ( X_train , y_train ) >>> clf . score ( X_test , y_test ) 0.96 When evaluating different settings (\u201chyperparameters\u201d) for estimators, such as the C setting that must be manually set for an SVM, there is still a risk of overfitting on the test set because the parameters can be tweaked until the estimator performs optimally. This way, knowledge about the test set can \u201cleak\u201d into the model and evaluation metrics no longer report on generalization performance. To solve this problem, yet another part of the dataset can be held out as a so-called \u201cvalidation set\u201d: training proceeds on the training set, after which evaluation is done on the validation set, and when the experiment seems to be successful, final evaluation can be done on the test set. However, by partitioning the available data into three sets, we drastically reduce the number of samples which can be used for learning the model, and the results can depend on a particular random choice for the pair of (train, validation) sets. A solution to this problem is a procedure called cross-validation (CV for short). A test set should still be held out for final evaluation, but the validation set is no longer needed when doing CV. In the basic approach, called k -fold CV, the training set is split into k smaller sets (other approaches are described below, but generally follow the same principles). The following procedure is followed for each of the k \u201cfolds\u201d: A model is trained using \\(k-1\\) of the folds as training data; the resulting model is validated on the remaining part of the data (i.e., it is used as a test set to compute a performance measure such as accuracy). The performance measure reported by k -fold cross-validation is then the average of the values computed in the loop. This approach can be computationally expensive, but does not waste too much data (as is the case when fixing an arbitrary validation set), which is a major advantage in problems such as inverse inference where the number of samples is very small.",
+      "text_representation": "full_text",
+      "title": "scikit-learn Cross-Validation Documentation"
+    },
+    {
+      "chunk_id": "sklearn_cross_validation_docs:0012",
+      "chunk_word_count": 401,
+      "evidence_status": "ingested_text",
+      "local_path": "data/rag_sources/text/sklearn_cross_validation_docs.md",
+      "methodology_tags": [
+        "cross_validation",
+        "model_selection",
+        "leakage_prevention",
+        "software_documentation"
+      ],
+      "objective_tags": [
+        "prediction",
+        "tabular_ml"
+      ],
+      "provenance_type": "official_full_text",
+      "reliability_tier": "official",
+      "retrieval_ready": true,
+      "score": 24.43716,
+      "software_ecosystem": "python",
+      "source_id": "sklearn_cross_validation_docs",
+      "source_word_count": 6639,
+      "text": "StratifiedKFold \\(n\\) times with different randomization in each repetition. ## 3.1.2.1.3. Leave One Out (LOO) #\n\nLeaveOneOut (or LOO) is a simple cross-validation. Each learning set is created by taking all the samples except one, the test set being the sample left out. Thus, for \\(n\\) samples, we have \\(n\\) different training sets and \\(n\\) different test sets. This cross-validation procedure does not waste much data as only one sample is removed from the training set: >>> from sklearn.model_selection import LeaveOneOut >>> X = [ 1 , 2 , 3 , 4 ] >>> loo = LeaveOneOut () >>> for train , test in loo . split ( X ): ... print ( \" %s %s \" % ( train , test )) [1 2 3] [0] [0 2 3] [1] [0 1 3] [2] [0 1 2] [3] Potential users of LOO for model selection should weigh a few known caveats. When compared with \\(k\\) -fold cross validation, one builds \\(n\\) models from \\(n\\) samples instead of \\(k\\) models, where \\(n > k\\) . Moreover, each is trained on \\(n - 1\\) samples rather than \\((k-1) n / k\\) . In both ways, assuming \\(k\\) is not too large and \\(k < n\\) , LOO is more computationally expensive than \\(k\\) -fold cross validation. In terms of accuracy, LOO often results in high variance as an estimator for the test error. Intuitively, since \\(n - 1\\) of the \\(n\\) samples are used to build each model, models constructed from folds are virtually identical to each other and to the model built from the entire training set. However, if the learning curve is steep for the training size in question, then 5 or 10-fold cross validation can overestimate the generalization error. As a general rule, most authors and empirical evidence suggest that 5 or 10-fold cross validation should be preferred to LOO. References # http://www.faqs.org/faqs/ai-faq/neural-nets/part3/section-12.html ; T. Hastie, R. Tibshirani, J. Friedman, The Elements of Statistical Learning , Springer 2009 L. Breiman, P. Spector Submodel selection and evaluation in regression: The X-random case , International Statistical Review 1992; R. Kohavi, A Study of Cross-Validation and Bootstrap for Accuracy Estimation and Model Selection , Intl. Jnt. Conf. AI R. Bharat Rao, G. Fung, R. Rosales, On the Dangers of Cross-Validation. An Experimental Evaluation , SIAM 2008; G. James, D. Witten, T. Hastie, R. Tibshirani, An Introduction to Statistical Learning , Springer 2013.",
+      "text_representation": "full_text",
+      "title": "scikit-learn Cross-Validation Documentation"
+    },
+    {
+      "chunk_id": "statsmodels_statespace_docs:0032",
+      "chunk_word_count": 577,
+      "evidence_status": "official_docs_pending_ingestion",
+      "local_path": "",
+      "methodology_tags": [
+        "time_series",
+        "state_space_models",
+        "forecasting",
+        "software_documentation"
+      ],
+      "objective_tags": [
+        "time_series",
+        "prediction"
+      ],
+      "provenance_type": "official_full_text",
+      "reliability_tier": "official",
+      "retrieval_ready": true,
+      "score": 22.161807,
+      "software_ecosystem": "python",
+      "source_id": "statsmodels_statespace_docs",
+      "source_word_count": 5072,
+      "text": "and out-of-sample forecasting are all still available. ## Low-level state space representation and Kalman filtering \u00b6\n\nWhile creation of custom models will almost always be done by extending MLEModel and MLEResults , it can be useful to understand the superstructure behind those classes. Maximum likelihood estimation requires evaluating the likelihood function of the model, and for models in state space form the likelihood function is evaluated as a byproduct of running the Kalman filter. There are two classes used by MLEModel that facilitate specification of the state space model and Kalman filtering: Representation and KalmanFilter . The Representation class is the piece where the state space model representation is defined. In simple terms, it holds the state space matrices ( design , obs_intercept , etc.; see the introduction to state space models, above) and allows their manipulation. FrozenRepresentation is the most basic results-type class, in that it takes a \u201csnapshot\u201d of the state space representation at any given time. See the class documentation for the full list of available attributes. representation.Representation (k_endog, k_states) State space representation of a time series process representation.FrozenRepresentation (model) Frozen Statespace Model The KalmanFilter class is a subclass of Representation that provides filtering capabilities. Once the state space representation matrices have been constructed, the filter method can be called, producing a FilterResults instance; FilterResults is a subclass of FrozenRepresentation . The FilterResults class not only holds a frozen representation of the state space model (the design, transition, etc. matrices, as well as model dimensions, etc.) but it also holds the filtering output, including the filtered state and loglikelihood (see the class documentation for the full list of available results). It also provides a predict method, which allows in-sample prediction or out-of-sample forecasting. A similar method, predict , provides additional prediction or forecasting results, including confidence intervals. kalman_filter.KalmanFilter (k_endog, k_states) State space representation of a time series process, with Kalman filter kalman_filter.FilterResults (model) Results from applying the Kalman filter to a state space model. kalman_filter.PredictionResults (results, ...) Results of in-sample and out-of-sample prediction for state space models generally The KalmanSmoother class is a subclass of KalmanFilter that provides smoothing capabilities. Once the state space representation matrices have been constructed, the filter method can be called, producing a SmootherResults instance; SmootherResults is a subclass of FilterResults . The SmootherResults class holds all the output from FilterResults , but also includes smoothing output, including the smoothed state and loglikelihood (see the class documentation for the full list of available results). Whereas \u201cfiltered\u201d output at time t refers to estimates conditional on observations up through time t , \u201csmoothed\u201d output refers to estimates conditional on the entire set of observations in the dataset. kalman_smoother.KalmanSmoother (k_endog, k_states) State space representation of a time series process, with Kalman filter and smoother. kalman_smoother.SmootherResults (model) Results from applying the Kalman smoother and/or filter to a state space model. The SimulationSmoother class is a subclass of KalmanSmoother that further provides simulation and simulation smoothing capabilities. The simulation_smoother method can be called, producing a SimulationSmoothResults instance. The SimulationSmoothResults class has a simulate method, that allows performing simulation smoothing to draw from the joint posterior of the state vector. This is useful for Bayesian estimation of state space models via Gibbs sampling. simulation_smoother.SimulationSmoother (...) State space representation of a time series process, with Kalman filter and smoother, and with simulation smoother. simulation_smoother.SimulationSmoothResults (...) Results from applying the Kalman smoother and/or filter to a state space model. cfa_simulation_smoother.CFASimulationSmoother (model) \"Cholesky Factor Algorithm\" (CFA) simulation smoother",
+      "text_representation": "full_text",
+      "title": "statsmodels State Space Models Documentation"
+    },
+    {
+      "chunk_id": "time_series_cv_bergmeir:0000",
+      "chunk_word_count": 49,
+      "evidence_status": "metadata_only",
+      "local_path": "",
+      "methodology_tags": [
+        "time_series",
+        "cross_validation",
+        "leakage"
+      ],
+      "objective_tags": [],
+      "provenance_type": "policy_blocked",
+      "reliability_tier": "peer_reviewed",
+      "retrieval_ready": false,
+      "score": 21.830103,
+      "software_ecosystem": "general",
+      "source_id": "time_series_cv_bergmeir",
+      "source_word_count": 49,
+      "text": "A Note on the Validity of Cross-Validation for Evaluating Autoregressive Time Series Prediction. Authors or organization: Bergmeir, Hyndman and Koo. Year: 2018. Source type: paper. Reliability tier: peer_reviewed. Methodology tags: time_series, cross_validation, leakage. Software ecosystem: general. Ingestion status: metadata_only. Notes: Additional verified source for time-series validation caveats.. URL: https://doi.org/10.1016/j.csda.2017.11.003.",
+      "text_representation": "metadata_only",
+      "title": "A Note on the Validity of Cross-Validation for Evaluating Autoregressive Time Series Prediction"
+    },
+    {
+      "chunk_id": "islr:0000",
+      "chunk_word_count": 20,
+      "evidence_status": "open_access_pending_ingestion",
+      "local_path": "",
+      "methodology_tags": [
+        "statistical_learning",
+        "regression",
+        "classification"
+      ],
+      "objective_tags": [],
+      "provenance_type": "open_access_full_text",
+      "reliability_tier": "seminal",
+      "retrieval_ready": false,
+      "score": 21.225382,
+      "software_ecosystem": "general",
+      "source_id": "islr",
+      "source_word_count": 304,
+      "text": "0 Skip to Content An Introduction to Statistical Learning An Introduction to Statistical Learning\n\n## An Introduction to Statistical Learning",
+      "text_representation": "full_text",
+      "title": "An Introduction to Statistical Learning"
+    },
+    {
+      "chunk_id": "prediction_intervals_hyndman:0001",
+      "chunk_word_count": 599,
+      "evidence_status": "open_access_pending_ingestion",
+      "local_path": "",
+      "methodology_tags": [
+        "time_series",
+        "uncertainty",
+        "validation"
+      ],
+      "objective_tags": [],
+      "provenance_type": "open_access_full_text",
+      "reliability_tier": "peer_reviewed",
+      "retrieval_ready": true,
+      "score": 20.258195,
+      "software_ecosystem": "general",
+      "source_id": "prediction_intervals_hyndman",
+      "source_word_count": 919,
+      "text": "Principles and Practice (3rd ed) Rob J Hyndman and George Athanasopoulos Monash University, Australia ## Preface\n\nBuy a print version Welcome to our online textbook on forecasting. This textbook is intended to provide a comprehensive introduction to forecasting methods and to present enough information about each method for readers to be able to use them sensibly. We don\u2019t attempt to give a thorough discussion of the theoretical details behind each method, although the references at the end of each chapter will fill in many of those details. The book is written for three audiences: (1) people finding themselves doing forecasting in business when they may not have had any formal training in the area; (2) undergraduate students studying business; (3) MBA students doing a forecasting elective. We use it ourselves for masters students and third-year undergraduate students at Monash University, Australia. For most sections, we only assume that readers are familiar with introductory statistics, and with high-school algebra. There are a couple of sections that also require knowledge of matrices, but these are flagged. At the end of each chapter we provide a list of \u201cfurther reading\u201d. In general, these lists comprise suggested textbooks that provide a more advanced or detailed treatment of the subject. Where there is no suitable textbook, we suggest journal articles that provide more information. We use R throughout the book and we intend students to learn how to forecast with R. R is free and available on almost every operating system. It is a wonderful tool for all statistical analysis, not just for forecasting. See the Using R appendix for instructions on installing and using R. All R examples in the book assume you have loaded the fpp3 package first: library (fpp3) #> \u2500\u2500 Attaching packages \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 fpp3 1.0.3 \u2500\u2500 #> \u2714 tibble 3.3.1 \u2714 tsibble 1.2.0 #> \u2714 dplyr 1.2.1 \u2714 tsibbledata 0.4.1 #> \u2714 tidyr 1.3.2 \u2714 ggtime 0.2.0 #> \u2714 lubridate 1.9.5 \u2714 feasts 0.5.0 #> \u2714 ggplot2 4.0.3 \u2714 fable 0.5.0 #> \u2500\u2500 Conflicts \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 fpp3_conflicts \u2500\u2500 #> \u2716 lubridate::date() masks base::date() #> \u2716 dplyr::filter() masks stats::filter() #> \u2716 tsibble::intersect() masks base::intersect() #> \u2716 tsibble::interval() masks lubridate::interval() #> \u2716 dplyr::lag() masks stats::lag() #> \u2716 tsibble::setdiff() masks base::setdiff() #> \u2716 tsibble::union() masks base::union() This will load the relevant data sets, and attach several packages as listed above. These include several tidyverse packages, and packages to handle time series and forecasting in a \u201ctidy\u201d framework. The above output also shows the package versions we have used in compiling this edition of the book. Some examples in the book will not work with earlier versions of the packages. Finally, the output lists some conflicts showing which function will be preferenced when a function of the same name is in multiple packages. The book is different from other forecasting textbooks in several ways. It is free and online, making it accessible to a wide audience. It uses R, which is free, open-source, and extremely powerful software. The online version is continuously updated. You don\u2019t have to wait until the next edition for errors to be removed or new methods to be discussed. We will update the book frequently. There are dozens of real data examples taken from our own consulting practice. We have worked with hundreds of businesses and organisations helping them with forecasting issues, and this experience has contributed directly to many of the examples given here, as well as guiding our general philosophy of forecasting. We emphasise graphical methods more than most forecasters. We use graphs to explore the data, analyse the validity of the models fitted and present the forecasting results.",
+      "text_representation": "full_text",
+      "title": "Forecasting: Principles and Practice"
+    },
+    {
+      "chunk_id": "statsmodels_statespace_docs:0015",
+      "chunk_word_count": 217,
+      "evidence_status": "official_docs_pending_ingestion",
+      "local_path": "",
+      "methodology_tags": [
+        "time_series",
+        "state_space_models",
+        "forecasting",
+        "software_documentation"
+      ],
+      "objective_tags": [
+        "time_series",
+        "prediction"
+      ],
+      "provenance_type": "official_full_text",
+      "reliability_tier": "official",
+      "retrieval_ready": true,
+      "score": 20.225249,
+      "software_ecosystem": "python",
+      "source_id": "statsmodels_statespace_docs",
+      "source_word_count": 5072,
+      "text": "mod_hw = sm . tsa . statespace . ExponentialSmoothing ( endog , trend = True , seasonal = 4 ) res_hw = mod_hw . fit ()\n\nDifferences between Statsmodels\u2019 exponential smoothing model classes There are several differences between this model class, available at sm.tsa.statespace.ExponentialSmoothing , and the model class available at sm.tsa.ExponentialSmoothing . This model class only supports linear exponential smoothing models, while sm.tsa.ExponentialSmoothing also supports multiplicative models. This model class puts the exponential smoothing models into state space form and then applies the Kalman filter to estimate the states, while sm.tsa.ExponentialSmoothing is based on exponential smoothing recursions. In some cases, this can mean that estimating parameters with this model class will be somewhat slower than with sm.tsa.ExponentialSmoothing . This model class can produce confidence intervals for forecasts, based on an assumption of Gaussian errors, while sm.tsa.ExponentialSmoothing does not support confidence intervals. This model class supports concentrating initial values out of the objective function, which can improve performance when there are many initial states to estimate (for example when the seasonal periodicity is large). This model class supports many advanced features available to state space models, such as diagnostics and fixed parameters. Note : this class is based on a \u201cmultiple sources of error\u201d (MSOE) state space formulation and not a \u201csingle source of error\u201d (SSOE) formulation.",
+      "text_representation": "full_text",
+      "title": "statsmodels State Space Models Documentation"
+    }
+  ]
+}

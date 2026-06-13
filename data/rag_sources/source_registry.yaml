@@ -1,0 +1,5306 @@
+registry_version: 3
+last_updated: '2026-05-19'
+schema_notes:
+  ingestion_status_values:
+  - metadata_only
+  - open_access_pending_ingestion
+  - official_docs_pending_ingestion
+  - ingested_text
+  - ingested_local_excerpt
+  - skipped_copyright
+  - deprecated_or_unreachable
+  text_representation_values:
+  - metadata_only
+  - summary_note
+  - local_excerpt
+  - full_text
+  provenance_type_values:
+  - registry_metadata
+  - policy_blocked
+  - local_curated_note
+  - remote_summary
+  - user_local_excerpt
+  - official_full_text
+  - vignette_full_text
+  - open_access_full_text
+  - remote_full_text
+  - local_full_text
+  copyright_policy: Canonical copyrighted sources remain metadata-only unless lawful
+    local excerpts are explicitly provided.
+sources:
+- source_id: esl
+  title: The Elements of Statistical Learning
+  year: 2009
+  url: https://hastie.su.domains/ElemStatLearn/
+  source_type: book
+  methodology_tags:
+  - statistical_learning
+  - model_selection
+  - regularization
+  reliability_tier: seminal
+  license_or_access_notes: Open-access or official public page; ingest only lawful
+    local/open excerpts.
+  ingestion_status: open_access_pending_ingestion
+  notes: Foundational reference for statistical learning, bias-variance tradeoffs,
+    resampling, and regularization.
+  authors_or_organization: Hastie, Tibshirani and Friedman
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: islr
+  title: An Introduction to Statistical Learning
+  year: 2023
+  url: https://www.statlearning.com/
+  source_type: book
+  methodology_tags:
+  - statistical_learning
+  - regression
+  - classification
+  reliability_tier: seminal
+  license_or_access_notes: Open-access or official public page; ingest only lawful
+    local/open excerpts.
+  ingestion_status: open_access_pending_ingestion
+  notes: Accessible source for linear models, resampling, classification metrics,
+    and regularization.
+  authors_or_organization: James, Witten, Hastie and Tibshirani
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: statistical_rethinking
+  title: Statistical Rethinking
+  year: 2020
+  url: https://xcelab.net/rm/statistical-rethinking/
+  source_type: book
+  methodology_tags:
+  - bayesian_workflow
+  - uncertainty
+  - model_checking
+  reliability_tier: seminal
+  license_or_access_notes: Metadata only unless lawful full text is provided locally
+    by the user or the source is clearly open-access.
+  ingestion_status: metadata_only
+  notes: Bayesian workflow reference emphasizing generative modeling and uncertainty.
+  authors_or_organization: Richard McElreath
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: bda3
+  title: Bayesian Data Analysis
+  year: 2013
+  url: http://www.stat.columbia.edu/~gelman/book/
+  source_type: book
+  methodology_tags:
+  - bayesian_workflow
+  - uncertainty
+  - model_checking
+  reliability_tier: seminal
+  license_or_access_notes: Metadata only unless lawful full text is provided locally
+    by the user or the source is clearly open-access.
+  ingestion_status: metadata_only
+  notes: Core reference for Bayesian inference, posterior checks, and hierarchical
+    modeling.
+  authors_or_organization: Gelman et al.
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: causal_mixtape
+  title: 'Causal Inference: The Mixtape'
+  year: 2021
+  url: https://mixtape.scunning.com/
+  source_type: book
+  methodology_tags:
+  - causal_inference
+  - econometrics
+  reliability_tier: peer_reviewed
+  license_or_access_notes: Open-access or official public page; ingest only lawful
+    local/open excerpts.
+  ingestion_status: open_access_pending_ingestion
+  notes: Open causal inference text with practical econometric designs.
+  authors_or_organization: Scott Cunningham
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: book_of_why
+  title: The Book of Why
+  year: 2018
+  url: https://www.basicbooks.com/titles/judea-pearl/the-book-of-why/9780465097616/
+  source_type: book
+  methodology_tags:
+  - causal_inference
+  - causal_graphs
+  reliability_tier: seminal
+  license_or_access_notes: Metadata only unless lawful full text is provided locally
+    by the user or the source is clearly open-access.
+  ingestion_status: metadata_only
+  notes: High-level causal reasoning source; use for conceptual scope, not algorithmic
+    details.
+  authors_or_organization: Pearl and Mackenzie
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: sklearn_docs
+  title: scikit-learn User Guide
+  year: 2026
+  url: https://scikit-learn.org/stable/user_guide.html
+  source_type: docs
+  methodology_tags:
+  - model_selection
+  - preprocessing
+  - metrics
+  - calibration
+  - pipelines
+  reliability_tier: official
+  license_or_access_notes: Official documentation; metadata indexed by default, full
+    content only if mirrored lawfully.
+  ingestion_status: official_docs_pending_ingestion
+  notes: Official implementation guidance for modeling pipelines, metrics, calibration,
+    and validation.
+  authors_or_organization: scikit-learn developers
+  objective_tags: []
+  software_ecosystem: python
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: statsmodels_docs
+  title: statsmodels Documentation
+  year: 2026
+  url: https://www.statsmodels.org/stable/index.html
+  source_type: docs
+  methodology_tags:
+  - regression_diagnostics
+  - robust_inference
+  - econometrics
+  reliability_tier: official
+  license_or_access_notes: Official documentation; metadata indexed by default, full
+    content only if mirrored lawfully.
+  ingestion_status: official_docs_pending_ingestion
+  notes: Official reference for OLS, influence, heteroskedasticity tests, and robust
+    covariance.
+  authors_or_organization: statsmodels developers
+  objective_tags: []
+  software_ecosystem: python
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: pymc_docs
+  title: PyMC Documentation
+  year: 2026
+  url: https://www.pymc.io/projects/docs/en/stable/
+  source_type: docs
+  methodology_tags:
+  - bayesian_workflow
+  - probabilistic_programming
+  reliability_tier: official
+  license_or_access_notes: Official documentation; metadata indexed by default, full
+    content only if mirrored lawfully.
+  ingestion_status: official_docs_pending_ingestion
+  notes: Official implementation source for Bayesian models and diagnostics.
+  authors_or_organization: PyMC developers
+  objective_tags: []
+  software_ecosystem: python
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: causalml_docs
+  title: CausalML Documentation
+  year: 2026
+  url: https://causalml.readthedocs.io/en/latest/
+  source_type: docs
+  methodology_tags:
+  - causal_ml
+  - uplift_modeling
+  reliability_tier: official
+  license_or_access_notes: Official documentation; metadata indexed by default, full
+    content only if mirrored lawfully.
+  ingestion_status: official_docs_pending_ingestion
+  notes: Practical documentation for uplift and causal ML workflows.
+  authors_or_organization: CausalML developers
+  objective_tags: []
+  software_ecosystem: python
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: xgboost_docs
+  title: XGBoost Documentation
+  year: 2026
+  url: https://xgboost.readthedocs.io/en/stable/
+  source_type: docs
+  methodology_tags:
+  - gradient_boosting
+  - tabular_ml
+  reliability_tier: official
+  license_or_access_notes: Official documentation; metadata indexed by default, full
+    content only if mirrored lawfully.
+  ingestion_status: ingested_text
+  notes: Official reference for gradient boosted trees and model parameters.
+  authors_or_organization: XGBoost developers
+  objective_tags:
+  - prediction
+  - tabular_ml
+  software_ecosystem: python
+  local_path: data/rag_sources/text/xgboost_docs.md
+  ingestion_method: local_curated_text
+- source_id: applied_predictive_modeling
+  title: Applied Predictive Modeling
+  year: 2013
+  url: https://appliedpredictivemodeling.com/
+  source_type: book
+  methodology_tags:
+  - model_selection
+  - resampling
+  - feature_engineering
+  reliability_tier: peer_reviewed
+  license_or_access_notes: Metadata only unless lawful full text is provided locally
+    by the user or the source is clearly open-access.
+  ingestion_status: metadata_only
+  notes: Practical predictive modeling workflow reference.
+  authors_or_organization: Kuhn and Johnson
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: feature_engineering_selection
+  title: Feature Engineering and Selection
+  year: 2019
+  url: https://bookdown.org/max/FES/
+  source_type: book
+  methodology_tags:
+  - feature_engineering
+  - model_selection
+  - resampling
+  reliability_tier: peer_reviewed
+  license_or_access_notes: Open-access or official public page; ingest only lawful
+    local/open excerpts.
+  ingestion_status: open_access_pending_ingestion
+  notes: Open text for feature engineering, preprocessing, and resampling decisions.
+  authors_or_organization: Kuhn and Johnson
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: bootstrap_efron_tibshirani
+  title: An Introduction to the Bootstrap
+  year: 1993
+  url: https://doi.org/10.1201/9780429246593
+  source_type: book
+  methodology_tags:
+  - bootstrap
+  - uncertainty
+  - resampling
+  reliability_tier: seminal
+  license_or_access_notes: Metadata only unless lawful full text is provided locally
+    by the user or the source is clearly open-access.
+  ingestion_status: metadata_only
+  notes: Seminal bootstrap reference for uncertainty estimation.
+  authors_or_organization: Efron and Tibshirani
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: rms_harrell
+  title: Regression Modeling Strategies
+  year: 2015
+  url: https://hbiostat.org/rms/
+  source_type: book
+  methodology_tags:
+  - regression_diagnostics
+  - validation
+  - survival_analysis
+  reliability_tier: seminal
+  license_or_access_notes: Metadata only unless lawful full text is provided locally
+    by the user or the source is clearly open-access.
+  ingestion_status: metadata_only
+  notes: Strong source for regression modeling, validation, and prediction modeling
+    discipline.
+  authors_or_organization: Frank Harrell
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: bishop_prml
+  title: Pattern Recognition and Machine Learning
+  year: 2006
+  url: https://www.microsoft.com/en-us/research/people/cmbishop/prml-book/
+  source_type: book
+  methodology_tags:
+  - probabilistic_ml
+  - model_selection
+  reliability_tier: seminal
+  license_or_access_notes: Metadata only unless lawful full text is provided locally
+    by the user or the source is clearly open-access.
+  ingestion_status: metadata_only
+  notes: Foundational probabilistic ML reference.
+  authors_or_organization: Christopher Bishop
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: murphy_pml_intro
+  title: 'Probabilistic Machine Learning: An Introduction'
+  year: 2022
+  url: https://probml.github.io/pml-book/book1.html
+  source_type: book
+  methodology_tags:
+  - probabilistic_ml
+  - bayesian_workflow
+  reliability_tier: peer_reviewed
+  license_or_access_notes: Open-access or official public page; ingest only lawful
+    local/open excerpts.
+  ingestion_status: open_access_pending_ingestion
+  notes: Modern probabilistic ML reference.
+  authors_or_organization: Kevin Murphy
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: murphy_pml_advanced
+  title: 'Probabilistic Machine Learning: Advanced Topics'
+  year: 2023
+  url: https://probml.github.io/pml-book/book2.html
+  source_type: book
+  methodology_tags:
+  - probabilistic_ml
+  - deep_learning
+  - uncertainty
+  reliability_tier: peer_reviewed
+  license_or_access_notes: Open-access or official public page; ingest only lawful
+    local/open excerpts.
+  ingestion_status: open_access_pending_ingestion
+  notes: Advanced source for probabilistic ML and uncertainty.
+  authors_or_organization: Kevin Murphy
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: deep_learning_book
+  title: Deep Learning
+  year: 2016
+  url: https://www.deeplearningbook.org/
+  source_type: book
+  methodology_tags:
+  - deep_learning
+  - representation_learning
+  reliability_tier: seminal
+  license_or_access_notes: Open-access or official public page; ingest only lawful
+    local/open excerpts.
+  ingestion_status: open_access_pending_ingestion
+  notes: Foundational deep learning reference; DL is not the default for tabular MVP
+    decisions.
+  authors_or_organization: Goodfellow, Bengio and Courville
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: hands_on_ml
+  title: Hands-On Machine Learning with Scikit-Learn, Keras and TensorFlow
+  year: 2022
+  url: https://www.oreilly.com/library/view/hands-on-machine-learning/9781098125967/
+  source_type: book
+  methodology_tags:
+  - implementation
+  - model_selection
+  - deep_learning
+  reliability_tier: peer_reviewed
+  license_or_access_notes: Metadata only unless lawful full text is provided locally
+    by the user or the source is clearly open-access.
+  ingestion_status: metadata_only
+  notes: Implementation reference for common ML workflows.
+  authors_or_organization: Aurelien Geron
+  objective_tags: []
+  software_ecosystem: python
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: molnar_iml
+  title: Interpretable Machine Learning
+  year: 2025
+  url: https://christophm.github.io/interpretable-ml-book/
+  source_type: book
+  methodology_tags:
+  - interpretability
+  - model_auditing
+  reliability_tier: peer_reviewed
+  license_or_access_notes: Open-access or official public page; ingest only lawful
+    local/open excerpts.
+  ingestion_status: open_access_pending_ingestion
+  notes: Open interpretability reference for PDP, ALE, SHAP, and explanation caveats.
+  authors_or_organization: Christoph Molnar
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: sklearn_model_selection
+  title: scikit-learn Model Selection and Evaluation
+  year: 2026
+  url: https://scikit-learn.org/stable/model_selection.html
+  source_type: docs
+  methodology_tags:
+  - model_selection
+  - cross_validation
+  - metrics
+  reliability_tier: official
+  license_or_access_notes: Official documentation; metadata indexed by default, full
+    content only if mirrored lawfully.
+  ingestion_status: ingested_text
+  notes: Official guidance for CV, scoring, validation curves, and model assessment.
+  authors_or_organization: scikit-learn developers
+  objective_tags:
+  - prediction
+  - tabular_ml
+  software_ecosystem: python
+  local_path: data/rag_sources/text/sklearn_model_selection.md
+  ingestion_method: local_curated_text
+- source_id: sklearn_inspection_examples
+  title: scikit-learn Inspection and Calibration Examples
+  year: 2026
+  url: https://scikit-learn.org/stable/auto_examples/index.html
+  source_type: docs
+  methodology_tags:
+  - inspection
+  - calibration
+  - permutation_importance
+  reliability_tier: official
+  license_or_access_notes: Official documentation; metadata indexed by default, full
+    content only if mirrored lawfully.
+  ingestion_status: official_docs_pending_ingestion
+  notes: Official examples for model inspection, calibration, and validation.
+  authors_or_organization: scikit-learn developers
+  objective_tags: []
+  software_ecosystem: python
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: caret_docs
+  title: caret Package Documentation
+  year: 2026
+  url: https://topepo.github.io/caret/
+  source_type: docs
+  methodology_tags:
+  - resampling
+  - model_comparison
+  - preprocessing
+  reliability_tier: official
+  license_or_access_notes: Official documentation; metadata indexed by default, full
+    content only if mirrored lawfully.
+  ingestion_status: official_docs_pending_ingestion
+  notes: Practical resampling and preprocessing patterns from the R ecosystem.
+  authors_or_organization: caret developers
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: tidymodels_docs
+  title: tidymodels Documentation
+  year: 2026
+  url: https://www.tidymodels.org/
+  source_type: docs
+  methodology_tags:
+  - reproducibility
+  - workflows
+  - resampling
+  reliability_tier: official
+  license_or_access_notes: Official documentation; metadata indexed by default, full
+    content only if mirrored lawfully.
+  ingestion_status: official_docs_pending_ingestion
+  notes: Official reproducible modeling workflow documentation.
+  authors_or_organization: tidymodels developers
+  objective_tags: []
+  software_ecosystem: r
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: mlr3book
+  title: mlr3book
+  year: 2024
+  url: https://mlr3book.mlr-org.com/
+  source_type: book
+  methodology_tags:
+  - model_selection
+  - resampling
+  - benchmark_design
+  reliability_tier: official
+  license_or_access_notes: Open-access or official public page; ingest only lawful
+    local/open excerpts.
+  ingestion_status: official_docs_pending_ingestion
+  notes: Open task/learner/resampling design reference.
+  authors_or_organization: mlr3 developers
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: wooldridge_intro_econometrics
+  title: Introductory Econometrics
+  year: 2020
+  url: https://www.cengage.com/c/introductory-econometrics-a-modern-approach-7e-wooldridge/
+  source_type: book
+  methodology_tags:
+  - econometrics
+  - regression_diagnostics
+  reliability_tier: seminal
+  license_or_access_notes: Metadata only unless lawful full text is provided locally
+    by the user or the source is clearly open-access.
+  ingestion_status: metadata_only
+  notes: Core econometrics source for OLS assumptions and diagnostics.
+  authors_or_organization: Jeffrey Wooldridge
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: greene_econometric_analysis
+  title: Econometric Analysis
+  year: 2018
+  url: https://www.pearson.com/en-us/subject-catalog/p/econometric-analysis/P200000006148
+  source_type: book
+  methodology_tags:
+  - econometrics
+  - robust_inference
+  reliability_tier: seminal
+  license_or_access_notes: Metadata only unless lawful full text is provided locally
+    by the user or the source is clearly open-access.
+  ingestion_status: metadata_only
+  notes: Advanced econometrics reference for regression and inference.
+  authors_or_organization: William Greene
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: mostly_harmless
+  title: Mostly Harmless Econometrics
+  year: 2009
+  url: https://press.princeton.edu/books/paperback/9780691120355/mostly-harmless-econometrics
+  source_type: book
+  methodology_tags:
+  - causal_inference
+  - econometrics
+  reliability_tier: seminal
+  license_or_access_notes: Metadata only unless lawful full text is provided locally
+    by the user or the source is clearly open-access.
+  ingestion_status: metadata_only
+  notes: Applied causal econometrics reference.
+  authors_or_organization: Angrist and Pischke
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: companion_applied_regression
+  title: An R Companion to Applied Regression
+  year: 2019
+  url: https://socialsciences.mcmaster.ca/jfox/Books/Companion/
+  source_type: book
+  methodology_tags:
+  - regression_diagnostics
+  - outliers
+  - influence
+  reliability_tier: peer_reviewed
+  license_or_access_notes: Metadata only unless lawful full text is provided locally
+    by the user or the source is clearly open-access.
+  ingestion_status: metadata_only
+  notes: Applied regression diagnostics and influence reference.
+  authors_or_organization: Fox and Weisberg
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: long_ervin_hc_se
+  title: Using Heteroscedasticity Consistent Standard Errors in the Linear Regression
+    Model
+  year: 2000
+  url: https://doi.org/10.1080/00031305.2000.10474549
+  source_type: paper
+  methodology_tags:
+  - heteroscedasticity
+  - robust_inference
+  reliability_tier: peer_reviewed
+  license_or_access_notes: Metadata only unless lawful full text is provided locally
+    by the user or the source is clearly open-access.
+  ingestion_status: metadata_only
+  notes: Reference for heteroskedasticity-consistent covariance estimators.
+  authors_or_organization: Long and Ervin
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: white_hc_covariance
+  title: A Heteroskedasticity-Consistent Covariance Matrix Estimator and a Direct
+    Test for Heteroskedasticity
+  year: 1980
+  url: https://doi.org/10.2307/1912934
+  source_type: paper
+  methodology_tags:
+  - heteroscedasticity
+  - robust_inference
+  reliability_tier: seminal
+  license_or_access_notes: Metadata only unless lawful full text is provided locally
+    by the user or the source is clearly open-access.
+  ingestion_status: metadata_only
+  notes: Seminal robust standard error paper.
+  authors_or_organization: Halbert White
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: breusch_pagan_test
+  title: A Simple Test for Heteroscedasticity and Random Coefficient Variation
+  year: 1979
+  url: https://doi.org/10.2307/1911963
+  source_type: paper
+  methodology_tags:
+  - heteroscedasticity
+  - diagnostics
+  reliability_tier: seminal
+  license_or_access_notes: Metadata only unless lawful full text is provided locally
+    by the user or the source is clearly open-access.
+  ingestion_status: metadata_only
+  notes: Classic heteroscedasticity test reference.
+  authors_or_organization: Breusch and Pagan
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: koenker_bassett_quantile
+  title: Regression Quantiles
+  year: 1978
+  url: https://doi.org/10.2307/1913643
+  source_type: paper
+  methodology_tags:
+  - quantile_regression
+  - robust_inference
+  reliability_tier: seminal
+  license_or_access_notes: Metadata only unless lawful full text is provided locally
+    by the user or the source is clearly open-access.
+  ingestion_status: metadata_only
+  notes: Foundational quantile regression source.
+  authors_or_organization: Koenker and Bassett
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: statsmodels_regression_diagnostics
+  title: statsmodels Regression Diagnostics
+  year: 2026
+  url: https://www.statsmodels.org/stable/examples/notebooks/generated/regression_diagnostics.html
+  source_type: docs
+  methodology_tags:
+  - regression_diagnostics
+  - heteroscedasticity
+  - normality
+  reliability_tier: official
+  license_or_access_notes: Official documentation; metadata indexed by default, full
+    content only if mirrored lawfully.
+  ingestion_status: ingested_text
+  notes: Official examples for regression diagnostic tests.
+  authors_or_organization: statsmodels developers
+  objective_tags:
+  - classical_inference
+  software_ecosystem: python
+  local_path: data/rag_sources/text/statsmodels_regression_diagnostics.md
+  ingestion_method: local_curated_text
+- source_id: statsmodels_rlm
+  title: statsmodels Robust Linear Models
+  year: 2026
+  url: https://www.statsmodels.org/stable/rlm.html
+  source_type: docs
+  methodology_tags:
+  - robust_regression
+  - outliers
+  reliability_tier: official
+  license_or_access_notes: Official documentation; local curated note records only
+    lawful summary text.
+  ingestion_status: ingested_text
+  notes: Official robust linear model documentation.
+  authors_or_organization: statsmodels developers
+  objective_tags: []
+  software_ecosystem: python
+  local_path: data/rag_sources/text/statsmodels_rlm.md
+  ingestion_method: local_curated_text
+- source_id: statsmodels_influence
+  title: statsmodels Influence and Outlier Measures
+  year: 2026
+  url: https://www.statsmodels.org/stable/generated/statsmodels.stats.outliers_influence.OLSInfluence.html
+  source_type: docs
+  methodology_tags:
+  - outliers
+  - influence
+  - leverage
+  reliability_tier: official
+  license_or_access_notes: Official documentation; local curated note records only
+    lawful summary text.
+  ingestion_status: ingested_text
+  notes: Official influence diagnostics reference.
+  authors_or_organization: statsmodels developers
+  objective_tags: []
+  software_ecosystem: python
+  local_path: data/rag_sources/text/statsmodels_influence.md
+  ingestion_method: local_curated_text
+- source_id: regression_and_other_stories
+  title: Regression and Other Stories
+  year: 2020
+  url: https://avehtari.github.io/ROS-Examples/
+  source_type: book
+  methodology_tags:
+  - regression
+  - model_checking
+  - uncertainty
+  reliability_tier: peer_reviewed
+  license_or_access_notes: Open-access or official public page; ingest only lawful
+    local/open excerpts.
+  ingestion_status: open_access_pending_ingestion
+  notes: Applied regression reference with workflow examples.
+  authors_or_organization: Gelman, Hill and Vehtari
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: data_analysis_regression_multilevel
+  title: Data Analysis Using Regression and Multilevel/Hierarchical Models
+  year: 2006
+  url: http://www.stat.columbia.edu/~gelman/arm/
+  source_type: book
+  methodology_tags:
+  - regression
+  - multilevel_models
+  - bayesian_workflow
+  reliability_tier: seminal
+  license_or_access_notes: Metadata only unless lawful full text is provided locally
+    by the user or the source is clearly open-access.
+  ingestion_status: metadata_only
+  notes: Reference for regression and multilevel modeling.
+  authors_or_organization: Gelman and Hill
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: wasserman_nonparametric
+  title: All of Nonparametric Statistics
+  year: 2006
+  url: https://link.springer.com/book/10.1007/0-387-30623-4
+  source_type: book
+  methodology_tags:
+  - nonparametric
+  - uncertainty
+  reliability_tier: seminal
+  license_or_access_notes: Metadata only unless lawful full text is provided locally
+    by the user or the source is clearly open-access.
+  ingestion_status: metadata_only
+  notes: Foundational nonparametric statistics reference.
+  authors_or_organization: Larry Wasserman
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: hardle_nonparametric_regression
+  title: Applied Nonparametric Regression
+  year: 1990
+  url: https://doi.org/10.1017/CBO9780511661794
+  source_type: book
+  methodology_tags:
+  - nonparametric
+  - regression
+  reliability_tier: seminal
+  license_or_access_notes: Metadata only unless lawful full text is provided locally
+    by the user or the source is clearly open-access.
+  ingestion_status: metadata_only
+  notes: Applied nonparametric regression source.
+  authors_or_organization: Wolfgang Hardle
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: tsybakov_nonparametric
+  title: Introduction to Nonparametric Estimation
+  year: 2009
+  url: https://link.springer.com/book/10.1007/b13794
+  source_type: book
+  methodology_tags:
+  - nonparametric
+  - estimation
+  reliability_tier: seminal
+  license_or_access_notes: Metadata only unless lawful full text is provided locally
+    by the user or the source is clearly open-access.
+  ingestion_status: metadata_only
+  notes: Theoretical nonparametric estimation reference.
+  authors_or_organization: Alexandre Tsybakov
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: gam_hastie_tibshirani
+  title: Generalized Additive Models
+  year: 1990
+  url: https://doi.org/10.1201/9780203753781
+  source_type: book
+  methodology_tags:
+  - gam
+  - nonparametric
+  - regression
+  reliability_tier: seminal
+  license_or_access_notes: Metadata only unless lawful full text is provided locally
+    by the user or the source is clearly open-access.
+  ingestion_status: metadata_only
+  notes: Classic GAM reference.
+  authors_or_organization: Hastie and Tibshirani
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: wood_gam
+  title: 'Generalized Additive Models: An Introduction with R'
+  year: 2017
+  url: https://doi.org/10.1201/9781315370279
+  source_type: book
+  methodology_tags:
+  - gam
+  - smoothing
+  - regression
+  reliability_tier: seminal
+  license_or_access_notes: Metadata only unless lawful full text is provided locally
+    by the user or the source is clearly open-access.
+  ingestion_status: metadata_only
+  notes: Modern GAM implementation and smoothing reference.
+  authors_or_organization: Simon Wood
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: cleveland_lowess
+  title: Robust Locally Weighted Regression and Smoothing Scatterplots
+  year: 1979
+  url: https://doi.org/10.1080/01621459.1979.10481038
+  source_type: paper
+  methodology_tags:
+  - loess
+  - nonparametric
+  - smoothing
+  reliability_tier: seminal
+  license_or_access_notes: Metadata only unless lawful full text is provided locally
+    by the user or the source is clearly open-access.
+  ingestion_status: metadata_only
+  notes: Seminal LOWESS/LOESS paper.
+  authors_or_organization: William Cleveland
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: gpml
+  title: Gaussian Processes for Machine Learning
+  year: 2006
+  url: https://gaussianprocess.org/gpml/
+  source_type: book
+  methodology_tags:
+  - gaussian_processes
+  - uncertainty
+  - nonparametric
+  reliability_tier: seminal
+  license_or_access_notes: Open-access or official public page; ingest only lawful
+    local/open excerpts.
+  ingestion_status: open_access_pending_ingestion
+  notes: Open Gaussian process reference.
+  authors_or_organization: Rasmussen and Williams
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: kernel_methods_hofmann
+  title: Kernel Methods in Machine Learning
+  year: 2008
+  url: https://doi.org/10.1214/009053607000000677
+  source_type: paper
+  methodology_tags:
+  - kernel_methods
+  - nonparametric
+  reliability_tier: seminal
+  license_or_access_notes: Open-access or official public page; ingest only lawful
+    local/open excerpts.
+  ingestion_status: open_access_pending_ingestion
+  notes: Seminal review of kernel methods.
+  authors_or_organization: Hofmann, Scholkopf and Smola
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: pygam_docs
+  title: pyGAM Documentation
+  year: 2026
+  url: https://pygam.readthedocs.io/en/latest/
+  source_type: docs
+  methodology_tags:
+  - gam
+  - implementation
+  reliability_tier: official
+  license_or_access_notes: Official documentation; metadata indexed by default, full
+    content only if mirrored lawfully.
+  ingestion_status: official_docs_pending_ingestion
+  notes: Official Python GAM implementation docs.
+  authors_or_organization: pyGAM developers
+  objective_tags:
+  - interpretable_ml
+  - prediction
+  software_ecosystem: python
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: statsmodels_gam
+  title: statsmodels GAM Documentation
+  year: 2026
+  url: https://www.statsmodels.org/stable/gam.html
+  source_type: docs
+  methodology_tags:
+  - gam
+  - implementation
+  reliability_tier: official
+  license_or_access_notes: Official documentation; metadata indexed by default, full
+    content only if mirrored lawfully.
+  ingestion_status: official_docs_pending_ingestion
+  notes: Official statsmodels GAM documentation.
+  authors_or_organization: statsmodels developers
+  objective_tags: []
+  software_ecosystem: python
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: sklearn_gaussian_process
+  title: scikit-learn Gaussian Process Documentation
+  year: 2026
+  url: https://scikit-learn.org/stable/modules/gaussian_process.html
+  source_type: docs
+  methodology_tags:
+  - gaussian_processes
+  - uncertainty
+  reliability_tier: official
+  license_or_access_notes: Official documentation; metadata indexed by default, full
+    content only if mirrored lawfully.
+  ingestion_status: official_docs_pending_ingestion
+  notes: Official GP implementation documentation.
+  authors_or_organization: scikit-learn developers
+  objective_tags: []
+  software_ecosystem: python
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: sklearn_kde
+  title: scikit-learn Density Estimation
+  year: 2026
+  url: https://scikit-learn.org/stable/modules/density.html
+  source_type: docs
+  methodology_tags:
+  - kernel_density
+  - nonparametric
+  reliability_tier: official
+  license_or_access_notes: Official documentation; metadata indexed by default, full
+    content only if mirrored lawfully.
+  ingestion_status: official_docs_pending_ingestion
+  notes: Official kernel density estimation docs.
+  authors_or_organization: scikit-learn developers
+  objective_tags: []
+  software_ecosystem: python
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: scipy_kde
+  title: SciPy gaussian_kde Documentation
+  year: 2026
+  url: https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.gaussian_kde.html
+  source_type: docs
+  methodology_tags:
+  - kernel_density
+  - nonparametric
+  reliability_tier: official
+  license_or_access_notes: Official documentation; metadata indexed by default, full
+    content only if mirrored lawfully.
+  ingestion_status: official_docs_pending_ingestion
+  notes: Official SciPy KDE API reference.
+  authors_or_organization: SciPy developers
+  objective_tags: []
+  software_ecosystem: python
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: cox_life_tables
+  title: Regression Models and Life-Tables
+  year: 1972
+  url: https://doi.org/10.1111/j.2517-6161.1972.tb00899.x
+  source_type: paper
+  methodology_tags:
+  - survival_analysis
+  - cox_model
+  reliability_tier: seminal
+  license_or_access_notes: Metadata only unless lawful full text is provided locally
+    by the user or the source is clearly open-access.
+  ingestion_status: metadata_only
+  notes: Seminal Cox proportional hazards model paper.
+  authors_or_organization: David Cox
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: kaplan_meier
+  title: Nonparametric Estimation from Incomplete Observations
+  year: 1958
+  url: https://doi.org/10.1080/01621459.1958.10501452
+  source_type: paper
+  methodology_tags:
+  - survival_analysis
+  - censoring
+  reliability_tier: seminal
+  license_or_access_notes: Metadata only unless lawful full text is provided locally
+    by the user or the source is clearly open-access.
+  ingestion_status: metadata_only
+  notes: Classic Kaplan-Meier estimator reference.
+  authors_or_organization: Kaplan and Meier
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: kleinbaum_survival
+  title: Survival Analysis
+  year: 2012
+  url: https://link.springer.com/book/10.1007/978-1-4419-6646-9
+  source_type: book
+  methodology_tags:
+  - survival_analysis
+  - cox_model
+  reliability_tier: peer_reviewed
+  license_or_access_notes: Metadata only unless lawful full text is provided locally
+    by the user or the source is clearly open-access.
+  ingestion_status: metadata_only
+  notes: Applied survival analysis text.
+  authors_or_organization: Kleinbaum and Klein
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: kalbfleisch_prentice
+  title: The Statistical Analysis of Failure Time Data
+  year: 2002
+  url: https://doi.org/10.1002/9781118032985
+  source_type: book
+  methodology_tags:
+  - survival_analysis
+  - failure_time
+  reliability_tier: seminal
+  license_or_access_notes: Metadata only unless lawful full text is provided locally
+    by the user or the source is clearly open-access.
+  ingestion_status: metadata_only
+  notes: Reference for failure-time modeling.
+  authors_or_organization: Kalbfleisch and Prentice
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: therneau_grambsch
+  title: 'Modeling Survival Data: Extending the Cox Model'
+  year: 2000
+  url: https://doi.org/10.1007/978-1-4757-3294-8
+  source_type: book
+  methodology_tags:
+  - survival_analysis
+  - cox_model
+  - diagnostics
+  reliability_tier: seminal
+  license_or_access_notes: Metadata only unless lawful full text is provided locally
+    by the user or the source is clearly open-access.
+  ingestion_status: metadata_only
+  notes: Reference for Cox model extensions and diagnostics.
+  authors_or_organization: Therneau and Grambsch
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: ishwaran_rsf
+  title: Random Survival Forests
+  year: 2008
+  url: https://doi.org/10.1214/08-AOAS169
+  source_type: paper
+  methodology_tags:
+  - survival_analysis
+  - random_forests
+  reliability_tier: peer_reviewed
+  license_or_access_notes: Open-access or official public page; ingest only lawful
+    local/open excerpts.
+  ingestion_status: open_access_pending_ingestion
+  notes: Random survival forest reference.
+  authors_or_organization: Ishwaran et al.
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: lifelines_docs
+  title: lifelines Documentation
+  year: 2026
+  url: https://lifelines.readthedocs.io/en/latest/
+  source_type: docs
+  methodology_tags:
+  - survival_analysis
+  - implementation
+  reliability_tier: official
+  license_or_access_notes: Official documentation; metadata indexed by default, full
+    content only if mirrored lawfully.
+  ingestion_status: ingested_text
+  notes: Official survival analysis library documentation.
+  authors_or_organization: lifelines developers
+  objective_tags:
+  - survival_analysis
+  software_ecosystem: python
+  local_path: data/rag_sources/text/lifelines_docs.md
+  ingestion_method: local_curated_text
+- source_id: scikit_survival_docs
+  title: scikit-survival Documentation
+  year: 2026
+  url: https://scikit-survival.readthedocs.io/en/stable/
+  source_type: docs
+  methodology_tags:
+  - survival_analysis
+  - implementation
+  reliability_tier: official
+  license_or_access_notes: Official documentation; local curated note records only
+    lawful summary text.
+  ingestion_status: ingested_text
+  notes: Official scikit-survival docs.
+  authors_or_organization: scikit-survival developers
+  objective_tags: []
+  software_ecosystem: python
+  local_path: data/rag_sources/text/scikit_survival_docs.md
+  ingestion_method: local_curated_text
+- source_id: pycox_docs
+  title: pycox Documentation
+  year: 2026
+  url: https://github.com/havakv/pycox
+  source_type: repo
+  methodology_tags:
+  - survival_analysis
+  - deep_learning
+  reliability_tier: official
+  license_or_access_notes: Open-access or official public page; ingest only lawful
+    local/open excerpts.
+  ingestion_status: official_docs_pending_ingestion
+  notes: Repository and docs for neural survival models.
+  authors_or_organization: pycox developers
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: torchsurv_docs
+  title: torchsurv Documentation
+  year: 2026
+  url: https://github.com/Novartis/torchsurv
+  source_type: repo
+  methodology_tags:
+  - survival_analysis
+  - deep_learning
+  reliability_tier: official
+  license_or_access_notes: Open-access or official public page; ingest only lawful
+    local/open excerpts.
+  ingestion_status: official_docs_pending_ingestion
+  notes: Torch-based survival modeling library.
+  authors_or_organization: torchsurv developers
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: deepsurv
+  title: 'DeepSurv: Personalized Treatment Recommender System Using a Cox Proportional
+    Hazards Deep Neural Network'
+  year: 2018
+  url: https://doi.org/10.1186/s12874-018-0482-1
+  source_type: paper
+  methodology_tags:
+  - survival_analysis
+  - deep_learning
+  reliability_tier: peer_reviewed
+  license_or_access_notes: Open-access or official public page; ingest only lawful
+    local/open excerpts.
+  ingestion_status: open_access_pending_ingestion
+  notes: Deep learning survival model reference.
+  authors_or_organization: Katzman et al.
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: deephit
+  title: 'DeepHit: A Deep Learning Approach to Survival Analysis with Competing Risks'
+  year: 2018
+  url: https://doi.org/10.1609/aaai.v32i1.11842
+  source_type: paper
+  methodology_tags:
+  - survival_analysis
+  - deep_learning
+  - competing_risks
+  reliability_tier: peer_reviewed
+  license_or_access_notes: Open-access or official public page; ingest only lawful
+    local/open excerpts.
+  ingestion_status: open_access_pending_ingestion
+  notes: Competing-risks neural survival model reference.
+  authors_or_organization: Lee et al.
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: randomforestsrc_docs
+  title: randomForestSRC Documentation
+  year: 2026
+  url: https://www.randomforestsrc.org/
+  source_type: docs
+  methodology_tags:
+  - survival_analysis
+  - random_forests
+  reliability_tier: official
+  license_or_access_notes: Official documentation; metadata indexed by default, full
+    content only if mirrored lawfully.
+  ingestion_status: official_docs_pending_ingestion
+  notes: Implementation docs for random survival forests.
+  authors_or_organization: randomForestSRC developers
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: survival_auc_cindex
+  title: Time-Dependent ROC Curves and Concordance for Censored Survival Data
+  year: 2000
+  url: https://doi.org/10.1111/j.0006-341X.2000.00337.x
+  source_type: paper
+  methodology_tags:
+  - survival_analysis
+  - metrics
+  reliability_tier: peer_reviewed
+  license_or_access_notes: Metadata only unless lawful full text is provided locally
+    by the user or the source is clearly open-access.
+  ingestion_status: metadata_only
+  notes: Reference for time-dependent ROC and survival prediction assessment.
+  authors_or_organization: Heagerty, Lumley and Pepe
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: tabnet
+  title: 'TabNet: Attentive Interpretable Tabular Learning'
+  year: 2021
+  url: https://doi.org/10.1609/aaai.v35i8.16826
+  source_type: paper
+  methodology_tags:
+  - tabular_ml
+  - deep_learning
+  - interpretability
+  reliability_tier: peer_reviewed
+  license_or_access_notes: Open-access or official public page; ingest only lawful
+    local/open excerpts.
+  ingestion_status: open_access_pending_ingestion
+  notes: Tabular deep learning method; use only when simpler baselines are insufficient.
+  authors_or_organization: Arik and Pfister
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: revisiting_dl_tabular
+  title: Revisiting Deep Learning Models for Tabular Data
+  year: 2021
+  url: https://arxiv.org/abs/2106.11959
+  source_type: paper
+  methodology_tags:
+  - tabular_ml
+  - deep_learning
+  - baselines
+  reliability_tier: peer_reviewed
+  license_or_access_notes: Open-access or official public page; ingest only lawful
+    local/open excerpts.
+  ingestion_status: open_access_pending_ingestion
+  notes: Important comparison of tabular DL and strong baselines.
+  authors_or_organization: Gorishniy et al.
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: saint
+  title: 'SAINT: Improved Neural Networks for Tabular Data via Row Attention and Contrastive
+    Pre-Training'
+  year: 2021
+  url: https://arxiv.org/abs/2106.01342
+  source_type: paper
+  methodology_tags:
+  - tabular_ml
+  - deep_learning
+  reliability_tier: peer_reviewed
+  license_or_access_notes: Open-access or official public page; ingest only lawful
+    local/open excerpts.
+  ingestion_status: open_access_pending_ingestion
+  notes: Tabular transformer/self-supervised reference.
+  authors_or_organization: Somepalli et al.
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: ft_transformer
+  title: Revisiting Deep Learning Models for Tabular Data
+  year: 2021
+  url: https://github.com/yandex-research/rtdl-revisiting-models
+  source_type: repo
+  methodology_tags:
+  - tabular_ml
+  - deep_learning
+  - baselines
+  reliability_tier: official
+  license_or_access_notes: Open-access or official public page; ingest only lawful
+    local/open excerpts.
+  ingestion_status: official_docs_pending_ingestion
+  notes: Official repository for FT-Transformer and tabular baselines.
+  authors_or_organization: Yandex Research
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: node_tabular
+  title: Neural Oblivious Decision Ensembles for Deep Learning on Tabular Data
+  year: 2019
+  url: https://arxiv.org/abs/1909.06312
+  source_type: paper
+  methodology_tags:
+  - tabular_ml
+  - deep_learning
+  reliability_tier: peer_reviewed
+  license_or_access_notes: Open-access or official public page; ingest only lawful
+    local/open excerpts.
+  ingestion_status: open_access_pending_ingestion
+  notes: Neural oblivious decision ensembles for tabular data.
+  authors_or_organization: Popov, Morozov and Babenko
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: tabtransformer
+  title: 'TabTransformer: Tabular Data Modeling Using Contextual Embeddings'
+  year: 2020
+  url: https://arxiv.org/abs/2012.06678
+  source_type: paper
+  methodology_tags:
+  - tabular_ml
+  - deep_learning
+  reliability_tier: peer_reviewed
+  license_or_access_notes: Open-access or official public page; ingest only lawful
+    local/open excerpts.
+  ingestion_status: open_access_pending_ingestion
+  notes: Transformer-based tabular method.
+  authors_or_organization: Huang et al.
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: tabpfn
+  title: 'TabPFN: A Transformer That Solves Small Tabular Classification Problems
+    in a Second'
+  year: 2023
+  url: https://www.nature.com/articles/s41586-023-06362-y
+  source_type: paper
+  methodology_tags:
+  - tabular_ml
+  - foundation_models
+  reliability_tier: peer_reviewed
+  license_or_access_notes: Metadata only unless lawful full text is provided locally
+    by the user or the source is clearly open-access.
+  ingestion_status: metadata_only
+  notes: Foundation-model style tabular classifier; method-specific caveats required.
+  authors_or_organization: Hollmann et al.
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: tabm
+  title: 'TabM: Advancing Tabular Deep Learning with Parameter-Efficient Ensembling'
+  year: 2024
+  url: https://github.com/yandex-research/tabm
+  source_type: repo
+  methodology_tags:
+  - tabular_ml
+  - deep_learning
+  - ensembling
+  reliability_tier: official
+  license_or_access_notes: Open-access or official public page; ingest only lawful
+    local/open excerpts.
+  ingestion_status: official_docs_pending_ingestion
+  notes: Modern tabular DL baseline repository.
+  authors_or_organization: Gorishniy et al.
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: autoint
+  title: 'AutoInt: Automatic Feature Interaction Learning via Self-Attentive Neural
+    Networks'
+  year: 2019
+  url: https://arxiv.org/abs/1810.11921
+  source_type: paper
+  methodology_tags:
+  - tabular_ml
+  - feature_interactions
+  - deep_learning
+  reliability_tier: peer_reviewed
+  license_or_access_notes: Open-access or official public page; ingest only lawful
+    local/open excerpts.
+  ingestion_status: open_access_pending_ingestion
+  notes: Feature interaction neural model for tabular data.
+  authors_or_organization: Song et al.
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: vime
+  title: 'VIME: Extending the Success of Self- and Semi-supervised Learning to Tabular
+    Domain'
+  year: 2020
+  url: https://arxiv.org/abs/2006.06775
+  source_type: paper
+  methodology_tags:
+  - tabular_ml
+  - semi_supervised
+  - deep_learning
+  reliability_tier: peer_reviewed
+  license_or_access_notes: Open-access or official public page; ingest only lawful
+    local/open excerpts.
+  ingestion_status: open_access_pending_ingestion
+  notes: Self-supervised tabular learning reference.
+  authors_or_organization: Yoon et al.
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: deepgbm
+  title: 'DeepGBM: A Deep Learning Framework Distilled by GBDT for Online Prediction
+    Tasks'
+  year: 2019
+  url: https://arxiv.org/abs/1906.09607
+  source_type: paper
+  methodology_tags:
+  - tabular_ml
+  - gradient_boosting
+  - deep_learning
+  reliability_tier: peer_reviewed
+  license_or_access_notes: Open-access or official public page; ingest only lawful
+    local/open excerpts.
+  ingestion_status: open_access_pending_ingestion
+  notes: Hybrid GBDT/neural reference for tabular data.
+  authors_or_organization: Ke et al.
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: autogluon_tabular
+  title: AutoGluon Tabular Documentation
+  year: 2026
+  url: https://auto.gluon.ai/stable/tutorials/tabular/index.html
+  source_type: docs
+  methodology_tags:
+  - tabular_ml
+  - automl
+  - model_selection
+  reliability_tier: official
+  license_or_access_notes: Official documentation; metadata indexed by default, full
+    content only if mirrored lawfully.
+  ingestion_status: official_docs_pending_ingestion
+  notes: Official AutoGluon tabular documentation.
+  authors_or_organization: AutoGluon developers
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: pytorch_tabular_docs
+  title: PyTorch Tabular Documentation
+  year: 2026
+  url: https://pytorch-tabular.readthedocs.io/en/latest/
+  source_type: docs
+  methodology_tags:
+  - tabular_ml
+  - deep_learning
+  reliability_tier: official
+  license_or_access_notes: Official documentation; metadata indexed by default, full
+    content only if mirrored lawfully.
+  ingestion_status: official_docs_pending_ingestion
+  notes: Official PyTorch Tabular docs.
+  authors_or_organization: PyTorch Tabular developers
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: gbdt_vs_dl_tabular
+  title: Why Do Tree-Based Models Still Outperform Deep Learning on Tabular Data?
+  year: 2022
+  url: https://arxiv.org/abs/2207.08815
+  source_type: paper
+  methodology_tags:
+  - tabular_ml
+  - gradient_boosting
+  - deep_learning
+  reliability_tier: peer_reviewed
+  license_or_access_notes: Open-access arXiv paper; local curated note records summary
+    text.
+  ingestion_status: ingested_text
+  notes: Evidence supporting strong tree/baseline comparisons before DL on tabular
+    data.
+  authors_or_organization: Grinsztajn, Oyallon and Varoquaux
+  objective_tags: []
+  software_ecosystem: general
+  local_path: data/rag_sources/text/gbdt_vs_dl_tabular.md
+  ingestion_method: local_curated_text
+- source_id: lightgbm_docs
+  title: LightGBM Documentation
+  year: 2026
+  url: https://lightgbm.readthedocs.io/en/stable/
+  source_type: docs
+  methodology_tags:
+  - gradient_boosting
+  - tabular_ml
+  reliability_tier: official
+  license_or_access_notes: Official documentation; local curated note records only
+    lawful summary text.
+  ingestion_status: ingested_text
+  notes: Official LightGBM implementation docs.
+  authors_or_organization: LightGBM developers
+  objective_tags: []
+  software_ecosystem: python
+  local_path: data/rag_sources/text/lightgbm_docs.md
+  ingestion_method: local_curated_text
+- source_id: catboost_docs
+  title: CatBoost Documentation
+  year: 2026
+  url: https://catboost.ai/docs/
+  source_type: docs
+  methodology_tags:
+  - gradient_boosting
+  - tabular_ml
+  - categorical_features
+  reliability_tier: official
+  license_or_access_notes: Official documentation; local curated note records only
+    lawful summary text.
+  ingestion_status: ingested_text
+  notes: Official CatBoost documentation.
+  authors_or_organization: CatBoost developers
+  objective_tags: []
+  software_ecosystem: python
+  local_path: data/rag_sources/text/catboost_docs.md
+  ingestion_method: local_curated_text
+- source_id: conformal_algorithmic_world
+  title: Algorithmic Learning in a Random World
+  year: 2005
+  url: https://link.springer.com/book/10.1007/b106715
+  source_type: book
+  methodology_tags:
+  - conformal_prediction
+  - uncertainty
+  reliability_tier: seminal
+  license_or_access_notes: Metadata only unless lawful full text is provided locally
+    by the user or the source is clearly open-access.
+  ingestion_status: metadata_only
+  notes: Foundational conformal prediction reference.
+  authors_or_organization: Vovk, Gammerman and Shafer
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: shafer_vovk_conformal_tutorial
+  title: A Tutorial on Conformal Prediction
+  year: 2008
+  url: https://jmlr.org/papers/v9/shafer08a.html
+  source_type: paper
+  methodology_tags:
+  - conformal_prediction
+  - uncertainty
+  reliability_tier: seminal
+  license_or_access_notes: Open-access or official public page; ingest only lawful
+    local/open excerpts.
+  ingestion_status: open_access_pending_ingestion
+  notes: Open tutorial on conformal prediction.
+  authors_or_organization: Shafer and Vovk
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: conformal_reliable_ml
+  title: Conformal Prediction for Reliable Machine Learning
+  year: 2014
+  url: https://www.elsevier.com/books/conformal-prediction-for-reliable-machine-learning/balasubramanian/978-0-12-398537-8
+  source_type: book
+  methodology_tags:
+  - conformal_prediction
+  - uncertainty
+  reliability_tier: peer_reviewed
+  license_or_access_notes: Metadata only unless lawful full text is provided locally
+    by the user or the source is clearly open-access.
+  ingestion_status: metadata_only
+  notes: Book-length conformal prediction reference.
+  authors_or_organization: Balasubramanian, Ho and Vovk
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: angelopoulos_bates_conformal
+  title: A Gentle Introduction to Conformal Prediction and Distribution-Free Uncertainty
+    Quantification
+  year: 2021
+  url: https://arxiv.org/abs/2107.07511
+  source_type: paper
+  methodology_tags:
+  - conformal_prediction
+  - uncertainty
+  reliability_tier: peer_reviewed
+  license_or_access_notes: Open-access or official public page; ingest only lawful
+    local/open excerpts.
+  ingestion_status: ingested_text
+  notes: Modern conformal prediction tutorial.
+  authors_or_organization: Angelopoulos and Bates
+  objective_tags:
+  - conformal_prediction
+  - uncertainty_quantification
+  software_ecosystem: general
+  local_path: data/rag_sources/text/angelopoulos_bates_conformal.md
+  ingestion_method: local_curated_text
+- source_id: cqr
+  title: Conformalized Quantile Regression
+  year: 2019
+  url: https://arxiv.org/abs/1905.03222
+  source_type: paper
+  methodology_tags:
+  - conformal_prediction
+  - quantile_regression
+  - uncertainty
+  reliability_tier: peer_reviewed
+  license_or_access_notes: Open-access or official public page; ingest only lawful
+    local/open excerpts.
+  ingestion_status: ingested_text
+  notes: Reference for adaptive conformal intervals.
+  authors_or_organization: Romano, Patterson and Candes
+  objective_tags:
+  - conformal_prediction
+  - uncertainty_quantification
+  software_ecosystem: general
+  local_path: data/rag_sources/text/cqr.md
+  ingestion_method: local_curated_text
+- source_id: distribution_free_inference
+  title: Predictive Inference with the Jackknife+
+  year: 2021
+  url: https://arxiv.org/abs/1905.02928
+  source_type: paper
+  methodology_tags:
+  - conformal_prediction
+  - uncertainty
+  reliability_tier: peer_reviewed
+  license_or_access_notes: Open-access arXiv version; local curated note records summary
+    text.
+  ingestion_status: ingested_text
+  notes: Distribution-free predictive inference reference.
+  authors_or_organization: Barber, Candes, Ramdas and Tibshirani
+  objective_tags: []
+  software_ecosystem: general
+  local_path: data/rag_sources/text/distribution_free_inference.md
+  ingestion_method: local_curated_text
+- source_id: lei_distribution_free_regression
+  title: Distribution-Free Predictive Inference for Regression
+  year: 2018
+  url: https://doi.org/10.1080/01621459.2017.1307116
+  source_type: paper
+  methodology_tags:
+  - conformal_prediction
+  - regression
+  - uncertainty
+  reliability_tier: peer_reviewed
+  license_or_access_notes: Metadata only unless lawful full text is provided locally
+    by the user or the source is clearly open-access.
+  ingestion_status: metadata_only
+  notes: Regression conformal prediction reference.
+  authors_or_organization: Lei et al.
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: mapie_docs
+  title: MAPIE Documentation
+  year: 2026
+  url: https://mapie.readthedocs.io/en/latest/
+  source_type: docs
+  methodology_tags:
+  - conformal_prediction
+  - uncertainty
+  - implementation
+  reliability_tier: official
+  license_or_access_notes: Official documentation; metadata indexed by default, full
+    content only if mirrored lawfully.
+  ingestion_status: ingested_text
+  notes: Official MAPIE documentation for prediction intervals and sets.
+  authors_or_organization: MAPIE developers
+  objective_tags:
+  - conformal_prediction
+  - uncertainty_quantification
+  software_ecosystem: python
+  local_path: data/rag_sources/text/mapie_docs.md
+  ingestion_method: local_curated_text
+- source_id: crepes_docs
+  title: crepes Documentation
+  year: 2026
+  url: https://github.com/henrikbostrom/crepes
+  source_type: repo
+  methodology_tags:
+  - conformal_prediction
+  - implementation
+  reliability_tier: official
+  license_or_access_notes: Open-access or official public page; ingest only lawful
+    local/open excerpts.
+  ingestion_status: official_docs_pending_ingestion
+  notes: Conformal prediction library repository.
+  authors_or_organization: crepes developers
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: nonconformist_docs
+  title: nonconformist Documentation
+  year: 2026
+  url: https://github.com/donlnz/nonconformist
+  source_type: repo
+  methodology_tags:
+  - conformal_prediction
+  - implementation
+  reliability_tier: official
+  license_or_access_notes: Open-access or official public page; ingest only lawful
+    local/open excerpts.
+  ingestion_status: official_docs_pending_ingestion
+  notes: Conformal prediction Python library.
+  authors_or_organization: nonconformist developers
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: awesome_conformal
+  title: Awesome Conformal Prediction
+  year: 2026
+  url: https://github.com/valeman/awesome-conformal-prediction
+  source_type: repo
+  methodology_tags:
+  - conformal_prediction
+  - bibliography
+  reliability_tier: community
+  license_or_access_notes: Open-access or official public page; ingest only lawful
+    local/open excerpts.
+  ingestion_status: official_docs_pending_ingestion
+  notes: Curated bibliography; not treated as primary evidence.
+  authors_or_organization: Community maintainers
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: conformal_time_series
+  title: Conformal Prediction for Time Series
+  year: 2021
+  url: https://arxiv.org/abs/2107.12913
+  source_type: paper
+  methodology_tags:
+  - conformal_prediction
+  - time_series
+  - uncertainty
+  reliability_tier: peer_reviewed
+  license_or_access_notes: Open-access or official public page; ingest only lawful
+    local/open excerpts.
+  ingestion_status: open_access_pending_ingestion
+  notes: Conformal methods for sequential settings.
+  authors_or_organization: Stankeviciute, Alaa and van der Schaar
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: conformal_risk_control
+  title: Conformal Risk Control
+  year: 2022
+  url: https://arxiv.org/abs/2208.02814
+  source_type: paper
+  methodology_tags:
+  - conformal_prediction
+  - risk_control
+  - uncertainty
+  reliability_tier: peer_reviewed
+  license_or_access_notes: Open-access or official public page; ingest only lawful
+    local/open excerpts.
+  ingestion_status: open_access_pending_ingestion
+  notes: Conformal risk control reference.
+  authors_or_organization: Angelopoulos et al.
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: hernan_robins_whatif
+  title: 'Causal Inference: What If'
+  year: 2020
+  url: https://www.hsph.harvard.edu/miguel-hernan/causal-inference-book/
+  source_type: book
+  methodology_tags:
+  - causal_inference
+  - epidemiology
+  reliability_tier: seminal
+  license_or_access_notes: Open-access or official public page; ingest only lawful
+    local/open excerpts.
+  ingestion_status: open_access_pending_ingestion
+  notes: Open causal inference book with rigorous assumptions language.
+  authors_or_organization: Hernan and Robins
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: imbens_rubin_causal
+  title: Causal Inference for Statistics, Social, and Biomedical Sciences
+  year: 2015
+  url: https://www.cambridge.org/core/books/causal-inference-for-statistics-social-and-biomedical-sciences/71126BE90C58F1A431FE9B2DD07938AB
+  source_type: book
+  methodology_tags:
+  - causal_inference
+  - potential_outcomes
+  reliability_tier: seminal
+  license_or_access_notes: Metadata only unless lawful full text is provided locally
+    by the user or the source is clearly open-access.
+  ingestion_status: metadata_only
+  notes: Core potential outcomes reference.
+  authors_or_organization: Imbens and Rubin
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: elements_causal_inference
+  title: Elements of Causal Inference
+  year: 2017
+  url: https://mitpress.mit.edu/9780262037310/elements-of-causal-inference/
+  source_type: book
+  methodology_tags:
+  - causal_inference
+  - causal_graphs
+  - machine_learning
+  reliability_tier: seminal
+  license_or_access_notes: Open-access or official public page; ingest only lawful
+    local/open excerpts.
+  ingestion_status: open_access_pending_ingestion
+  notes: Causal inference and ML reference.
+  authors_or_organization: Peters, Janzing and Scholkopf
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: causal_trees_forests
+  title: Recursive Partitioning for Heterogeneous Causal Effects
+  year: 2016
+  url: https://doi.org/10.1073/pnas.1510489113
+  source_type: paper
+  methodology_tags:
+  - causal_ml
+  - heterogeneous_treatment_effects
+  reliability_tier: peer_reviewed
+  license_or_access_notes: Open-access or official public page; ingest only lawful
+    local/open excerpts.
+  ingestion_status: open_access_pending_ingestion
+  notes: Causal trees reference.
+  authors_or_organization: Athey and Imbens
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: causal_forests_wager_athey
+  title: Estimation and Inference of Heterogeneous Treatment Effects using Random
+    Forests
+  year: 2018
+  url: https://doi.org/10.1080/01621459.2017.1319839
+  source_type: paper
+  methodology_tags:
+  - causal_ml
+  - random_forests
+  reliability_tier: peer_reviewed
+  license_or_access_notes: Metadata only unless lawful full text is provided locally
+    by the user or the source is clearly open-access.
+  ingestion_status: metadata_only
+  notes: Causal forests reference.
+  authors_or_organization: Wager and Athey
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: double_ml
+  title: Double/Debiased Machine Learning for Treatment and Structural Parameters
+  year: 2018
+  url: https://doi.org/10.1111/ectj.12097
+  source_type: paper
+  methodology_tags:
+  - causal_ml
+  - double_machine_learning
+  reliability_tier: peer_reviewed
+  license_or_access_notes: Open-access or official public page; ingest only lawful
+    local/open excerpts.
+  ingestion_status: open_access_pending_ingestion
+  notes: Double/debiased ML reference.
+  authors_or_organization: Chernozhukov et al.
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: econml_docs
+  title: EconML Documentation
+  year: 2026
+  url: https://econml.azurewebsites.net/
+  source_type: docs
+  methodology_tags:
+  - causal_ml
+  - heterogeneous_treatment_effects
+  reliability_tier: official
+  license_or_access_notes: Official documentation; local curated note records only
+    lawful summary text.
+  ingestion_status: ingested_text
+  notes: Official EconML documentation.
+  authors_or_organization: EconML developers
+  objective_tags: []
+  software_ecosystem: python
+  local_path: data/rag_sources/text/econml_docs.md
+  ingestion_method: local_curated_text
+- source_id: dowhy_docs
+  title: DoWhy Documentation
+  year: 2026
+  url: https://www.pywhy.org/dowhy/
+  source_type: docs
+  methodology_tags:
+  - causal_inference
+  - causal_graphs
+  reliability_tier: official
+  license_or_access_notes: Official documentation; local curated note records only
+    lawful summary text.
+  ingestion_status: ingested_text
+  notes: Official DoWhy documentation.
+  authors_or_organization: DoWhy developers
+  objective_tags: []
+  software_ecosystem: python
+  local_path: data/rag_sources/text/dowhy_docs.md
+  ingestion_method: local_curated_text
+- source_id: pywhy_docs
+  title: PyWhy Documentation
+  year: 2026
+  url: https://www.pywhy.org/
+  source_type: docs
+  methodology_tags:
+  - causal_inference
+  - causal_discovery
+  reliability_tier: official
+  license_or_access_notes: Official documentation; metadata indexed by default, full
+    content only if mirrored lawfully.
+  ingestion_status: official_docs_pending_ingestion
+  notes: Official PyWhy ecosystem documentation.
+  authors_or_organization: PyWhy developers
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: dowhy_econml_examples
+  title: DoWhy and EconML Examples
+  year: 2026
+  url: https://www.pywhy.org/dowhy/v0.11/example_notebooks/dowhy-conditional-treatment-effects.html
+  source_type: tutorial
+  methodology_tags:
+  - causal_ml
+  - examples
+  reliability_tier: official
+  license_or_access_notes: Official documentation; metadata indexed by default, full
+    content only if mirrored lawfully.
+  ingestion_status: official_docs_pending_ingestion
+  notes: Example integration of causal identification and causal ML estimation.
+  authors_or_organization: PyWhy and Microsoft Research
+  objective_tags: []
+  software_ecosystem: python
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: shap_paper
+  title: A Unified Approach to Interpreting Model Predictions
+  year: 2017
+  url: https://arxiv.org/abs/1705.07874
+  source_type: paper
+  methodology_tags:
+  - interpretability
+  - shap
+  reliability_tier: peer_reviewed
+  license_or_access_notes: Open-access or official public page; ingest only lawful
+    local/open excerpts.
+  ingestion_status: open_access_pending_ingestion
+  notes: SHAP method reference.
+  authors_or_organization: Lundberg and Lee
+  objective_tags: []
+  software_ecosystem: python
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: lime_paper
+  title: Why Should I Trust You? Explaining the Predictions of Any Classifier
+  year: 2016
+  url: https://arxiv.org/abs/1602.04938
+  source_type: paper
+  methodology_tags:
+  - interpretability
+  - lime
+  reliability_tier: peer_reviewed
+  license_or_access_notes: Open-access or official public page; ingest only lawful
+    local/open excerpts.
+  ingestion_status: open_access_pending_ingestion
+  notes: LIME method reference.
+  authors_or_organization: Ribeiro, Singh and Guestrin
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: pdp_friedman
+  title: 'Greedy Function Approximation: A Gradient Boosting Machine'
+  year: 2001
+  url: https://doi.org/10.1214/aos/1013203451
+  source_type: paper
+  methodology_tags:
+  - partial_dependence
+  - gradient_boosting
+  - interpretability
+  reliability_tier: seminal
+  license_or_access_notes: Open-access or official public page; ingest only lawful
+    local/open excerpts.
+  ingestion_status: open_access_pending_ingestion
+  notes: Introduces partial dependence plots in gradient boosting context.
+  authors_or_organization: Jerome Friedman
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: ale_apley_zhu
+  title: Visualizing the Effects of Predictor Variables in Black Box Supervised Learning
+    Models
+  year: 2020
+  url: https://doi.org/10.1111/rssb.12377
+  source_type: paper
+  methodology_tags:
+  - interpretability
+  - accumulated_local_effects
+  reliability_tier: peer_reviewed
+  license_or_access_notes: Metadata only unless lawful full text is provided locally
+    by the user or the source is clearly open-access.
+  ingestion_status: metadata_only
+  notes: Accumulated local effects reference.
+  authors_or_organization: Apley and Zhu
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: sklearn_inspection_docs
+  title: scikit-learn Inspection Documentation
+  year: 2026
+  url: https://scikit-learn.org/stable/inspection.html
+  source_type: docs
+  methodology_tags:
+  - interpretability
+  - inspection
+  - permutation_importance
+  reliability_tier: official
+  license_or_access_notes: Official documentation; metadata indexed by default, full
+    content only if mirrored lawfully.
+  ingestion_status: ingested_text
+  notes: Official scikit-learn inspection docs.
+  authors_or_organization: scikit-learn developers
+  objective_tags:
+  - interpretable_ml
+  - prediction
+  software_ecosystem: python
+  local_path: data/rag_sources/text/sklearn_inspection_docs.md
+  ingestion_method: local_curated_text
+- source_id: shap_docs
+  title: SHAP Documentation
+  year: 2026
+  url: https://shap.readthedocs.io/en/latest/
+  source_type: docs
+  methodology_tags:
+  - interpretability
+  - shap
+  reliability_tier: official
+  license_or_access_notes: Official documentation; metadata indexed by default, full
+    content only if mirrored lawfully.
+  ingestion_status: official_docs_pending_ingestion
+  notes: Official SHAP documentation.
+  authors_or_organization: SHAP developers
+  objective_tags: []
+  software_ecosystem: python
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: alibi_explain_docs
+  title: Alibi Explain Documentation
+  year: 2026
+  url: https://docs.seldon.io/projects/alibi/en/stable/
+  source_type: docs
+  methodology_tags:
+  - interpretability
+  - model_auditing
+  reliability_tier: official
+  license_or_access_notes: Official documentation; metadata indexed by default, full
+    content only if mirrored lawfully.
+  ingestion_status: official_docs_pending_ingestion
+  notes: Official Alibi explainability docs.
+  authors_or_organization: Alibi developers
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: interpretml_docs
+  title: InterpretML Documentation
+  year: 2026
+  url: https://interpret.ml/docs/
+  source_type: docs
+  methodology_tags:
+  - interpretability
+  - model_auditing
+  reliability_tier: official
+  license_or_access_notes: Official documentation; metadata indexed by default, full
+    content only if mirrored lawfully.
+  ingestion_status: official_docs_pending_ingestion
+  notes: Official InterpretML docs.
+  authors_or_organization: InterpretML developers
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: model_cards
+  title: Model Cards for Model Reporting
+  year: 2019
+  url: https://doi.org/10.1145/3287560.3287596
+  source_type: paper
+  methodology_tags:
+  - model_auditing
+  - documentation
+  - fairness
+  reliability_tier: peer_reviewed
+  license_or_access_notes: Metadata only unless lawful full text is provided locally
+    by the user or the source is clearly open-access.
+  ingestion_status: metadata_only
+  notes: Model documentation and auditing reference.
+  authors_or_organization: Mitchell et al.
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: datasheets_datasets
+  title: Datasheets for Datasets
+  year: 2021
+  url: https://doi.org/10.1145/3458723
+  source_type: paper
+  methodology_tags:
+  - dataset_documentation
+  - reproducibility
+  - auditing
+  reliability_tier: peer_reviewed
+  license_or_access_notes: Metadata only unless lawful full text is provided locally
+    by the user or the source is clearly open-access.
+  ingestion_status: metadata_only
+  notes: Dataset documentation reference.
+  authors_or_organization: Gebru et al.
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: leakage_kaufman
+  title: 'Leakage in Data Mining: Formulation, Detection, and Avoidance'
+  year: 2012
+  url: https://doi.org/10.1145/2382577.2382579
+  source_type: paper
+  methodology_tags:
+  - leakage
+  - validation
+  - data_quality
+  reliability_tier: peer_reviewed
+  license_or_access_notes: Metadata only unless lawful full text is provided locally
+    by the user or the source is clearly open-access.
+  ingestion_status: metadata_only
+  notes: Key leakage detection and avoidance paper.
+  authors_or_organization: Kaufman, Rosset and Perlich
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: leakage_reproducibility_kapoor
+  title: Leakage and the Reproducibility Crisis in ML-based Science
+  year: 2023
+  url: https://arxiv.org/abs/2207.07048
+  source_type: paper
+  methodology_tags:
+  - leakage
+  - reproducibility
+  - scientific_ml
+  reliability_tier: peer_reviewed
+  license_or_access_notes: Open-access or official public page; ingest only lawful
+    local/open excerpts.
+  ingestion_status: open_access_pending_ingestion
+  notes: Modern leakage and reproducibility critique.
+  authors_or_organization: Kapoor and Narayanan
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: hidden_technical_debt
+  title: Hidden Technical Debt in Machine Learning Systems
+  year: 2015
+  url: https://papers.nips.cc/paper/5656-hidden-technical-debt-in-machine-learning-systems
+  source_type: paper
+  methodology_tags:
+  - ml_engineering
+  - reproducibility
+  - monitoring
+  reliability_tier: peer_reviewed
+  license_or_access_notes: Open-access or official public page; ingest only lawful
+    local/open excerpts.
+  ingestion_status: open_access_pending_ingestion
+  notes: ML systems risk and maintainability reference.
+  authors_or_organization: Sculley et al.
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: data_validation_ml
+  title: Data Validation for Machine Learning
+  year: 2019
+  url: https://mlsys.org/Conferences/2019/doc/2019/167.pdf
+  source_type: paper
+  methodology_tags:
+  - data_quality
+  - validation
+  - ml_engineering
+  reliability_tier: peer_reviewed
+  license_or_access_notes: Open-access or official public page; ingest only lawful
+    local/open excerpts.
+  ingestion_status: open_access_pending_ingestion
+  notes: Reference for data validation in ML pipelines.
+  authors_or_organization: Breck et al.
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: great_expectations_docs
+  title: Great Expectations Documentation
+  year: 2026
+  url: https://docs.greatexpectations.io/
+  source_type: docs
+  methodology_tags:
+  - data_quality
+  - validation
+  reliability_tier: official
+  license_or_access_notes: Official documentation; metadata indexed by default, full
+    content only if mirrored lawfully.
+  ingestion_status: official_docs_pending_ingestion
+  notes: Official data quality framework docs.
+  authors_or_organization: Great Expectations developers
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: pandera_docs
+  title: Pandera Documentation
+  year: 2026
+  url: https://pandera.readthedocs.io/en/stable/
+  source_type: docs
+  methodology_tags:
+  - data_quality
+  - validation
+  reliability_tier: official
+  license_or_access_notes: Official documentation; metadata indexed by default, full
+    content only if mirrored lawfully.
+  ingestion_status: official_docs_pending_ingestion
+  notes: Official dataframe validation documentation.
+  authors_or_organization: Pandera developers
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: evidently_docs
+  title: Evidently Documentation
+  year: 2026
+  url: https://docs.evidentlyai.com/
+  source_type: docs
+  methodology_tags:
+  - drift
+  - monitoring
+  - data_quality
+  reliability_tier: official
+  license_or_access_notes: Official documentation; metadata indexed by default, full
+    content only if mirrored lawfully.
+  ingestion_status: official_docs_pending_ingestion
+  notes: Official model monitoring and drift docs.
+  authors_or_organization: Evidently AI developers
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: deepchecks_docs
+  title: Deepchecks Documentation
+  year: 2026
+  url: https://docs.deepchecks.com/
+  source_type: docs
+  methodology_tags:
+  - data_quality
+  - validation
+  - monitoring
+  reliability_tier: official
+  license_or_access_notes: Official documentation; metadata indexed by default, full
+    content only if mirrored lawfully.
+  ingestion_status: official_docs_pending_ingestion
+  notes: Official ML validation and monitoring docs.
+  authors_or_organization: Deepchecks developers
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: mlflow_docs
+  title: MLflow Documentation
+  year: 2026
+  url: https://mlflow.org/docs/latest/
+  source_type: docs
+  methodology_tags:
+  - reproducibility
+  - experiment_tracking
+  reliability_tier: official
+  license_or_access_notes: Official documentation; metadata indexed by default, full
+    content only if mirrored lawfully.
+  ingestion_status: official_docs_pending_ingestion
+  notes: Official experiment tracking documentation.
+  authors_or_organization: MLflow developers
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: dvc_docs
+  title: DVC Documentation
+  year: 2026
+  url: https://dvc.org/doc
+  source_type: docs
+  methodology_tags:
+  - reproducibility
+  - data_versioning
+  reliability_tier: official
+  license_or_access_notes: Official documentation; metadata indexed by default, full
+    content only if mirrored lawfully.
+  ingestion_status: official_docs_pending_ingestion
+  notes: Official data and model versioning docs.
+  authors_or_organization: DVC developers
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: feast_docs
+  title: Feast Documentation
+  year: 2026
+  url: https://docs.feast.dev/
+  source_type: docs
+  methodology_tags:
+  - feature_store
+  - ml_engineering
+  reliability_tier: official
+  license_or_access_notes: Official documentation; metadata indexed by default, full
+    content only if mirrored lawfully.
+  ingestion_status: official_docs_pending_ingestion
+  notes: Feature store docs for future production workflows.
+  authors_or_organization: Feast developers
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: whylabs_docs
+  title: WhyLabs Documentation
+  year: 2026
+  url: https://docs.whylabs.ai/
+  source_type: docs
+  methodology_tags:
+  - monitoring
+  - drift
+  - data_quality
+  reliability_tier: official
+  license_or_access_notes: Official documentation; metadata indexed by default, full
+    content only if mirrored lawfully.
+  ingestion_status: official_docs_pending_ingestion
+  notes: Monitoring docs for future production workflows.
+  authors_or_organization: WhyLabs developers
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: rag_original
+  title: Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks
+  year: 2020
+  url: https://arxiv.org/abs/2005.11401
+  source_type: paper
+  methodology_tags:
+  - rag
+  - retrieval
+  - grounded_generation
+  reliability_tier: peer_reviewed
+  license_or_access_notes: Open-access or official public page; ingest only lawful
+    local/open excerpts.
+  ingestion_status: open_access_pending_ingestion
+  notes: Original RAG architecture paper.
+  authors_or_organization: Lewis et al.
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: langgraph_docs
+  title: LangGraph Documentation
+  year: 2026
+  url: https://langchain-ai.github.io/langgraph/
+  source_type: docs
+  methodology_tags:
+  - agents
+  - orchestration
+  reliability_tier: official
+  license_or_access_notes: Official documentation; metadata indexed by default, full
+    content only if mirrored lawfully.
+  ingestion_status: official_docs_pending_ingestion
+  notes: Official graph/agent orchestration docs.
+  authors_or_organization: LangChain
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: langchain_rag_docs
+  title: LangChain RAG Documentation
+  year: 2026
+  url: https://python.langchain.com/docs/tutorials/rag/
+  source_type: docs
+  methodology_tags:
+  - rag
+  - retrieval
+  - implementation
+  reliability_tier: official
+  license_or_access_notes: Official documentation; metadata indexed by default, full
+    content only if mirrored lawfully.
+  ingestion_status: official_docs_pending_ingestion
+  notes: Official RAG tutorial documentation.
+  authors_or_organization: LangChain
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: llamaindex_rag_docs
+  title: LlamaIndex Documentation
+  year: 2026
+  url: https://docs.llamaindex.ai/
+  source_type: docs
+  methodology_tags:
+  - rag
+  - retrieval
+  - implementation
+  reliability_tier: official
+  license_or_access_notes: Official documentation; metadata indexed by default, full
+    content only if mirrored lawfully.
+  ingestion_status: official_docs_pending_ingestion
+  notes: Official retrieval and indexing documentation.
+  authors_or_organization: LlamaIndex
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: chromadb_docs
+  title: ChromaDB Documentation
+  year: 2026
+  url: https://docs.trychroma.com/
+  source_type: docs
+  methodology_tags:
+  - vectorstore
+  - retrieval
+  - implementation
+  reliability_tier: official
+  license_or_access_notes: Official documentation; metadata indexed by default, full
+    content only if mirrored lawfully.
+  ingestion_status: official_docs_pending_ingestion
+  notes: Official ChromaDB vector store docs.
+  authors_or_organization: Chroma
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: qdrant_docs
+  title: Qdrant Documentation
+  year: 2026
+  url: https://qdrant.tech/documentation/
+  source_type: docs
+  methodology_tags:
+  - vectorstore
+  - retrieval
+  - implementation
+  reliability_tier: official
+  license_or_access_notes: Official documentation; metadata indexed by default, full
+    content only if mirrored lawfully.
+  ingestion_status: official_docs_pending_ingestion
+  notes: Official Qdrant docs for future vector store alternatives.
+  authors_or_organization: Qdrant
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: faiss_docs
+  title: FAISS Documentation
+  year: 2026
+  url: https://faiss.ai/
+  source_type: docs
+  methodology_tags:
+  - vectorstore
+  - retrieval
+  - implementation
+  reliability_tier: official
+  license_or_access_notes: Official documentation; metadata indexed by default, full
+    content only if mirrored lawfully.
+  ingestion_status: official_docs_pending_ingestion
+  notes: Official similarity search library docs.
+  authors_or_organization: FAISS developers
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: ragas_docs
+  title: Ragas Documentation
+  year: 2026
+  url: https://docs.ragas.io/
+  source_type: docs
+  methodology_tags:
+  - rag_evaluation
+  - retrieval
+  reliability_tier: official
+  license_or_access_notes: Official documentation; metadata indexed by default, full
+    content only if mirrored lawfully.
+  ingestion_status: official_docs_pending_ingestion
+  notes: Official RAG evaluation docs.
+  authors_or_organization: Ragas developers
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: trulens_docs
+  title: TruLens Documentation
+  year: 2026
+  url: https://www.trulens.org/
+  source_type: docs
+  methodology_tags:
+  - rag_evaluation
+  - llm_evaluation
+  reliability_tier: official
+  license_or_access_notes: Official documentation; metadata indexed by default, full
+    content only if mirrored lawfully.
+  ingestion_status: official_docs_pending_ingestion
+  notes: RAG/LLM evaluation tooling docs.
+  authors_or_organization: TruLens developers
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: dspy_docs
+  title: DSPy Documentation
+  year: 2026
+  url: https://dspy.ai/
+  source_type: docs
+  methodology_tags:
+  - llm_pipelines
+  - optimization
+  reliability_tier: official
+  license_or_access_notes: Official documentation; metadata indexed by default, full
+    content only if mirrored lawfully.
+  ingestion_status: official_docs_pending_ingestion
+  notes: Declarative LM pipeline docs for future prompt optimization.
+  authors_or_organization: DSPy developers
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: crewai_docs
+  title: CrewAI Documentation
+  year: 2026
+  url: https://docs.crewai.com/
+  source_type: docs
+  methodology_tags:
+  - agents
+  - orchestration
+  reliability_tier: official
+  license_or_access_notes: Official documentation; metadata indexed by default, full
+    content only if mirrored lawfully.
+  ingestion_status: official_docs_pending_ingestion
+  notes: Agent orchestration docs for future comparisons.
+  authors_or_organization: CrewAI
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: haystack_docs
+  title: Haystack Documentation
+  year: 2026
+  url: https://docs.haystack.deepset.ai/
+  source_type: docs
+  methodology_tags:
+  - rag
+  - retrieval
+  - orchestration
+  reliability_tier: official
+  license_or_access_notes: Official documentation; metadata indexed by default, full
+    content only if mirrored lawfully.
+  ingestion_status: official_docs_pending_ingestion
+  notes: RAG pipeline framework docs.
+  authors_or_organization: deepset
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: hallucination_faithfulness_survey
+  title: Survey of Hallucination in Natural Language Generation
+  year: 2023
+  url: https://doi.org/10.1145/3571730
+  source_type: paper
+  methodology_tags:
+  - hallucination
+  - grounded_generation
+  - evaluation
+  reliability_tier: peer_reviewed
+  license_or_access_notes: Metadata only unless lawful full text is provided locally
+    by the user or the source is clearly open-access.
+  ingestion_status: metadata_only
+  notes: General hallucination risk reference for grounded reporting.
+  authors_or_organization: Ji et al.
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: sklearn_blog_examples
+  title: scikit-learn Examples
+  year: 2026
+  url: https://scikit-learn.org/stable/auto_examples/index.html
+  source_type: tutorial
+  methodology_tags:
+  - implementation
+  - examples
+  reliability_tier: official
+  license_or_access_notes: Official documentation; metadata indexed by default, full
+    content only if mirrored lawfully.
+  ingestion_status: official_docs_pending_ingestion
+  notes: Official examples; use as implementation guidance.
+  authors_or_organization: scikit-learn developers
+  objective_tags: []
+  software_ecosystem: python
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: pymc_labs_blog
+  title: PyMC Labs Blog
+  year: 2026
+  url: https://www.pymc-labs.com/blog-posts/
+  source_type: blog
+  methodology_tags:
+  - bayesian_workflow
+  - applied_statistics
+  reliability_tier: engineering_blog
+  license_or_access_notes: Open-access or official public page; ingest only lawful
+    local/open excerpts.
+  ingestion_status: open_access_pending_ingestion
+  notes: Applied Bayesian blog; secondary source only.
+  authors_or_organization: PyMC Labs
+  objective_tags: []
+  software_ecosystem: python
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: stan_case_studies
+  title: Stan Case Studies
+  year: 2026
+  url: https://mc-stan.org/users/documentation/case-studies.html
+  source_type: tutorial
+  methodology_tags:
+  - bayesian_workflow
+  - model_checking
+  reliability_tier: official
+  license_or_access_notes: Open-access or official public page; ingest only lawful
+    local/open excerpts.
+  ingestion_status: official_docs_pending_ingestion
+  notes: Case studies for Bayesian modeling workflow.
+  authors_or_organization: Stan developers and community
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: tidymodels_blog
+  title: tidymodels Blog
+  year: 2026
+  url: https://www.tidymodels.org/blog/
+  source_type: blog
+  methodology_tags:
+  - workflows
+  - resampling
+  - implementation
+  reliability_tier: engineering_blog
+  license_or_access_notes: Open-access or official public page; ingest only lawful
+    local/open excerpts.
+  ingestion_status: open_access_pending_ingestion
+  notes: Practical modeling workflow posts; secondary source.
+  authors_or_organization: tidymodels developers
+  objective_tags: []
+  software_ecosystem: r
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: autogluon_blog_docs
+  title: AutoGluon Tutorials and Resources
+  year: 2026
+  url: https://auto.gluon.ai/stable/tutorials/index.html
+  source_type: docs
+  methodology_tags:
+  - automl
+  - tabular_ml
+  reliability_tier: official
+  license_or_access_notes: Official documentation; metadata indexed by default, full
+    content only if mirrored lawfully.
+  ingestion_status: official_docs_pending_ingestion
+  notes: Official AutoGluon tutorials.
+  authors_or_organization: AWS AutoGluon
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: google_research_tabular
+  title: Google Research Blog
+  year: 2026
+  url: https://research.google/blog/
+  source_type: blog
+  methodology_tags:
+  - research_blog
+  - tabular_ml
+  - deep_learning
+  reliability_tier: engineering_blog
+  license_or_access_notes: Open-access or official public page; ingest only lawful
+    local/open excerpts.
+  ingestion_status: open_access_pending_ingestion
+  notes: High-signal engineering/research blog; secondary source.
+  authors_or_organization: Google Research
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: microsoft_econml_blog
+  title: Microsoft Research EconML Posts
+  year: 2026
+  url: https://www.microsoft.com/en-us/research/project/econml/
+  source_type: blog
+  methodology_tags:
+  - causal_ml
+  - engineering_blog
+  reliability_tier: engineering_blog
+  license_or_access_notes: Open-access or official public page; ingest only lawful
+    local/open excerpts.
+  ingestion_status: open_access_pending_ingestion
+  notes: Causal ML project and research blog source.
+  authors_or_organization: Microsoft Research
+  objective_tags: []
+  software_ecosystem: python
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: netflix_experimentation_blog
+  title: 'Netflix Technology Blog: Experimentation'
+  year: 2026
+  url: https://netflixtechblog.com/tagged/experimentation
+  source_type: blog
+  methodology_tags:
+  - experimentation
+  - causal_inference
+  - metrics
+  reliability_tier: engineering_blog
+  license_or_access_notes: Open-access or official public page; ingest only lawful
+    local/open excerpts.
+  ingestion_status: open_access_pending_ingestion
+  notes: Engineering practice source for experimentation.
+  authors_or_organization: Netflix Technology Blog
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: uber_causal_blog
+  title: 'Uber Engineering: Causal Inference'
+  year: 2026
+  url: https://www.uber.com/en-ES/blog/engineering/
+  source_type: blog
+  methodology_tags:
+  - causal_inference
+  - uplift_modeling
+  - engineering_blog
+  reliability_tier: engineering_blog
+  license_or_access_notes: Open-access or official public page; ingest only lawful
+    local/open excerpts.
+  ingestion_status: open_access_pending_ingestion
+  notes: Engineering blog; use only as practice evidence, not primary method proof.
+  authors_or_organization: Uber Engineering
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: airbnb_experimentation_blog
+  title: Airbnb Engineering and Data Science Blog
+  year: 2026
+  url: https://medium.com/airbnb-engineering
+  source_type: blog
+  methodology_tags:
+  - experimentation
+  - metrics
+  - causal_inference
+  reliability_tier: engineering_blog
+  license_or_access_notes: Open-access or official public page; ingest only lawful
+    local/open excerpts.
+  ingestion_status: open_access_pending_ingestion
+  notes: Engineering practice source for experimentation and metrics.
+  authors_or_organization: Airbnb
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: stitch_fix_algorithms_blog
+  title: Stitch Fix Algorithms Blog
+  year: 2026
+  url: https://multithreaded.stitchfix.com/blog/
+  source_type: blog
+  methodology_tags:
+  - applied_ml
+  - experimentation
+  reliability_tier: engineering_blog
+  license_or_access_notes: Open-access or official public page; ingest only lawful
+    local/open excerpts.
+  ingestion_status: open_access_pending_ingestion
+  notes: Applied ML engineering blog; secondary source.
+  authors_or_organization: Stitch Fix
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: meta_experimentation_research
+  title: Meta Research and Engineering Posts
+  year: 2026
+  url: https://engineering.fb.com/
+  source_type: blog
+  methodology_tags:
+  - experimentation
+  - statistics
+  - engineering_blog
+  reliability_tier: engineering_blog
+  license_or_access_notes: Open-access or official public page; ingest only lawful
+    local/open excerpts.
+  ingestion_status: open_access_pending_ingestion
+  notes: Engineering posts; secondary source.
+  authors_or_organization: Meta
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: kaggle_tabular_writeups
+  title: Kaggle Winning Solution Write-ups
+  year: 2026
+  url: https://www.kaggle.com/discussions
+  source_type: thread
+  methodology_tags:
+  - tabular_ml
+  - competitions
+  - practical_modeling
+  reliability_tier: community
+  license_or_access_notes: Open-access or official public page; ingest only lawful
+    local/open excerpts.
+  ingestion_status: open_access_pending_ingestion
+  notes: Competition practice source; never treated as primary methodological evidence.
+  authors_or_organization: Kaggle community
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: crossvalidated_canonical_threads
+  title: Cross Validated Canonical Threads
+  year: 2026
+  url: https://stats.stackexchange.com/
+  source_type: thread
+  methodology_tags:
+  - statistics
+  - diagnostics
+  - model_selection
+  reliability_tier: community
+  license_or_access_notes: Open-access or official public page; ingest only lawful
+    local/open excerpts.
+  ingestion_status: open_access_pending_ingestion
+  notes: Community consensus source; useful for heuristics but lower tier than papers
+    or official docs.
+  authors_or_organization: Cross Validated community
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: random_forests_breiman
+  title: Random Forests
+  year: 2001
+  url: https://doi.org/10.1023/A:1010933404324
+  source_type: paper
+  methodology_tags:
+  - random_forests
+  - ensemble_methods
+  - tabular_ml
+  reliability_tier: seminal
+  license_or_access_notes: Metadata only unless lawful full text is provided locally
+    by the user or the source is clearly open-access.
+  ingestion_status: metadata_only
+  notes: Additional verified source for random forest baselines.
+  authors_or_organization: Leo Breiman
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: cart_breiman
+  title: Classification and Regression Trees
+  year: 1984
+  url: https://doi.org/10.1201/9781315139470
+  source_type: book
+  methodology_tags:
+  - decision_trees
+  - regression
+  - classification
+  reliability_tier: seminal
+  license_or_access_notes: Metadata only unless lawful full text is provided locally
+    by the user or the source is clearly open-access.
+  ingestion_status: metadata_only
+  notes: Additional verified source for tree-based baselines.
+  authors_or_organization: Breiman, Friedman, Olshen and Stone
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: gradient_boosting_friedman
+  title: 'Greedy Function Approximation: A Gradient Boosting Machine'
+  year: 2001
+  url: https://doi.org/10.1214/aos/1013203451
+  source_type: paper
+  methodology_tags:
+  - gradient_boosting
+  - ensemble_methods
+  reliability_tier: seminal
+  license_or_access_notes: Open-access or official public page; ingest only lawful
+    local/open excerpts.
+  ingestion_status: open_access_pending_ingestion
+  notes: Additional verified source for gradient boosting baselines.
+  authors_or_organization: Jerome Friedman
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: lasso_tibshirani
+  title: Regression Shrinkage and Selection via the Lasso
+  year: 1996
+  url: https://doi.org/10.1111/j.2517-6161.1996.tb02080.x
+  source_type: paper
+  methodology_tags:
+  - regularization
+  - feature_selection
+  - regression
+  reliability_tier: seminal
+  license_or_access_notes: Metadata only unless lawful full text is provided locally
+    by the user or the source is clearly open-access.
+  ingestion_status: metadata_only
+  notes: Additional verified source for L1 regularization.
+  authors_or_organization: Robert Tibshirani
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: elastic_net_zou_hastie
+  title: Regularization and Variable Selection via the Elastic Net
+  year: 2005
+  url: https://doi.org/10.1111/j.1467-9868.2005.00503.x
+  source_type: paper
+  methodology_tags:
+  - regularization
+  - multicollinearity
+  - regression
+  reliability_tier: seminal
+  license_or_access_notes: Metadata only unless lawful full text is provided locally
+    by the user or the source is clearly open-access.
+  ingestion_status: metadata_only
+  notes: Additional verified source for regularization under correlated predictors.
+  authors_or_organization: Zou and Hastie
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: ridge_hoerl_kennard
+  title: 'Ridge Regression: Biased Estimation for Nonorthogonal Problems'
+  year: 1970
+  url: https://doi.org/10.1080/00401706.1970.10488634
+  source_type: paper
+  methodology_tags:
+  - regularization
+  - multicollinearity
+  - regression
+  reliability_tier: seminal
+  license_or_access_notes: Metadata only unless lawful full text is provided locally
+    by the user or the source is clearly open-access.
+  ingestion_status: metadata_only
+  notes: Additional verified source for ridge under nonorthogonal predictors.
+  authors_or_organization: Hoerl and Kennard
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: glm_nelder_wedderburn
+  title: Generalized Linear Models
+  year: 1972
+  url: https://doi.org/10.2307/2344614
+  source_type: paper
+  methodology_tags:
+  - glm
+  - regression
+  - statistical_modeling
+  reliability_tier: seminal
+  license_or_access_notes: Metadata only unless lawful full text is provided locally
+    by the user or the source is clearly open-access.
+  ingestion_status: metadata_only
+  notes: Additional verified source for GLM foundations.
+  authors_or_organization: Nelder and Wedderburn
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: box_cox_transformations
+  title: An Analysis of Transformations
+  year: 1964
+  url: https://doi.org/10.1111/j.2517-6161.1964.tb00553.x
+  source_type: paper
+  methodology_tags:
+  - transformations
+  - regression_diagnostics
+  reliability_tier: seminal
+  license_or_access_notes: Metadata only unless lawful full text is provided locally
+    by the user or the source is clearly open-access.
+  ingestion_status: metadata_only
+  notes: Additional verified source for response transformations.
+  authors_or_organization: Box and Cox
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: cook_distance
+  title: Detection of Influential Observation in Linear Regression
+  year: 1977
+  url: https://doi.org/10.2307/1268249
+  source_type: paper
+  methodology_tags:
+  - influence
+  - outliers
+  - regression_diagnostics
+  reliability_tier: seminal
+  license_or_access_notes: Metadata only unless lawful full text is provided locally
+    by the user or the source is clearly open-access.
+  ingestion_status: metadata_only
+  notes: Additional verified source for influence diagnostics.
+  authors_or_organization: R. Dennis Cook
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: vif_belsley
+  title: 'Regression Diagnostics: Identifying Influential Data and Sources of Collinearity'
+  year: 1980
+  url: https://doi.org/10.1002/0471725153
+  source_type: book
+  methodology_tags:
+  - multicollinearity
+  - influence
+  - regression_diagnostics
+  reliability_tier: seminal
+  license_or_access_notes: Metadata only unless lawful full text is provided locally
+    by the user or the source is clearly open-access.
+  ingestion_status: metadata_only
+  notes: Additional verified source for collinearity and influence diagnostics.
+  authors_or_organization: Belsley, Kuh and Welsch
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: auc_hand_till
+  title: A Simple Generalisation of the Area Under the ROC Curve for Multiple Class
+    Classification Problems
+  year: 2001
+  url: https://doi.org/10.1023/A:1010920819831
+  source_type: paper
+  methodology_tags:
+  - classification_metrics
+  - roc_auc
+  reliability_tier: peer_reviewed
+  license_or_access_notes: Metadata only unless lawful full text is provided locally
+    by the user or the source is clearly open-access.
+  ingestion_status: metadata_only
+  notes: Additional verified source for multiclass AUC.
+  authors_or_organization: Hand and Till
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: roc_fawcett
+  title: An Introduction to ROC Analysis
+  year: 2006
+  url: https://doi.org/10.1016/j.patrec.2005.10.010
+  source_type: paper
+  methodology_tags:
+  - classification_metrics
+  - roc_auc
+  reliability_tier: peer_reviewed
+  license_or_access_notes: Metadata only unless lawful full text is provided locally
+    by the user or the source is clearly open-access.
+  ingestion_status: metadata_only
+  notes: Additional verified source for ROC analysis.
+  authors_or_organization: Tom Fawcett
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: precision_recall_davis_goadrich
+  title: The Relationship Between Precision-Recall and ROC Curves
+  year: 2006
+  url: https://doi.org/10.1145/1143844.1143874
+  source_type: paper
+  methodology_tags:
+  - classification_metrics
+  - imbalanced_data
+  reliability_tier: peer_reviewed
+  license_or_access_notes: Metadata only unless lawful full text is provided locally
+    by the user or the source is clearly open-access.
+  ingestion_status: metadata_only
+  notes: Additional verified source for PR curves under class imbalance.
+  authors_or_organization: Davis and Goadrich
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: brier_score
+  title: Verification of Forecasts Expressed in Terms of Probability
+  year: 1950
+  url: https://doi.org/10.1175/1520-0493(1950)078%3C0001:VOFEIT%3E2.0.CO;2
+  source_type: paper
+  methodology_tags:
+  - calibration
+  - probabilistic_forecasting
+  - metrics
+  reliability_tier: seminal
+  license_or_access_notes: Metadata only unless lawful full text is provided locally
+    by the user or the source is clearly open-access.
+  ingestion_status: metadata_only
+  notes: Additional verified source for Brier score and probabilistic forecast evaluation.
+  authors_or_organization: Glenn Brier
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: calibration_platt
+  title: Probabilistic Outputs for Support Vector Machines and Comparisons to Regularized
+    Likelihood Methods
+  year: 1999
+  url: https://www.microsoft.com/en-us/research/publication/probabilistic-outputs-for-support-vector-machines-and-comparisons-to-regularized-likelihood-methods/
+  source_type: paper
+  methodology_tags:
+  - calibration
+  - classification
+  reliability_tier: peer_reviewed
+  license_or_access_notes: Open-access or official public page; ingest only lawful
+    local/open excerpts.
+  ingestion_status: open_access_pending_ingestion
+  notes: Additional verified source for Platt scaling.
+  authors_or_organization: John Platt
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: calibration_zadrozny_elkan
+  title: Transforming Classifier Scores into Accurate Multiclass Probability Estimates
+  year: 2002
+  url: https://doi.org/10.1145/775047.775151
+  source_type: paper
+  methodology_tags:
+  - calibration
+  - classification
+  reliability_tier: peer_reviewed
+  license_or_access_notes: Metadata only unless lawful full text is provided locally
+    by the user or the source is clearly open-access.
+  ingestion_status: metadata_only
+  notes: Additional verified source for probability calibration.
+  authors_or_organization: Zadrozny and Elkan
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: calibration_niculescu_mizil
+  title: Predicting Good Probabilities with Supervised Learning
+  year: 2005
+  url: https://doi.org/10.1145/1102351.1102430
+  source_type: paper
+  methodology_tags:
+  - calibration
+  - classification
+  reliability_tier: peer_reviewed
+  license_or_access_notes: Metadata only unless lawful full text is provided locally
+    by the user or the source is clearly open-access.
+  ingestion_status: metadata_only
+  notes: Additional verified source for calibration behavior of classifiers.
+  authors_or_organization: Niculescu-Mizil and Caruana
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: calibration_van_calster
+  title: 'Calibration: The Achilles Heel of Predictive Analytics'
+  year: 2019
+  url: https://doi.org/10.1186/s41512-019-0056-7
+  source_type: paper
+  methodology_tags:
+  - calibration
+  - prediction_models
+  reliability_tier: peer_reviewed
+  license_or_access_notes: Open-access or official public page; ingest only lawful
+    local/open excerpts.
+  ingestion_status: open_access_pending_ingestion
+  notes: Additional verified source for calibration hierarchy and interpretation.
+  authors_or_organization: Van Calster et al.
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: nested_cv_varma_simon
+  title: Bias in Error Estimation When Using Cross-Validation for Model Selection
+  year: 2006
+  url: https://doi.org/10.1186/1471-2105-7-91
+  source_type: paper
+  methodology_tags:
+  - cross_validation
+  - model_selection
+  - leakage
+  reliability_tier: peer_reviewed
+  license_or_access_notes: Open-access or official public page; ingest only lawful
+    local/open excerpts.
+  ingestion_status: ingested_text
+  notes: Additional verified source for nested validation and model selection bias.
+  authors_or_organization: Varma and Simon
+  objective_tags:
+  - prediction
+  - tabular_ml
+  software_ecosystem: general
+  local_path: data/rag_sources/text/nested_cv_varma_simon.md
+  ingestion_method: local_curated_text
+- source_id: statistical_tests_dietterich
+  title: Approximate Statistical Tests for Comparing Supervised Classification Learning
+    Algorithms
+  year: 1998
+  url: https://doi.org/10.1162/089976698300017197
+  source_type: paper
+  methodology_tags:
+  - model_comparison
+  - classification
+  - statistical_testing
+  reliability_tier: peer_reviewed
+  license_or_access_notes: Metadata only unless lawful full text is provided locally
+    by the user or the source is clearly open-access.
+  ingestion_status: metadata_only
+  notes: Additional verified source for classifier comparison testing.
+  authors_or_organization: Thomas Dietterich
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: nadeau_bengio_cv
+  title: Inference for the Generalization Error
+  year: 2003
+  url: https://doi.org/10.1023/A:1024068626366
+  source_type: paper
+  methodology_tags:
+  - cross_validation
+  - statistical_testing
+  - model_comparison
+  reliability_tier: peer_reviewed
+  license_or_access_notes: Metadata only unless lawful full text is provided locally
+    by the user or the source is clearly open-access.
+  ingestion_status: metadata_only
+  notes: Additional verified source for uncertainty in CV estimates.
+  authors_or_organization: Nadeau and Bengio
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: demsar_classifier_comparison
+  title: Statistical Comparisons of Classifiers over Multiple Data Sets
+  year: 2006
+  url: https://jmlr.org/papers/v7/demsar06a.html
+  source_type: paper
+  methodology_tags:
+  - model_comparison
+  - benchmark_design
+  reliability_tier: peer_reviewed
+  license_or_access_notes: Open-access or official public page; ingest only lawful
+    local/open excerpts.
+  ingestion_status: open_access_pending_ingestion
+  notes: Additional verified source for multi-dataset algorithm comparisons.
+  authors_or_organization: Janez Demsar
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: imbalanced_learning_he_mah
+  title: Learning from Imbalanced Data
+  year: 2009
+  url: https://doi.org/10.1109/TKDE.2008.239
+  source_type: paper
+  methodology_tags:
+  - imbalanced_data
+  - classification_metrics
+  reliability_tier: peer_reviewed
+  license_or_access_notes: Metadata only unless lawful full text is provided locally
+    by the user or the source is clearly open-access.
+  ingestion_status: metadata_only
+  notes: Additional verified source for imbalanced classification caveats.
+  authors_or_organization: He and Garcia
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: prediction_model_sample_size_riley
+  title: Minimum Sample Size for Developing a Multivariable Prediction Model
+  year: 2019
+  url: https://doi.org/10.1002/sim.7992
+  source_type: paper
+  methodology_tags:
+  - prediction_models
+  - sample_size
+  - overfitting
+  reliability_tier: peer_reviewed
+  license_or_access_notes: Open-access or official public page; ingest only lawful
+    local/open excerpts.
+  ingestion_status: open_access_pending_ingestion
+  notes: Additional verified source for sample size and overfitting risk.
+  authors_or_organization: Riley et al.
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: steyerberg_prediction_models
+  title: Clinical Prediction Models
+  year: 2019
+  url: https://link.springer.com/book/10.1007/978-3-030-16399-0
+  source_type: book
+  methodology_tags:
+  - prediction_models
+  - validation
+  - calibration
+  reliability_tier: peer_reviewed
+  license_or_access_notes: Metadata only unless lawful full text is provided locally
+    by the user or the source is clearly open-access.
+  ingestion_status: metadata_only
+  notes: Additional verified source for prediction model development and validation.
+  authors_or_organization: Ewout Steyerberg
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: events_per_variable_austin_steyerberg
+  title: Events per Variable and the Relative Performance of Different Strategies
+    for Estimating the Out-of-Sample Validity of Logistic Regression Models
+  year: 2017
+  url: https://doi.org/10.1002/sim.7271
+  source_type: paper
+  methodology_tags:
+  - prediction_models
+  - logistic_regression
+  - overfitting
+  reliability_tier: peer_reviewed
+  license_or_access_notes: Metadata only unless lawful full text is provided locally
+    by the user or the source is clearly open-access.
+  ingestion_status: metadata_only
+  notes: Additional verified source for logistic prediction model overfitting risk.
+  authors_or_organization: Austin and Steyerberg
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: target_leakage_kaggle_walmart
+  title: 'Kaggle Discussion: Leakage Examples in Competitions'
+  year: 2026
+  url: https://www.kaggle.com/discussions
+  source_type: thread
+  methodology_tags:
+  - leakage
+  - practical_modeling
+  reliability_tier: community
+  license_or_access_notes: Open-access or official public page; ingest only lawful
+    local/open excerpts.
+  ingestion_status: open_access_pending_ingestion
+  notes: Additional community source for practical leakage examples; not primary evidence.
+  authors_or_organization: Kaggle community
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: time_series_cv_bergmeir
+  title: A Note on the Validity of Cross-Validation for Evaluating Autoregressive
+    Time Series Prediction
+  year: 2018
+  url: https://doi.org/10.1016/j.csda.2017.11.003
+  source_type: paper
+  methodology_tags:
+  - time_series
+  - cross_validation
+  - leakage
+  reliability_tier: peer_reviewed
+  license_or_access_notes: Metadata only unless lawful full text is provided locally
+    by the user or the source is clearly open-access.
+  ingestion_status: metadata_only
+  notes: Additional verified source for time-series validation caveats.
+  authors_or_organization: Bergmeir, Hyndman and Koo
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: probabilistic_forecasting_gneiting
+  title: Strictly Proper Scoring Rules, Prediction, and Estimation
+  year: 2007
+  url: https://doi.org/10.1198/016214506000001437
+  source_type: paper
+  methodology_tags:
+  - uncertainty
+  - probabilistic_forecasting
+  - metrics
+  reliability_tier: peer_reviewed
+  license_or_access_notes: Metadata only unless lawful full text is provided locally
+    by the user or the source is clearly open-access.
+  ingestion_status: metadata_only
+  notes: Additional verified source for proper scoring rules.
+  authors_or_organization: Gneiting and Raftery
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: prediction_intervals_hyndman
+  title: 'Forecasting: Principles and Practice'
+  year: 2021
+  url: https://otexts.com/fpp3/
+  source_type: book
+  methodology_tags:
+  - time_series
+  - uncertainty
+  - validation
+  reliability_tier: peer_reviewed
+  license_or_access_notes: Open-access or official public page; ingest only lawful
+    local/open excerpts.
+  ingestion_status: open_access_pending_ingestion
+  notes: Additional open source for forecasting validation and intervals.
+  authors_or_organization: Hyndman and Athanasopoulos
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: multiple_testing_benjamini_hochberg
+  title: Controlling the False Discovery Rate
+  year: 1995
+  url: https://doi.org/10.1111/j.2517-6161.1995.tb02031.x
+  source_type: paper
+  methodology_tags:
+  - multiple_testing
+  - p_values
+  - validation
+  reliability_tier: seminal
+  license_or_access_notes: Metadata only unless lawful full text is provided locally
+    by the user or the source is clearly open-access.
+  ingestion_status: metadata_only
+  notes: Additional verified source for multiple testing and p-hacking safeguards.
+  authors_or_organization: Benjamini and Hochberg
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: model_selection_burnham_anderson
+  title: Model Selection and Multimodel Inference
+  year: 2002
+  url: https://link.springer.com/book/10.1007/b97636
+  source_type: book
+  methodology_tags:
+  - model_selection
+  - information_criteria
+  reliability_tier: peer_reviewed
+  license_or_access_notes: Metadata only unless lawful full text is provided locally
+    by the user or the source is clearly open-access.
+  ingestion_status: metadata_only
+  notes: Additional verified source for AIC and multimodel inference caveats.
+  authors_or_organization: Burnham and Anderson
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: reproducible_research_peng
+  title: Reproducible Research in Computational Science
+  year: 2011
+  url: https://doi.org/10.1126/science.1213847
+  source_type: paper
+  methodology_tags:
+  - reproducibility
+  - scientific_workflow
+  reliability_tier: peer_reviewed
+  license_or_access_notes: Metadata only unless lawful full text is provided locally
+    by the user or the source is clearly open-access.
+  ingestion_status: metadata_only
+  notes: Additional verified source for reproducible computational science principles.
+  authors_or_organization: Peng
+  objective_tags: []
+  software_ecosystem: general
+  local_path: ''
+  ingestion_method: metadata_registry
+- source_id: sklearn_ridge_docs
+  title: scikit-learn Ridge Documentation
+  authors_or_organization: scikit-learn developers
+  year: 2026
+  source_type: official_docs
+  reliability_tier: official
+  methodology_tags:
+  - regularization
+  - regression
+  - software_documentation
+  - multicollinearity
+  objective_tags:
+  - prediction
+  - high_dimensional_modeling
+  - tabular_ml
+  software_ecosystem: python
+  url: https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.Ridge.html
+  license_or_access_notes: Official documentation; local curated text stores short
+    lawful implementation notes, not a full documentation mirror.
+  ingestion_status: ingested_text
+  local_path: data/rag_sources/text/sklearn_ridge_docs.md
+  ingestion_method: local_curated_text
+  notes: Implementation evidence for Ridge regression and scikit-learn workflows under
+    multicollinearity.
+- source_id: sklearn_calibration_docs
+  title: scikit-learn Probability Calibration Documentation
+  authors_or_organization: scikit-learn developers
+  year: 2026
+  source_type: official_docs
+  reliability_tier: official
+  methodology_tags:
+  - calibration
+  - classification_metrics
+  - software_documentation
+  objective_tags:
+  - calibrated_risk_prediction
+  - prediction
+  software_ecosystem: python
+  url: https://scikit-learn.org/stable/modules/calibration.html
+  license_or_access_notes: Official documentation; local curated text stores short
+    lawful implementation notes, not a full documentation mirror.
+  ingestion_status: ingested_text
+  local_path: data/rag_sources/text/sklearn_calibration_docs.md
+  ingestion_method: local_curated_text
+  notes: Implementation evidence for probability calibration and calibrated classifiers.
+- source_id: r_survival_docs
+  title: R survival Package Documentation
+  authors_or_organization: R survival package maintainers
+  year: 2026
+  source_type: official_docs
+  reliability_tier: official
+  methodology_tags:
+  - survival_analysis
+  - cox_model
+  - software_documentation
+  objective_tags:
+  - survival_analysis
+  software_ecosystem: r
+  url: https://cran.r-project.org/package=survival
+  license_or_access_notes: Official CRAN package documentation; local curated text
+    stores short lawful implementation notes.
+  ingestion_status: ingested_text
+  local_path: data/rag_sources/text/r_survival_docs.md
+  ingestion_method: local_curated_text
+  notes: R reference implementation evidence for survival models and Cox workflows.
+- source_id: r_glmnet_docs
+  title: glmnet Documentation
+  authors_or_organization: glmnet maintainers
+  year: 2026
+  source_type: official_docs
+  reliability_tier: official
+  methodology_tags:
+  - regularization
+  - regression
+  - classification
+  - software_documentation
+  objective_tags:
+  - prediction
+  - high_dimensional_modeling
+  software_ecosystem: r
+  url: https://glmnet.stanford.edu/
+  license_or_access_notes: Official package website; pending curated ingestion.
+  ingestion_status: ingested_text
+  local_path: data/rag_sources/text/r_glmnet_docs.md
+  ingestion_method: local_curated_text
+  notes: R implementation reference for elastic net regularization.
+- source_id: r_mgcv_docs
+  title: mgcv Documentation
+  authors_or_organization: mgcv maintainers
+  year: 2026
+  source_type: official_docs
+  reliability_tier: official
+  methodology_tags:
+  - gam
+  - smoothing
+  - software_documentation
+  objective_tags:
+  - interpretable_ml
+  - prediction
+  software_ecosystem: r
+  url: https://cran.r-project.org/package=mgcv
+  license_or_access_notes: Official CRAN documentation; pending curated ingestion.
+  ingestion_status: ingested_text
+  local_path: data/rag_sources/text/r_mgcv_docs.md
+  ingestion_method: local_curated_text
+  notes: Mature R implementation reference for generalized additive models.
+- source_id: r_rms_docs
+  title: rms Package Documentation
+  authors_or_organization: rms maintainers
+  year: 2026
+  source_type: official_docs
+  reliability_tier: official
+  methodology_tags:
+  - regression_diagnostics
+  - prediction_models
+  - survival_analysis
+  objective_tags:
+  - classical_inference
+  - survival_analysis
+  software_ecosystem: r
+  url: https://cran.r-project.org/package=rms
+  license_or_access_notes: Official CRAN documentation; pending curated ingestion.
+  ingestion_status: official_docs_pending_ingestion
+  local_path: ''
+  ingestion_method: url_snapshot_or_local_text
+  notes: R modeling strategy implementation reference.
+- source_id: r_flexsurv_docs
+  title: flexsurv Documentation
+  authors_or_organization: flexsurv maintainers
+  year: 2026
+  source_type: official_docs
+  reliability_tier: official
+  methodology_tags:
+  - survival_analysis
+  - parametric_survival
+  - software_documentation
+  objective_tags:
+  - survival_analysis
+  software_ecosystem: r
+  url: https://cran.r-project.org/package=flexsurv
+  license_or_access_notes: Official CRAN documentation; pending curated ingestion.
+  ingestion_status: official_docs_pending_ingestion
+  local_path: ''
+  ingestion_method: url_snapshot_or_local_text
+  notes: R parametric survival modeling reference.
+- source_id: r_sandwich_docs
+  title: sandwich Documentation
+  authors_or_organization: sandwich maintainers
+  year: 2026
+  source_type: official_docs
+  reliability_tier: official
+  methodology_tags:
+  - robust_inference
+  - heteroscedasticity
+  - software_documentation
+  objective_tags:
+  - classical_inference
+  software_ecosystem: r
+  url: https://sandwich.r-forge.r-project.org/
+  license_or_access_notes: Official package website; pending curated ingestion.
+  ingestion_status: ingested_text
+  local_path: data/rag_sources/text/r_sandwich_docs.md
+  ingestion_method: local_curated_text
+  notes: R robust covariance estimation implementation reference.
+- source_id: r_lmtest_docs
+  title: lmtest Documentation
+  authors_or_organization: lmtest maintainers
+  year: 2026
+  source_type: official_docs
+  reliability_tier: official
+  methodology_tags:
+  - diagnostics
+  - heteroscedasticity
+  - software_documentation
+  objective_tags:
+  - classical_inference
+  software_ecosystem: r
+  url: https://cran.r-project.org/package=lmtest
+  license_or_access_notes: Official CRAN documentation; pending curated ingestion.
+  ingestion_status: ingested_text
+  local_path: data/rag_sources/text/r_lmtest_docs.md
+  ingestion_method: local_curated_text
+  notes: R diagnostic testing workflow reference often used with sandwich.
+- source_id: r_fixest_docs
+  title: fixest Documentation
+  authors_or_organization: fixest maintainers
+  year: 2026
+  source_type: official_docs
+  reliability_tier: official
+  methodology_tags:
+  - econometrics
+  - robust_inference
+  - panel_data
+  objective_tags:
+  - classical_inference
+  - panel_data
+  - causal_inference
+  software_ecosystem: r
+  url: https://lrberge.github.io/fixest/
+  license_or_access_notes: Official pkgdown documentation; local curated note records
+    only lawful summary text.
+  ingestion_status: ingested_text
+  local_path: data/rag_sources/text/r_fixest_docs.md
+  ingestion_method: local_curated_text
+  notes: R econometric workflow reference for fixed effects and robust variance.
+- source_id: r_marginaleffects_docs
+  title: marginaleffects Documentation
+  authors_or_organization: marginaleffects maintainers
+  year: 2026
+  source_type: official_docs
+  reliability_tier: official
+  methodology_tags:
+  - marginal_effects
+  - interpretability
+  - software_documentation
+  objective_tags:
+  - classical_inference
+  - interpretable_ml
+  software_ecosystem: r
+  url: https://marginaleffects.com/
+  license_or_access_notes: Official package website; pending curated ingestion.
+  ingestion_status: official_docs_pending_ingestion
+  local_path: ''
+  ingestion_method: url_snapshot_or_local_text
+  notes: R reference for marginal effects and model interpretation.
+- source_id: r_grf_docs
+  title: grf Documentation
+  authors_or_organization: grf maintainers
+  year: 2026
+  source_type: official_docs
+  reliability_tier: official
+  methodology_tags:
+  - causal_ml
+  - heterogeneous_treatment_effects
+  - software_documentation
+  objective_tags:
+  - causal_inference
+  software_ecosystem: r
+  url: https://grf-labs.github.io/grf/
+  license_or_access_notes: Official package website; pending curated ingestion.
+  ingestion_status: official_docs_pending_ingestion
+  local_path: ''
+  ingestion_method: url_snapshot_or_local_text
+  notes: R generalized random forests reference.
+- source_id: r_matchit_docs
+  title: MatchIt Documentation
+  authors_or_organization: MatchIt maintainers
+  year: 2026
+  source_type: official_docs
+  reliability_tier: official
+  methodology_tags:
+  - causal_inference
+  - matching
+  - software_documentation
+  objective_tags:
+  - causal_inference
+  software_ecosystem: r
+  url: https://kosukeimai.github.io/MatchIt/
+  license_or_access_notes: Official pkgdown site; pending curated ingestion.
+  ingestion_status: official_docs_pending_ingestion
+  local_path: ''
+  ingestion_method: url_snapshot_or_local_text
+  notes: R matching workflow reference for causal preprocessing.
+- source_id: r_weightit_docs
+  title: WeightIt Documentation
+  authors_or_organization: WeightIt maintainers
+  year: 2026
+  source_type: official_docs
+  reliability_tier: official
+  methodology_tags:
+  - causal_inference
+  - weighting
+  - software_documentation
+  objective_tags:
+  - causal_inference
+  software_ecosystem: r
+  url: https://ngreifer.github.io/WeightIt/
+  license_or_access_notes: Official pkgdown site; pending curated ingestion.
+  ingestion_status: official_docs_pending_ingestion
+  local_path: ''
+  ingestion_method: url_snapshot_or_local_text
+  notes: R weighting workflow reference for causal inference.
+- source_id: r_cobalt_docs
+  title: cobalt Documentation
+  authors_or_organization: cobalt maintainers
+  year: 2026
+  source_type: official_docs
+  reliability_tier: official
+  methodology_tags:
+  - causal_inference
+  - balance_diagnostics
+  - software_documentation
+  objective_tags:
+  - causal_inference
+  software_ecosystem: r
+  url: https://ngreifer.github.io/cobalt/
+  license_or_access_notes: Official pkgdown site; pending curated ingestion.
+  ingestion_status: official_docs_pending_ingestion
+  local_path: ''
+  ingestion_method: url_snapshot_or_local_text
+  notes: R covariate balance diagnostics reference.
+- source_id: r_conformal_inference_docs
+  title: conformalInference Documentation
+  authors_or_organization: conformalInference maintainers
+  year: 2026
+  source_type: official_docs
+  reliability_tier: official
+  methodology_tags:
+  - conformal_prediction
+  - uncertainty
+  - software_documentation
+  objective_tags:
+  - conformal_prediction
+  - uncertainty_quantification
+  software_ecosystem: r
+  url: https://cran.r-project.org/package=conformalInference
+  license_or_access_notes: Official CRAN/package documentation; local curated note
+    records only lawful summary text.
+  ingestion_status: ingested_text
+  local_path: data/rag_sources/text/r_conformal_inference_docs.md
+  ingestion_method: local_curated_text
+  notes: R conformal prediction workflow reference.
+- source_id: doubleml_docs
+  title: DoubleML Documentation
+  authors_or_organization: DoubleML developers
+  year: 2026
+  source_type: official_docs
+  reliability_tier: official
+  methodology_tags:
+  - causal_ml
+  - double_machine_learning
+  - software_documentation
+  objective_tags:
+  - causal_inference
+  software_ecosystem: python_r
+  url: https://docs.doubleml.org/
+  license_or_access_notes: Official documentation; local curated note records only
+    lawful summary text.
+  ingestion_status: ingested_text
+  local_path: data/rag_sources/text/doubleml_docs.md
+  ingestion_method: local_curated_text
+  notes: Python/R software reference for double machine learning.
+- source_id: arviz_docs
+  title: ArviZ Documentation
+  authors_or_organization: ArviZ developers
+  year: 2026
+  source_type: official_docs
+  reliability_tier: official
+  methodology_tags:
+  - bayesian_workflow
+  - diagnostics
+  - software_documentation
+  objective_tags:
+  - bayesian_modeling
+  - uncertainty_quantification
+  software_ecosystem: python
+  url: https://python.arviz.org/
+  license_or_access_notes: Official documentation; pending curated ingestion.
+  ingestion_status: ingested_text
+  local_path: data/rag_sources/text/arviz_docs.md
+  ingestion_method: local_curated_text
+  notes: Python Bayesian diagnostics and visualization reference.
+- source_id: bambi_docs
+  title: Bambi Documentation
+  authors_or_organization: Bambi developers
+  year: 2026
+  source_type: official_docs
+  reliability_tier: official
+  methodology_tags:
+  - bayesian_workflow
+  - regression
+  - software_documentation
+  objective_tags:
+  - bayesian_modeling
+  - hierarchical_or_multilevel_modeling
+  software_ecosystem: python
+  url: https://bambinos.github.io/bambi/
+  license_or_access_notes: Official documentation; pending curated ingestion.
+  ingestion_status: official_docs_pending_ingestion
+  local_path: ''
+  ingestion_method: url_snapshot_or_local_text
+  notes: Python formula interface for Bayesian models.
+- source_id: stan_user_guide
+  title: Stan User Guide
+  authors_or_organization: Stan development team
+  year: 2026
+  source_type: official_docs
+  reliability_tier: official
+  methodology_tags:
+  - bayesian_workflow
+  - probabilistic_programming
+  - software_documentation
+  objective_tags:
+  - bayesian_modeling
+  software_ecosystem: stan
+  url: https://mc-stan.org/docs/stan-users-guide/
+  license_or_access_notes: Official documentation; pending curated ingestion.
+  ingestion_status: official_docs_pending_ingestion
+  local_path: ''
+  ingestion_method: url_snapshot_or_local_text
+  notes: Stan modeling and Bayesian workflow reference.
+- source_id: brms_docs
+  title: brms Documentation
+  authors_or_organization: brms maintainers
+  year: 2026
+  source_type: official_docs
+  reliability_tier: official
+  methodology_tags:
+  - bayesian_workflow
+  - regression
+  - software_documentation
+  objective_tags:
+  - bayesian_modeling
+  - hierarchical_or_multilevel_modeling
+  software_ecosystem: r
+  url: https://paul-buerkner.github.io/brms/
+  license_or_access_notes: Official pkgdown site; pending curated ingestion.
+  ingestion_status: official_docs_pending_ingestion
+  local_path: ''
+  ingestion_method: url_snapshot_or_local_text
+  notes: R Bayesian regression workflow reference.
+- source_id: rstanarm_docs
+  title: rstanarm Documentation
+  authors_or_organization: rstanarm maintainers
+  year: 2026
+  source_type: official_docs
+  reliability_tier: official
+  methodology_tags:
+  - bayesian_workflow
+  - regression
+  - software_documentation
+  objective_tags:
+  - bayesian_modeling
+  software_ecosystem: r
+  url: https://mc-stan.org/rstanarm/
+  license_or_access_notes: Official documentation; pending curated ingestion.
+  ingestion_status: official_docs_pending_ingestion
+  local_path: ''
+  ingestion_method: url_snapshot_or_local_text
+  notes: R Bayesian applied regression reference.
+- source_id: sklearn_cross_validation_docs
+  title: scikit-learn Cross-Validation Documentation
+  authors_or_organization: scikit-learn developers
+  year: 2026
+  source_type: official_docs
+  reliability_tier: official
+  methodology_tags:
+  - cross_validation
+  - model_selection
+  - leakage_prevention
+  - software_documentation
+  objective_tags:
+  - prediction
+  - tabular_ml
+  software_ecosystem: python
+  url: https://scikit-learn.org/stable/modules/cross_validation.html
+  license_or_access_notes: Official documentation; local curated note records only
+    lawful summary text.
+  ingestion_status: ingested_text
+  local_path: data/rag_sources/text/sklearn_cross_validation_docs.md
+  ingestion_method: local_curated_text
+  notes: Cross-validation splitters and validation protocol guidance.
+- source_id: sklearn_grid_search_docs
+  title: scikit-learn GridSearchCV Documentation
+  authors_or_organization: scikit-learn developers
+  year: 2026
+  source_type: official_docs
+  reliability_tier: official
+  methodology_tags:
+  - hyperparameter_tuning
+  - model_selection
+  - cross_validation
+  - software_documentation
+  objective_tags:
+  - prediction
+  - tabular_ml
+  software_ecosystem: python
+  url: https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.GridSearchCV.html
+  license_or_access_notes: Official documentation; local curated note records only
+    lawful summary text.
+  ingestion_status: ingested_text
+  local_path: data/rag_sources/text/sklearn_grid_search_docs.md
+  ingestion_method: local_curated_text
+  notes: Grid search and model-selection evidence for benchmark design.
+- source_id: sklearn_pipeline_docs
+  title: scikit-learn Pipeline Documentation
+  authors_or_organization: scikit-learn developers
+  year: 2026
+  source_type: official_docs
+  reliability_tier: official
+  methodology_tags:
+  - pipelines
+  - preprocessing
+  - leakage_prevention
+  - software_documentation
+  objective_tags:
+  - prediction
+  - tabular_ml
+  software_ecosystem: python
+  url: https://scikit-learn.org/stable/modules/generated/sklearn.pipeline.Pipeline.html
+  license_or_access_notes: Official documentation; local curated note records only
+    lawful summary text.
+  ingestion_status: ingested_text
+  local_path: data/rag_sources/text/sklearn_pipeline_docs.md
+  ingestion_method: local_curated_text
+  notes: Pipeline evidence for split-aware preprocessing.
+- source_id: sklearn_regression_metrics_docs
+  title: scikit-learn Regression Metrics Documentation
+  authors_or_organization: scikit-learn developers
+  year: 2026
+  source_type: official_docs
+  reliability_tier: official
+  methodology_tags:
+  - metrics
+  - regression
+  - model_evaluation
+  - software_documentation
+  objective_tags:
+  - prediction
+  software_ecosystem: python
+  url: https://scikit-learn.org/stable/modules/model_evaluation.html#regression-metrics
+  license_or_access_notes: Official documentation; local curated note records only
+    lawful summary text.
+  ingestion_status: ingested_text
+  local_path: data/rag_sources/text/sklearn_regression_metrics_docs.md
+  ingestion_method: local_curated_text
+  notes: Regression metric definitions and reporting caveats.
+- source_id: sklearn_ridgecv_docs
+  title: scikit-learn RidgeCV Documentation
+  authors_or_organization: scikit-learn developers
+  year: 2026
+  source_type: official_docs
+  reliability_tier: official
+  methodology_tags:
+  - regularization
+  - ridge
+  - cross_validation
+  - multicollinearity
+  - software_documentation
+  objective_tags:
+  - prediction
+  software_ecosystem: python
+  url: https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.RidgeCV.html
+  license_or_access_notes: Official documentation; local curated note records only
+    lawful summary text.
+  ingestion_status: ingested_text
+  local_path: data/rag_sources/text/sklearn_ridgecv_docs.md
+  ingestion_method: local_curated_text
+  notes: Ridge penalty selection by cross-validation.
+- source_id: sklearn_lassocv_docs
+  title: scikit-learn LassoCV Documentation
+  authors_or_organization: scikit-learn developers
+  year: 2026
+  source_type: official_docs
+  reliability_tier: official
+  methodology_tags:
+  - regularization
+  - lasso
+  - cross_validation
+  - feature_selection
+  - software_documentation
+  objective_tags:
+  - prediction
+  - interpretable_ml
+  software_ecosystem: python
+  url: https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LassoCV.html
+  license_or_access_notes: Official documentation; local curated note records only
+    lawful summary text.
+  ingestion_status: ingested_text
+  local_path: data/rag_sources/text/sklearn_lassocv_docs.md
+  ingestion_method: local_curated_text
+  notes: Sparse regularized regression with cross-validated penalty selection.
+- source_id: sklearn_elasticnetcv_docs
+  title: scikit-learn ElasticNetCV Documentation
+  authors_or_organization: scikit-learn developers
+  year: 2026
+  source_type: official_docs
+  reliability_tier: official
+  methodology_tags:
+  - regularization
+  - elastic_net
+  - cross_validation
+  - multicollinearity
+  - software_documentation
+  objective_tags:
+  - prediction
+  - interpretable_ml
+  software_ecosystem: python
+  url: https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.ElasticNetCV.html
+  license_or_access_notes: Official documentation; local curated note records only
+    lawful summary text.
+  ingestion_status: ingested_text
+  local_path: data/rag_sources/text/sklearn_elasticnetcv_docs.md
+  ingestion_method: local_curated_text
+  notes: Elastic net regularization and cross-validated hyperparameter selection.
+- source_id: sklearn_random_forest_regressor_docs
+  title: scikit-learn RandomForestRegressor Documentation
+  authors_or_organization: scikit-learn developers
+  year: 2026
+  source_type: official_docs
+  reliability_tier: official
+  methodology_tags:
+  - random_forest
+  - tree_ensembles
+  - overfitting
+  - software_documentation
+  objective_tags:
+  - prediction
+  - tabular_ml
+  software_ecosystem: python
+  url: https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.RandomForestRegressor.html
+  license_or_access_notes: Official documentation; local curated note records only
+    lawful summary text.
+  ingestion_status: ingested_text
+  local_path: data/rag_sources/text/sklearn_random_forest_regressor_docs.md
+  ingestion_method: local_curated_text
+  notes: Random forest regression model and complexity controls.
+- source_id: sklearn_hist_gradient_boosting_docs
+  title: scikit-learn HistGradientBoostingRegressor Documentation
+  authors_or_organization: scikit-learn developers
+  year: 2026
+  source_type: official_docs
+  reliability_tier: official
+  methodology_tags:
+  - gradient_boosting
+  - hist_gradient_boosting
+  - tabular_ml
+  - software_documentation
+  objective_tags:
+  - prediction
+  - tabular_ml
+  software_ecosystem: python
+  url: https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.HistGradientBoostingRegressor.html
+  license_or_access_notes: Official documentation; local curated note records only
+    lawful summary text.
+  ingestion_status: ingested_text
+  local_path: data/rag_sources/text/sklearn_hist_gradient_boosting_docs.md
+  ingestion_method: local_curated_text
+  notes: Histogram gradient boosting reference for the planned tabular benchmark.
+- source_id: cawley_talbot_selection_bias
+  title: On Over-fitting in Model Selection and Subsequent Selection Bias in Performance
+    Evaluation
+  authors_or_organization: Cawley and Talbot
+  year: 2010
+  source_type: open_access_paper
+  reliability_tier: peer_reviewed
+  methodology_tags:
+  - model_selection
+  - selection_bias
+  - nested_cross_validation
+  - performance_estimation
+  objective_tags:
+  - prediction
+  - tabular_ml
+  software_ecosystem: general
+  url: https://jmlr.org/papers/v11/cawley10a.html
+  license_or_access_notes: Open-access JMLR paper; local curated note records summary
+    text.
+  ingestion_status: ingested_text
+  local_path: data/rag_sources/text/cawley_talbot_selection_bias.md
+  ingestion_method: local_curated_text
+  notes: Evidence for model-selection overfitting and nested evaluation.
+- source_id: statsmodels_robust_covariance_docs
+  title: statsmodels Robust Covariance Documentation
+  authors_or_organization: statsmodels developers
+  year: 2026
+  source_type: official_docs
+  reliability_tier: official
+  methodology_tags:
+  - robust_covariance
+  - heteroscedasticity
+  - HC3
+  - software_documentation
+  objective_tags:
+  - classical_inference
+  software_ecosystem: python
+  url: https://www.statsmodels.org/stable/generated/statsmodels.regression.linear_model.RegressionResults.get_robustcov_results.html
+  license_or_access_notes: Official documentation; local curated note records only
+    lawful summary text.
+  ingestion_status: ingested_text
+  local_path: data/rag_sources/text/statsmodels_robust_covariance_docs.md
+  ingestion_method: local_curated_text
+  notes: Robust covariance support for heteroscedasticity-safe inference.
+- source_id: mapie_regression_docs
+  title: MAPIE Regression Documentation
+  authors_or_organization: MAPIE developers
+  year: 2026
+  source_type: official_docs
+  reliability_tier: official
+  methodology_tags:
+  - conformal_prediction
+  - regression
+  - prediction_intervals
+  - software_documentation
+  objective_tags:
+  - conformal_prediction
+  - prediction
+  software_ecosystem: python
+  url: https://mapie.readthedocs.io/
+  license_or_access_notes: Official documentation; local curated note records only
+    lawful summary text.
+  ingestion_status: ingested_text
+  local_path: data/rag_sources/text/mapie_regression_docs.md
+  ingestion_method: local_curated_text
+  notes: MAPIE regression interval workflows and coverage reporting.
+- source_id: islp_python_edition
+  title: ISLP Python Edition Resources
+  authors_or_organization: ISLP authors
+  year: 2026
+  source_type: open_textbook
+  reliability_tier: official
+  methodology_tags:
+  - statistical_learning
+  - regression
+  - classification
+  - software_documentation
+  objective_tags:
+  - prediction
+  - tabular_ml
+  software_ecosystem: python
+  url: https://www.statlearning.com/
+  license_or_access_notes: Official open-access site; local curated note records
+    lawful Python-edition metadata and notebook pointers.
+  ingestion_status: ingested_text
+  local_path: data/rag_sources/text/islp_python_edition.md
+  ingestion_method: local_curated_text
+  notes: Python edition landing page, notebook structure, and lawful implementation
+    guidance for ISLP examples.
+- source_id: causal_mixtape_open_text
+  title: Causal Inference The Mixtape Open Text
+  authors_or_organization: Scott Cunningham
+  year: 2026
+  source_type: open_textbook
+  reliability_tier: official
+  methodology_tags:
+  - causal_inference
+  - econometrics
+  - research_design
+  objective_tags:
+  - causal_inference
+  software_ecosystem: general
+  url: https://mixtape.scunning.com/
+  license_or_access_notes: Open-access textbook; local curated note records lawful
+    chapter structure and workflow guidance.
+  ingestion_status: ingested_text
+  local_path: data/rag_sources/text/causal_mixtape_open_text.md
+  ingestion_method: local_curated_text
+  notes: Open causal-inference text with clean chapter organization and implementation-aware guidance.
+- source_id: fpp3_open_textbook
+  title: Forecasting Principles and Practice 3rd Edition Open Text
+  authors_or_organization: Hyndman and Athanasopoulos
+  year: 2026
+  source_type: open_textbook
+  reliability_tier: official
+  methodology_tags:
+  - time_series
+  - forecasting
+  - uncertainty
+  - validation
+  objective_tags:
+  - time_series
+  - prediction
+  software_ecosystem: general
+  url: https://otexts.com/fpp3/
+  license_or_access_notes: Open-access textbook; local curated note records lawful
+    chapter structure and forecasting workflow guidance.
+  ingestion_status: ingested_text
+  local_path: data/rag_sources/text/fpp3_open_textbook.md
+  ingestion_method: local_curated_text
+  notes: Open forecasting reference with stable chapter structure for evidence indexing.
+- source_id: sklearn_docs_repo
+  title: scikit-learn Documentation Repository
+  authors_or_organization: scikit-learn developers
+  year: 2026
+  source_type: official_docs
+  reliability_tier: official
+  methodology_tags:
+  - software_documentation
+  - rst_docs
+  - model_selection
+  - preprocessing
+  objective_tags:
+  - prediction
+  - tabular_ml
+  software_ecosystem: python
+  url: https://github.com/scikit-learn/scikit-learn/tree/main/doc
+  license_or_access_notes: Official repository documentation tree; local curated
+    note records lawful direct-RST ingestion strategy.
+  ingestion_status: ingested_text
+  local_path: data/rag_sources/text/sklearn_docs_repo.md
+  ingestion_method: local_curated_text
+  notes: Repository-based .rst documentation structure for cleaner ingestion than rendered HTML.
+- source_id: statsmodels_docs_repo
+  title: statsmodels Documentation Repository
+  authors_or_organization: statsmodels developers
+  year: 2026
+  source_type: official_docs
+  reliability_tier: official
+  methodology_tags:
+  - software_documentation
+  - rst_docs
+  - regression_diagnostics
+  - robust_inference
+  objective_tags:
+  - classical_inference
+  - prediction
+  software_ecosystem: python
+  url: https://github.com/statsmodels/statsmodels/tree/main/docs
+  license_or_access_notes: Official repository documentation tree; local curated
+    note records lawful direct-RST ingestion strategy.
+  ingestion_status: ingested_text
+  local_path: data/rag_sources/text/statsmodels_docs_repo.md
+  ingestion_method: local_curated_text
+  notes: Repository-based .rst documentation structure for diagnostics and robust inference references.
+- source_id: r_survival_vignettes
+  title: survival Package CRAN Vignettes
+  authors_or_organization: survival package maintainers
+  year: 2026
+  source_type: vignette
+  reliability_tier: official
+  methodology_tags:
+  - survival_analysis
+  - censoring
+  - software_documentation
+  objective_tags:
+  - survival_analysis
+  software_ecosystem: r
+  url: https://cran.r-project.org/web/packages/survival/vignettes/survival.pdf
+  license_or_access_notes: Official CRAN vignette source; local curated note records
+    lawful vignette structure and implementation guidance.
+  ingestion_status: ingested_text
+  local_path: data/rag_sources/text/r_survival_vignettes.md
+  ingestion_method: local_curated_text
+  notes: Official vignette pathway for survival workflows and censoring representation in R.
+- source_id: r_mgcv_vignettes
+  title: mgcv Package CRAN Vignettes
+  authors_or_organization: mgcv maintainers
+  year: 2026
+  source_type: vignette
+  reliability_tier: official
+  methodology_tags:
+  - gam
+  - smoothing
+  - software_documentation
+  objective_tags:
+  - interpretable_ml
+  - prediction
+  software_ecosystem: r
+  url: https://cran.r-project.org/web/packages/mgcv/index.html
+  license_or_access_notes: Official CRAN package page and vignettes; local curated
+    note records lawful vignette structure and GAM workflow guidance.
+  ingestion_status: ingested_text
+  local_path: data/rag_sources/text/r_mgcv_vignettes.md
+  ingestion_method: local_curated_text
+  notes: Official vignette pathway for generalized additive models in R.
+- source_id: journal_statistical_software
+  title: Journal of Statistical Software
+  authors_or_organization: Journal of Statistical Software
+  year: 2026
+  source_type: open_access_paper
+  reliability_tier: peer_reviewed
+  methodology_tags:
+  - statistical_software
+  - reproducibility
+  - software_evaluation
+  objective_tags:
+  - prediction
+  - classical_inference
+  software_ecosystem: general
+  url: https://www.jstatsoft.org/
+  license_or_access_notes: Open-access journal site; local curated note records lawful
+    metadata and article-structure mapping for software recommendations.
+  ingestion_status: ingested_text
+  local_path: data/rag_sources/text/journal_statistical_software.md
+  ingestion_method: local_curated_text
+  notes: Open journal catalog used to connect method families to implementation-oriented software articles.
+- source_id: statsmodels_ols_docs
+  title: statsmodels OLS Documentation
+  authors_or_organization: statsmodels developers
+  year: 2026
+  source_type: official_docs
+  reliability_tier: official
+  methodology_tags:
+  - linear_regression
+  - ols
+  - classical_inference
+  - software_documentation
+  objective_tags:
+  - classical_inference
+  - prediction
+  software_ecosystem: python
+  url: https://www.statsmodels.org/stable/generated/statsmodels.regression.linear_model.OLS.html
+  license_or_access_notes: Official documentation; ingest only lawful official HTML text.
+  ingestion_status: official_docs_pending_ingestion
+  local_path: ''
+  ingestion_method: url_snapshot_or_local_text
+  provenance_type: registry_metadata
+  text_representation: metadata_only
+  notes: Python reference for ordinary least squares model fitting and inference workflows.
+- source_id: statsmodels_glm_docs
+  title: statsmodels GLM Documentation
+  authors_or_organization: statsmodels developers
+  year: 2026
+  source_type: official_docs
+  reliability_tier: official
+  methodology_tags:
+  - glm
+  - logistic_regression
+  - classical_inference
+  - software_documentation
+  objective_tags:
+  - classical_inference
+  - classification
+  software_ecosystem: python
+  url: https://www.statsmodels.org/stable/glm.html
+  license_or_access_notes: Official documentation; ingest only lawful official HTML text.
+  ingestion_status: official_docs_pending_ingestion
+  local_path: ''
+  ingestion_method: url_snapshot_or_local_text
+  provenance_type: registry_metadata
+  text_representation: metadata_only
+  notes: Python GLM family documentation for logistic/binomial and non-Gaussian regression models.
+- source_id: statsmodels_logit_docs
+  title: statsmodels Logit Documentation
+  authors_or_organization: statsmodels developers
+  year: 2026
+  source_type: official_docs
+  reliability_tier: official
+  methodology_tags:
+  - logistic_regression
+  - classification
+  - classical_inference
+  - software_documentation
+  objective_tags:
+  - classification
+  - classical_inference
+  software_ecosystem: python
+  url: https://www.statsmodels.org/stable/generated/statsmodels.discrete.discrete_model.Logit.html
+  license_or_access_notes: Official documentation; ingest only lawful official HTML text.
+  ingestion_status: official_docs_pending_ingestion
+  local_path: ''
+  ingestion_method: url_snapshot_or_local_text
+  provenance_type: registry_metadata
+  text_representation: metadata_only
+  notes: Python logistic regression implementation reference for classification and inference use cases.
+- source_id: sklearn_linear_model_user_guide
+  title: scikit-learn Linear Model User Guide
+  authors_or_organization: scikit-learn developers
+  year: 2026
+  source_type: official_docs
+  reliability_tier: official
+  methodology_tags:
+  - linear_regression
+  - regularization
+  - logistic_regression
+  - software_documentation
+  objective_tags:
+  - prediction
+  - classification
+  software_ecosystem: python
+  url: https://scikit-learn.org/stable/modules/linear_model.html
+  license_or_access_notes: Official documentation; ingest only lawful official HTML text.
+  ingestion_status: official_docs_pending_ingestion
+  local_path: ''
+  ingestion_method: url_snapshot_or_local_text
+  provenance_type: registry_metadata
+  text_representation: metadata_only
+  notes: Broad Python implementation guide for OLS, ridge, lasso, elastic net, logistic regression, and related caveats.
+- source_id: sklearn_linear_regression_api_docs
+  title: scikit-learn LinearRegression Documentation
+  authors_or_organization: scikit-learn developers
+  year: 2026
+  source_type: official_docs
+  reliability_tier: official
+  methodology_tags:
+  - linear_regression
+  - ols
+  - software_documentation
+  objective_tags:
+  - prediction
+  software_ecosystem: python
+  url: https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LinearRegression.html
+  license_or_access_notes: Official documentation; ingest only lawful official HTML text.
+  ingestion_status: official_docs_pending_ingestion
+  local_path: ''
+  ingestion_method: url_snapshot_or_local_text
+  provenance_type: registry_metadata
+  text_representation: metadata_only
+  notes: Python API reference for linear-regression prediction baselines.
+- source_id: sklearn_logistic_regression_api_docs
+  title: scikit-learn LogisticRegression Documentation
+  authors_or_organization: scikit-learn developers
+  year: 2026
+  source_type: official_docs
+  reliability_tier: official
+  methodology_tags:
+  - logistic_regression
+  - classification
+  - regularization
+  - software_documentation
+  objective_tags:
+  - classification
+  - prediction
+  software_ecosystem: python
+  url: https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html
+  license_or_access_notes: Official documentation; ingest only lawful official HTML text.
+  ingestion_status: official_docs_pending_ingestion
+  local_path: ''
+  ingestion_method: url_snapshot_or_local_text
+  provenance_type: registry_metadata
+  text_representation: metadata_only
+  notes: Python API reference for regularized logistic classification workflows.
+- source_id: sklearn_svm_user_guide
+  title: scikit-learn Support Vector Machines User Guide
+  authors_or_organization: scikit-learn developers
+  year: 2026
+  source_type: official_docs
+  reliability_tier: official
+  methodology_tags:
+  - svm
+  - svr
+  - classification
+  - regression
+  - software_documentation
+  objective_tags:
+  - prediction
+  - classification
+  software_ecosystem: python
+  url: https://scikit-learn.org/stable/modules/svm.html
+  license_or_access_notes: Official documentation; ingest only lawful official HTML text.
+  ingestion_status: official_docs_pending_ingestion
+  local_path: ''
+  ingestion_method: url_snapshot_or_local_text
+  provenance_type: registry_metadata
+  text_representation: metadata_only
+  notes: Tier 2 source for SVM/SVR recommendations and scaling caveats.
+- source_id: sklearn_neighbors_user_guide
+  title: scikit-learn Nearest Neighbors User Guide
+  authors_or_organization: scikit-learn developers
+  year: 2026
+  source_type: official_docs
+  reliability_tier: official
+  methodology_tags:
+  - knn
+  - nearest_neighbors
+  - nonparametric
+  - software_documentation
+  objective_tags:
+  - prediction
+  - classification
+  software_ecosystem: python
+  url: https://scikit-learn.org/stable/modules/neighbors.html
+  license_or_access_notes: Official documentation; ingest only lawful official HTML text.
+  ingestion_status: official_docs_pending_ingestion
+  local_path: ''
+  ingestion_method: url_snapshot_or_local_text
+  provenance_type: registry_metadata
+  text_representation: metadata_only
+  notes: Tier 2 source for kNN classification, regression, and neighbor-search workflows.
+- source_id: sklearn_naive_bayes_user_guide
+  title: scikit-learn Naive Bayes User Guide
+  authors_or_organization: scikit-learn developers
+  year: 2026
+  source_type: official_docs
+  reliability_tier: official
+  methodology_tags:
+  - naive_bayes
+  - classification
+  - probabilistic_classification
+  - software_documentation
+  objective_tags:
+  - classification
+  - prediction
+  software_ecosystem: python
+  url: https://scikit-learn.org/stable/modules/naive_bayes.html
+  license_or_access_notes: Official documentation; ingest only lawful official HTML text.
+  ingestion_status: official_docs_pending_ingestion
+  local_path: ''
+  ingestion_method: url_snapshot_or_local_text
+  provenance_type: registry_metadata
+  text_representation: metadata_only
+  notes: Tier 2 source for Naive Bayes classification and conditional-independence caveats.
+- source_id: sklearn_lda_qda_user_guide
+  title: scikit-learn LDA and QDA User Guide
+  authors_or_organization: scikit-learn developers
+  year: 2026
+  source_type: official_docs
+  reliability_tier: official
+  methodology_tags:
+  - lda
+  - qda
+  - classification
+  - software_documentation
+  objective_tags:
+  - classification
+  - prediction
+  software_ecosystem: python
+  url: https://scikit-learn.org/stable/modules/lda_qda.html
+  license_or_access_notes: Official documentation; ingest only lawful official HTML text.
+  ingestion_status: official_docs_pending_ingestion
+  local_path: ''
+  ingestion_method: url_snapshot_or_local_text
+  provenance_type: registry_metadata
+  text_representation: metadata_only
+  notes: Tier 2 source for linear and quadratic discriminant analysis.
+- source_id: sklearn_tree_user_guide
+  title: scikit-learn Decision Trees User Guide
+  authors_or_organization: scikit-learn developers
+  year: 2026
+  source_type: official_docs
+  reliability_tier: official
+  methodology_tags:
+  - decision_trees
+  - classification
+  - regression
+  - software_documentation
+  objective_tags:
+  - prediction
+  - classification
+  - tabular_ml
+  software_ecosystem: python
+  url: https://scikit-learn.org/stable/modules/tree.html
+  license_or_access_notes: Official documentation; ingest only lawful official HTML text.
+  ingestion_status: official_docs_pending_ingestion
+  local_path: ''
+  ingestion_method: url_snapshot_or_local_text
+  provenance_type: registry_metadata
+  text_representation: metadata_only
+  notes: Python source for decision-tree model families and overfitting controls.
+- source_id: sklearn_ensemble_user_guide
+  title: scikit-learn Ensembles User Guide
+  authors_or_organization: scikit-learn developers
+  year: 2026
+  source_type: official_docs
+  reliability_tier: official
+  methodology_tags:
+  - random_forest
+  - gradient_boosting
+  - tree_ensembles
+  - software_documentation
+  objective_tags:
+  - prediction
+  - classification
+  - tabular_ml
+  software_ecosystem: python
+  url: https://scikit-learn.org/stable/modules/ensemble.html
+  license_or_access_notes: Official documentation; ingest only lawful official HTML text.
+  ingestion_status: official_docs_pending_ingestion
+  local_path: ''
+  ingestion_method: url_snapshot_or_local_text
+  provenance_type: registry_metadata
+  text_representation: metadata_only
+  notes: Python guide for random forests, gradient boosting, histogram boosting, bagging, and ensemble caveats.
+- source_id: sklearn_spline_transformer_docs
+  title: scikit-learn SplineTransformer Documentation
+  authors_or_organization: scikit-learn developers
+  year: 2026
+  source_type: official_docs
+  reliability_tier: official
+  methodology_tags:
+  - splines
+  - feature_engineering
+  - nonlinear_effects
+  - software_documentation
+  objective_tags:
+  - prediction
+  - interpretable_ml
+  software_ecosystem: python
+  url: https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.SplineTransformer.html
+  license_or_access_notes: Official documentation; ingest only lawful official HTML text.
+  ingestion_status: official_docs_pending_ingestion
+  local_path: ''
+  ingestion_method: url_snapshot_or_local_text
+  provenance_type: registry_metadata
+  text_representation: metadata_only
+  notes: Tier 2 source for spline basis expansion and interpretable nonlinear preprocessing.
+- source_id: statsmodels_quantreg_docs
+  title: statsmodels QuantReg Documentation
+  authors_or_organization: statsmodels developers
+  year: 2026
+  source_type: official_docs
+  reliability_tier: official
+  methodology_tags:
+  - quantile_regression
+  - regression
+  - robust_regression
+  - software_documentation
+  objective_tags:
+  - prediction
+  - uncertainty_quantification
+  software_ecosystem: python
+  url: https://www.statsmodels.org/stable/generated/statsmodels.regression.quantile_regression.QuantReg.html
+  license_or_access_notes: Official documentation; ingest only lawful official HTML text.
+  ingestion_status: official_docs_pending_ingestion
+  local_path: ''
+  ingestion_method: url_snapshot_or_local_text
+  provenance_type: registry_metadata
+  text_representation: metadata_only
+  notes: Tier 2 source for quantile regression and distribution-aware regression targets.
+- source_id: statsmodels_mixedlm_docs
+  title: statsmodels Mixed Linear Models Documentation
+  authors_or_organization: statsmodels developers
+  year: 2026
+  source_type: official_docs
+  reliability_tier: official
+  methodology_tags:
+  - mixed_effects
+  - hierarchical_or_multilevel_modeling
+  - regression
+  - software_documentation
+  objective_tags:
+  - classical_inference
+  - prediction
+  software_ecosystem: python
+  url: https://www.statsmodels.org/stable/mixed_linear.html
+  license_or_access_notes: Official documentation; ingest only lawful official HTML text.
+  ingestion_status: official_docs_pending_ingestion
+  local_path: ''
+  ingestion_method: url_snapshot_or_local_text
+  provenance_type: registry_metadata
+  text_representation: metadata_only
+  notes: Python source for mixed effects and grouped-data regression workflows.
+- source_id: statsmodels_statespace_docs
+  title: statsmodels State Space Models Documentation
+  authors_or_organization: statsmodels developers
+  year: 2026
+  source_type: official_docs
+  reliability_tier: official
+  methodology_tags:
+  - time_series
+  - state_space_models
+  - forecasting
+  - software_documentation
+  objective_tags:
+  - time_series
+  - prediction
+  software_ecosystem: python
+  url: https://www.statsmodels.org/stable/statespace.html
+  license_or_access_notes: Official documentation; ingest only lawful official HTML text.
+  ingestion_status: official_docs_pending_ingestion
+  local_path: ''
+  ingestion_method: url_snapshot_or_local_text
+  provenance_type: registry_metadata
+  text_representation: metadata_only
+  notes: Python source for state-space forecasting and time-series model families.
+- source_id: statsmodels_arima_docs
+  title: statsmodels ARIMA Documentation
+  authors_or_organization: statsmodels developers
+  year: 2026
+  source_type: official_docs
+  reliability_tier: official
+  methodology_tags:
+  - time_series
+  - arima
+  - forecasting
+  - software_documentation
+  objective_tags:
+  - time_series
+  - prediction
+  software_ecosystem: python
+  url: https://www.statsmodels.org/stable/generated/statsmodels.tsa.arima.model.ARIMA.html
+  license_or_access_notes: Official documentation; ingest only lawful official HTML text.
+  ingestion_status: official_docs_pending_ingestion
+  local_path: ''
+  ingestion_method: url_snapshot_or_local_text
+  provenance_type: registry_metadata
+  text_representation: metadata_only
+  notes: Python API reference for ARIMA/SARIMA-style forecasting workflows.
+- source_id: sktime_docs
+  title: sktime Documentation
+  authors_or_organization: sktime developers
+  year: 2026
+  source_type: official_docs
+  reliability_tier: official
+  methodology_tags:
+  - time_series
+  - forecasting
+  - temporal_validation
+  - software_documentation
+  objective_tags:
+  - time_series
+  - prediction
+  software_ecosystem: python
+  url: https://www.sktime.net/en/stable/
+  license_or_access_notes: Official documentation; ingest only lawful official HTML text.
+  ingestion_status: official_docs_pending_ingestion
+  local_path: ''
+  ingestion_method: url_snapshot_or_local_text
+  provenance_type: registry_metadata
+  text_representation: metadata_only
+  notes: Python time-series framework source for forecasting workflows and temporal evaluation.
+- source_id: prophet_docs
+  title: Prophet Documentation
+  authors_or_organization: Prophet developers
+  year: 2026
+  source_type: official_docs
+  reliability_tier: official
+  methodology_tags:
+  - time_series
+  - prophet
+  - forecasting
+  - software_documentation
+  objective_tags:
+  - time_series
+  - prediction
+  software_ecosystem: python_r
+  url: https://facebook.github.io/prophet/docs/quick_start.html
+  license_or_access_notes: Official documentation; ingest only lawful official HTML text.
+  ingestion_status: official_docs_pending_ingestion
+  local_path: ''
+  ingestion_method: url_snapshot_or_local_text
+  provenance_type: registry_metadata
+  text_representation: metadata_only
+  notes: Tier 2 source for Prophet forecasting workflows in Python and R.
+- source_id: r_forecast_docs
+  title: forecast Package Documentation
+  authors_or_organization: forecast maintainers
+  year: 2026
+  source_type: official_docs
+  reliability_tier: official
+  methodology_tags:
+  - time_series
+  - forecasting
+  - arima
+  - exponential_smoothing
+  - software_documentation
+  objective_tags:
+  - time_series
+  - prediction
+  software_ecosystem: r
+  url: https://pkg.robjhyndman.com/forecast/
+  license_or_access_notes: Official package website; ingest only lawful official HTML text.
+  ingestion_status: official_docs_pending_ingestion
+  local_path: ''
+  ingestion_method: url_snapshot_or_local_text
+  provenance_type: registry_metadata
+  text_representation: metadata_only
+  notes: R forecasting package documentation for ARIMA, ETS, and forecast evaluation workflows.
+- source_id: r_fable_docs
+  title: fable Documentation
+  authors_or_organization: fable maintainers
+  year: 2026
+  source_type: official_docs
+  reliability_tier: official
+  methodology_tags:
+  - time_series
+  - forecasting
+  - tidyverts
+  - software_documentation
+  objective_tags:
+  - time_series
+  - prediction
+  software_ecosystem: r
+  url: https://fable.tidyverts.org/
+  license_or_access_notes: Official package website; ingest only lawful official HTML text.
+  ingestion_status: official_docs_pending_ingestion
+  local_path: ''
+  ingestion_method: url_snapshot_or_local_text
+  provenance_type: registry_metadata
+  text_representation: metadata_only
+  notes: R tidyverts source for modern tidy forecasting workflows.
+- source_id: r_tsibble_docs
+  title: tsibble Documentation
+  authors_or_organization: tsibble maintainers
+  year: 2026
+  source_type: official_docs
+  reliability_tier: official
+  methodology_tags:
+  - time_series
+  - temporal_index
+  - tidyverts
+  - software_documentation
+  objective_tags:
+  - time_series
+  - prediction
+  software_ecosystem: r
+  url: https://tsibble.tidyverts.org/
+  license_or_access_notes: Official package website; ingest only lawful official HTML text.
+  ingestion_status: official_docs_pending_ingestion
+  local_path: ''
+  ingestion_method: url_snapshot_or_local_text
+  provenance_type: registry_metadata
+  text_representation: metadata_only
+  notes: R source for explicit temporal index handling before forecasting model selection.
+- source_id: r_lme4_docs
+  title: lme4 lmer Documentation
+  authors_or_organization: lme4 maintainers
+  year: 2026
+  source_type: official_docs
+  reliability_tier: official
+  methodology_tags:
+  - mixed_effects
+  - hierarchical_or_multilevel_modeling
+  - regression
+  - software_documentation
+  objective_tags:
+  - classical_inference
+  - prediction
+  software_ecosystem: r
+  url: https://lme4.github.io/lme4/reference/lmer.html
+  license_or_access_notes: Official pkgdown documentation; ingest only lawful official HTML text.
+  ingestion_status: official_docs_pending_ingestion
+  local_path: ''
+  ingestion_method: url_snapshot_or_local_text
+  provenance_type: registry_metadata
+  text_representation: metadata_only
+  notes: R reference implementation source for linear mixed effects models.
+- source_id: r_plm_vignette
+  title: plm Panel Data Econometrics Vignette
+  authors_or_organization: plm maintainers
+  year: 2026
+  source_type: vignette
+  reliability_tier: official
+  methodology_tags:
+  - panel_data
+  - fixed_effects
+  - econometrics
+  - software_documentation
+  objective_tags:
+  - panel_data
+  - causal_inference
+  - classical_inference
+  software_ecosystem: r
+  url: https://cran.r-project.org/web/packages/plm/vignettes/A_plmPackage.html
+  license_or_access_notes: Official CRAN vignette; ingest only lawful official HTML text.
+  ingestion_status: official_docs_pending_ingestion
+  local_path: ''
+  ingestion_method: url_snapshot_or_local_text
+  provenance_type: registry_metadata
+  text_representation: metadata_only
+  notes: R source for panel fixed effects, random effects, and panel-data diagnostics.
+- source_id: r_ivreg_vignette
+  title: ivreg Diagnostics for 2SLS Regression Vignette
+  authors_or_organization: ivreg maintainers
+  year: 2026
+  source_type: vignette
+  reliability_tier: official
+  methodology_tags:
+  - instrumental_variables
+  - causal_inference
+  - diagnostics
+  - software_documentation
+  objective_tags:
+  - causal_inference
+  - classical_inference
+  software_ecosystem: r
+  url: https://cran.r-project.org/web/packages/ivreg/vignettes/Diagnostics-for-2SLS-Regression.html
+  license_or_access_notes: Official CRAN vignette; ingest only lawful official HTML text.
+  ingestion_status: official_docs_pending_ingestion
+  local_path: ''
+  ingestion_method: url_snapshot_or_local_text
+  provenance_type: registry_metadata
+  text_representation: metadata_only
+  notes: R source for instrumental-variable regression and diagnostics.
+- source_id: r_rdrobust_docs
+  title: rdrobust Documentation
+  authors_or_organization: rdrobust maintainers
+  year: 2026
+  source_type: official_docs
+  reliability_tier: official
+  methodology_tags:
+  - regression_discontinuity
+  - causal_inference
+  - econometrics
+  - software_documentation
+  objective_tags:
+  - causal_inference
+  software_ecosystem: r
+  url: https://search.r-project.org/CRAN/refmans/rdrobust/html/rdrobust.html
+  license_or_access_notes: Official R documentation; ingest only lawful official HTML text.
+  ingestion_status: official_docs_pending_ingestion
+  local_path: ''
+  ingestion_method: url_snapshot_or_local_text
+  provenance_type: registry_metadata
+  text_representation: metadata_only
+  notes: R source for regression-discontinuity estimation and robust bias-corrected intervals.
+- source_id: r_did_docs
+  title: did Package Documentation
+  authors_or_organization: did maintainers
+  year: 2026
+  source_type: official_docs
+  reliability_tier: official
+  methodology_tags:
+  - difference_in_differences
+  - causal_inference
+  - panel_data
+  - software_documentation
+  objective_tags:
+  - causal_inference
+  - panel_data
+  software_ecosystem: r
+  url: https://bcallaway11.github.io/did/
+  license_or_access_notes: Official package website; ingest only lawful official HTML text.
+  ingestion_status: official_docs_pending_ingestion
+  local_path: ''
+  ingestion_method: url_snapshot_or_local_text
+  provenance_type: registry_metadata
+  text_representation: metadata_only
+  notes: R source for modern difference-in-differences estimators and assumptions.
+- source_id: r_ranger_docs
+  title: ranger Documentation
+  authors_or_organization: ranger maintainers
+  year: 2026
+  source_type: official_docs
+  reliability_tier: official
+  methodology_tags:
+  - random_forest
+  - survival_analysis
+  - tabular_ml
+  - software_documentation
+  objective_tags:
+  - prediction
+  - survival_analysis
+  - tabular_ml
+  software_ecosystem: r
+  url: https://imbs-hl.github.io/ranger/reference/ranger.html
+  license_or_access_notes: Official pkgdown documentation; ingest only lawful official HTML text.
+  ingestion_status: official_docs_pending_ingestion
+  local_path: ''
+  ingestion_method: url_snapshot_or_local_text
+  provenance_type: registry_metadata
+  text_representation: metadata_only
+  notes: R random forest source covering classification, regression, and survival forests.
+- source_id: r_randomforest_docs
+  title: randomForest Documentation
+  authors_or_organization: randomForest maintainers
+  year: 2026
+  source_type: official_docs
+  reliability_tier: official
+  methodology_tags:
+  - random_forest
+  - tree_ensembles
+  - tabular_ml
+  - software_documentation
+  objective_tags:
+  - prediction
+  - classification
+  - tabular_ml
+  software_ecosystem: r
+  url: https://search.r-project.org/CRAN/refmans/randomForest/html/randomForest.html
+  license_or_access_notes: Official R documentation; ingest only lawful official HTML text.
+  ingestion_status: official_docs_pending_ingestion
+  local_path: ''
+  ingestion_method: url_snapshot_or_local_text
+  provenance_type: registry_metadata
+  text_representation: metadata_only
+  notes: R source for classical random forest implementation support.
+- source_id: r_xgboost_docs
+  title: XGBoost R Package Documentation
+  authors_or_organization: XGBoost developers
+  year: 2026
+  source_type: official_docs
+  reliability_tier: official
+  methodology_tags:
+  - gradient_boosting
+  - tabular_ml
+  - software_documentation
+  objective_tags:
+  - prediction
+  - tabular_ml
+  software_ecosystem: r
+  url: https://xgboost.readthedocs.io/en/stable/R-package/xgboost_introduction.html
+  license_or_access_notes: Official documentation; ingest only lawful official HTML text.
+  ingestion_status: official_docs_pending_ingestion
+  local_path: ''
+  ingestion_method: url_snapshot_or_local_text
+  provenance_type: registry_metadata
+  text_representation: metadata_only
+  notes: R source for gradient boosted tree workflows with XGBoost.
+- source_id: r_lightgbm_docs
+  title: LightGBM R lgb.train Documentation
+  authors_or_organization: LightGBM developers
+  year: 2026
+  source_type: official_docs
+  reliability_tier: official
+  methodology_tags:
+  - gradient_boosting
+  - tabular_ml
+  - early_stopping
+  - software_documentation
+  objective_tags:
+  - prediction
+  - tabular_ml
+  software_ecosystem: r
+  url: https://lightgbm.readthedocs.io/en/v3.3.2/R/reference/lgb.train.html
+  license_or_access_notes: Official documentation; ingest only lawful official HTML text.
+  ingestion_status: official_docs_pending_ingestion
+  local_path: ''
+  ingestion_method: url_snapshot_or_local_text
+  provenance_type: registry_metadata
+  text_representation: metadata_only
+  notes: R source for LightGBM training, validation sets, and early stopping.
+- source_id: r_catboost_docs
+  title: CatBoost R catboost.train Documentation
+  authors_or_organization: CatBoost developers
+  year: 2026
+  source_type: official_docs
+  reliability_tier: official
+  methodology_tags:
+  - gradient_boosting
+  - tabular_ml
+  - categorical_features
+  - software_documentation
+  objective_tags:
+  - prediction
+  - tabular_ml
+  software_ecosystem: r
+  url: https://catboost.ai/docs/en/concepts/r-reference_catboost-train
+  license_or_access_notes: Official documentation; ingest only lawful official HTML text.
+  ingestion_status: official_docs_pending_ingestion
+  local_path: ''
+  ingestion_method: url_snapshot_or_local_text
+  provenance_type: registry_metadata
+  text_representation: metadata_only
+  notes: R source for CatBoost training and categorical-feature gradient boosting workflows.
+- source_id: mapie_classification_docs
+  title: MAPIE Classification Documentation
+  authors_or_organization: MAPIE developers
+  year: 2026
+  source_type: official_docs
+  reliability_tier: official
+  methodology_tags:
+  - conformal_prediction
+  - classification
+  - prediction_sets
+  - software_documentation
+  objective_tags:
+  - conformal_prediction
+  - classification
+  software_ecosystem: python
+  url: https://mapie.readthedocs.io/en/latest/theoretical_description_classification.html
+  license_or_access_notes: Official documentation; ingest only lawful official HTML text.
+  ingestion_status: official_docs_pending_ingestion
+  local_path: ''
+  ingestion_method: url_snapshot_or_local_text
+  provenance_type: registry_metadata
+  text_representation: metadata_only
+  notes: Python source for conformal classification prediction sets and coverage assumptions.
+- source_id: r_iml_docs
+  title: iml Documentation
+  authors_or_organization: iml maintainers
+  year: 2026
+  source_type: official_docs
+  reliability_tier: official
+  methodology_tags:
+  - interpretability
+  - feature_importance
+  - partial_dependence
+  - software_documentation
+  objective_tags:
+  - interpretable_ml
+  - prediction
+  software_ecosystem: r
+  url: https://giuseppec.github.io/iml/
+  license_or_access_notes: Official package website; ingest only lawful official HTML text.
+  ingestion_status: official_docs_pending_ingestion
+  local_path: ''
+  ingestion_method: url_snapshot_or_local_text
+  provenance_type: registry_metadata
+  text_representation: metadata_only
+  notes: R source for model-agnostic interpretation methods and caveats.
+- source_id: r_dalex_docs
+  title: DALEX Documentation
+  authors_or_organization: DALEX maintainers
+  year: 2026
+  source_type: official_docs
+  reliability_tier: official
+  methodology_tags:
+  - interpretability
+  - model_auditing
+  - feature_importance
+  - software_documentation
+  objective_tags:
+  - interpretable_ml
+  - prediction
+  software_ecosystem: r
+  url: https://modeloriented.github.io/DALEX/
+  license_or_access_notes: Official package website; ingest only lawful official HTML text.
+  ingestion_status: official_docs_pending_ingestion
+  local_path: ''
+  ingestion_method: url_snapshot_or_local_text
+  provenance_type: registry_metadata
+  text_representation: metadata_only
+  notes: R source for explainable ML workflows and model-auditing artifacts.
+- source_id: r_vip_docs
+  title: vip Documentation
+  authors_or_organization: vip maintainers
+  year: 2026
+  source_type: official_docs
+  reliability_tier: official
+  methodology_tags:
+  - interpretability
+  - variable_importance
+  - feature_importance
+  - software_documentation
+  objective_tags:
+  - interpretable_ml
+  - prediction
+  software_ecosystem: r
+  url: https://koalaverse.github.io/vip/
+  license_or_access_notes: Official package website; ingest only lawful official HTML text.
+  ingestion_status: official_docs_pending_ingestion
+  local_path: ''
+  ingestion_method: url_snapshot_or_local_text
+  provenance_type: registry_metadata
+  text_representation: metadata_only
+  notes: R source for variable-importance workflows with noncausal interpretation caveats.
+- source_id: r_cmprsk_docs
+  title: cmprsk Documentation
+  authors_or_organization: cmprsk maintainers
+  year: 2026
+  source_type: official_docs
+  reliability_tier: official
+  methodology_tags:
+  - survival_analysis
+  - competing_risks
+  - software_documentation
+  objective_tags:
+  - survival_analysis
+  software_ecosystem: r
+  url: https://cran.r-project.org/package=cmprsk
+  license_or_access_notes: Official CRAN package page; ingest only lawful official HTML text.
+  ingestion_status: official_docs_pending_ingestion
+  local_path: ''
+  ingestion_method: url_snapshot_or_local_text
+  provenance_type: registry_metadata
+  text_representation: metadata_only
+  notes: R source for competing-risks survival workflows.
+- source_id: r_earth_docs
+  title: earth Documentation
+  authors_or_organization: earth maintainers
+  year: 2026
+  source_type: official_docs
+  reliability_tier: official
+  methodology_tags:
+  - mars
+  - splines
+  - nonlinear_effects
+  - software_documentation
+  objective_tags:
+  - prediction
+  - interpretable_ml
+  software_ecosystem: r
+  url: https://search.r-project.org/CRAN/refmans/earth/html/earth.html
+  license_or_access_notes: Official R documentation; ingest only lawful official HTML text.
+  ingestion_status: official_docs_pending_ingestion
+  local_path: ''
+  ingestion_method: url_snapshot_or_local_text
+  provenance_type: registry_metadata
+  text_representation: metadata_only
+  notes: Tier 2 source for multivariate adaptive regression splines.
+- source_id: r_stats_loess_docs
+  title: R stats loess Documentation
+  authors_or_organization: R Core Team
+  year: 2026
+  source_type: official_docs
+  reliability_tier: official
+  methodology_tags:
+  - loess
+  - smoothing
+  - nonparametric
+  - software_documentation
+  objective_tags:
+  - prediction
+  - interpretable_ml
+  software_ecosystem: r
+  url: https://search.r-project.org/R/refmans/stats/html/loess.html
+  license_or_access_notes: Official R documentation; ingest only lawful official HTML text.
+  ingestion_status: official_docs_pending_ingestion
+  local_path: ''
+  ingestion_method: url_snapshot_or_local_text
+  provenance_type: registry_metadata
+  text_representation: metadata_only
+  notes: Tier 2 source for LOESS smoothing and local regression.
